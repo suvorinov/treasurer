@@ -1,0 +1,19 @@
+services:
+  terminal:
+    build: .
+    container_name: kaznachey
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8601:8000"
+    volumes:
+      - ./data:/app/data
+      - ./certs:/certs:ro
+    environment:
+      - TZ=Europe/Moscow
+    deploy:
+      resources:
+        limits: {cpus: '1.0', memory: 512M}
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}

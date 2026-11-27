@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Безопасное подключение кошелька к DEX</title>
+    <style>
+        /* Стили для WeasyPrint и Word */
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 12pt;
+            line-height: 1.6;
+            color: #333;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            font-size: 24pt;
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 30px;
+            page-break-after: avoid;
+        }
+        
+        h2 {
+            font-size: 18pt;
+            color: #34495e;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+            margin-top: 25px;
+            page-break-after: avoid;
+        }
+        
+        h3 {
+            font-size: 14pt;
+            color: #7f8c8d;
+            margin-top: 20px;
+            page-break-after: avoid;
+        }
+        
+        p {
+            text-align: justify;
+            margin: 10px 0;
+        }
+        
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        strong {
+            color: #2c3e50;
+        }
+        
+        .warning {
+            background-color: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .danger {
+            background-color: #f8d7da;
+            border: 2px solid #dc3545;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .info-box {
+            background-color: #d1ecf1;
+            border: 1px solid #0c5460;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .step-box {
+            background-color: #e8f5e9;
+            border: 1px solid #4caf50;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .term-definition {
+            background-color: #f5f5f5;
+            border-left: 4px solid #9e9e9e;
+            padding: 12px 15px;
+            margin: 12px 0;
+            border-radius: 3px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            page-break-inside: avoid;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .page-break {
+            page-break-before: always;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            font-size: 10pt;
+            color: #7f8c8d;
+            text-align: center;
+        }
+        
+        .analogy {
+            font-style: italic;
+            color: #555;
+            margin-left: 20px;
+            padding: 8px;
+            border-left: 3px solid #ddd;
+            background-color: #fafafa;
+        }
+        
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 10pt;
+        }
+    </style>
+</head>
+<body>
+    <h1>Безопасное подключение кошелька к DEX</h1>
+    <p><em>Подготовлено для Олега | Ноябрь 2026 | Руководство по безопасности</em></p>
+    
+    <div class="info-box">
+        <strong>💡 Для системного администратора:</strong> DEX (Decentralized Exchange) — это не просто сайт. Это веб-интерфейс, который взаимодействует со смарт-контрактами в блокчейне. Когда ты подключаешь кошелек, ты даешь <strong>разрешение (approval)</strong> контракту на использование твоих токенов. Это похоже на выдачу <code>sudo</code>-прав или открытие портов в firewall: если не контролируешь, кому даешь доступ — потеряешь всё.
+    </div>
+    
+    <h2>1. Что такое DEX и зачем это нужно</h2>
+    
+    <div class="term-definition">
+        <h3>DEX (Decentralized Exchange)</h3>
+        <p><strong>Определение:</strong> Децентрализованная биржа — платформа для обмена криптовалют без посредников. Торговля происходит напрямую через смарт-контракты.</p>
+        <p><strong>Примеры:</strong> Uniswap (Ethereum), PancakeSwap (BNB Chain), Raydium (Solana).</p>
+        <p class="analogy">📌 <strong>Аналогия:</strong> CEX (Binance, Bybit) — это как банк: ты отдаешь деньги организации, она хранит их и проводит операции. DEX — это как P2P-обмен с автоматическим гарантом (смарт-контрактом): деньги остаются в твоем кошельке, а обмен происходит по коду, который выполняется автоматически.</p>
+    </div>
+
+    <h3>Преимущества DEX:</h3>
+    <ul>
+        <li><strong>Контроль:</strong> Твои монеты всегда остаются на твоем кошельке (не твои ключи = не твои монеты).</li>
+        <li><strong>Анонимность:</strong> Не требуется KYC (верификация личности).</li>
+        <li><strong>Доступ к новым токенам:</strong> Многие проекты запускаются сначала на DEX, до выхода на CEX.</li>
+        <li><strong>Нет риска блокировки аккаунта:</strong> Никто не может заморозить твой счет.</li>
+    </ul>
+
+    <h3>Недостатки и риски:</h3>
+    <ul>
+        <li><strong>Ответственность:</strong> Ты сам отвечаешь за безопасность. Ошибся — деньги потеряны навсегда.</li>
+        <li><strong>Высокие комиссии:</strong> В сети Ethereum газ может стоить $10–50 за транзакцию.</li>
+        <li><strong>Риск скама:</strong> Поддельные сайты, вредоносные контракты, rug pull (мошенничество создателей токена).</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <h2>2. Виды угроз при работе с DEX</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Угроза</th>
+                <th>Как работает</th>
+                <th>Последствия</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Фишинговые сайты</strong></td>
+                <td>Поддельный сайт, имитирующий Uniswap/PancakeSwap. Ты подключаешь кошелек и подписываешь транзакцию, которая отправляет все твои монеты на адрес мошенника.</td>
+                <td>Полная потеря средств</td>
+            </tr>
+            <tr>
+                <td><strong>Бесконечные разрешения (Unlimited Approval)</strong></td>
+                <td>При обмене токен A на токен B, ты даешь смарт-контракту разрешение тратить неограниченное количество токена A. Если контракт взломают — украдут всё.</td>
+                <td>Потеря токенов при взломе контракта</td>
+            </tr>
+            <tr>
+                <td><strong>Rug Pull</strong></td>
+                <td>Создатели нового токена раскручивают его, собирают ликвидность, а затем выводят все деньги и исчезают.</td>
+                <td>Потеря вложенных средств</td>
+            </tr>
+            <tr>
+                <td><strong>Вредоносные контракты</strong></td>
+                <td>Смарт-контракт содержит скрытый код, который выполняет действия, не видимые в интерфейсе (например, отправляет дополнительные токены на адрес злоумышленника).</td>
+                <td>Непредсказуемые потери</td>
+            </tr>
+            <tr>
+                <td><strong>MEV-боты (Sandwich Attack)</strong></td>
+                <td>Бот видит твою транзакцию в мемпуле, покупает токен перед тобой (повышая цену), а затем продает после тебя.</td>
+                <td>Получаешь меньше токенов, чем ожидал (slippage)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="danger">
+        <strong>⚠️ Главное правило:</strong> Если что-то выглядит слишком хорошо, чтобы быть правдой (доходность 1000% годовых, "гарантированная прибыль"), — это <strong>СКАМ</strong>. В крипте нет гарантий.
+    </div>
+
+    <div class="page-break"></div>
+
+    <h2>3. Инструменты безопасности (Must-Have)</h2>
+
+    <h3>3.1. Revoke.cash — Отзыв разрешений</h3>
+    <div class="term-definition">
+        <p><strong>Что это:</strong> Сервис для просмотра и отзыва разрешений (approvals), которые ты выдал смарт-контрактам.</p>
+        <p><strong>Зачем нужен:</strong> Если ты взаимодействовал с DEX или DeFi-протоколом, ты мог выдать разрешение на использование твоих токенов. Если этот протокол взломают через год, злоумышленники смогут украсть твои средства, если разрешение все еще активно.</p>
+        <p><strong>Как использовать:</strong>
+            <ol>
+                <li>Зайди на <code>revoke.cash</code></li>
+                <li>Подключи кошелек</li>
+                <li>Выбери сеть (Ethereum, BSC, Arbitrum и т.д.)</li>
+                <li>Увидишь список всех контрактов, которым ты давал разрешения</li>
+                <li>Отзови разрешения у контрактов, которыми больше не пользуешься</li>
+            </ol>
+        </p>
+    </div>
+
+    <div class="analogy">
+        📌 <strong>Аналогия для сисадмина:</strong> Revoke.cash — это как аудит прав доступа в Active Directory. Периодически нужно проверять, какие аккаунты имеют доступ к критическим ресурсам, и отзывать устаревшие права.
+    </div>
+
+    <h3>3.2. Wallet Guard / Pocket Universe — Симуляция транзакций</h3>
+    <div class="term-definition">
+        <p><strong>Что это:</strong> Расширения для браузера, которые перед подписанием транзакции показывают, что <em>реально</em> произойдет, если ты её подпишешь.</p>
+        <p><strong>Зачем нужен:</strong> В MetaMask ты видишь только "Approve USDT" или "Swap". Но под этим может скрываться вредоносный контракт. Wallet Guard симулирует транзакцию и показывает: "Эта транзакция отправит 1000 USDT на адрес 0xScammer123".</p>
+        <p><strong>Как использовать:</strong>
+            <ul>
+                <li>Установи расширение <strong>Wallet Guard</strong> или <strong>Pocket Universe</strong> (оба бесплатные)</li>
+                <li>При каждой транзакции в MetaMask появится окно с предпросмотром</li>
+                <li>Внимательно читай, что произойдет</li>
+                <li>Если видишь что-то подозрительное — отменяй транзакцию</li>
+            </ul>
+        </p>
+    </div>
+
+    <h3>3.3. Проверка токенов — DEXTools / DexScreener</h3>
+    <div class="term-definition">
+        <p><strong>Что это:</strong> Агрегаторы данных о токенах на DEX.</p>
+        <p><strong>Зачем нужен:</strong> Перед покупкой нового токена проверь:
+            <ul>
+                <li><strong>Ликвидность:</strong> Должна быть заблокирована (locked) на несколько месяцев/лет. Если ликвидность не заблокирована — создатели могут вывести её в любой момент (rug pull).</li>
+                <li><strong>Контракт токена:</strong> Проверь на <code>gopluslabs.io</code> — сервис анализирует код контракта на наличие вредоносных функций (например, запрет на продажу, возможность минтить новые токены).</li>
+                <li><strong>Распределение холдеров:</strong> Если один кошелек держит 50%+ токенов — это риск дампa.</li>
+            </ul>
+        </p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h2>4. Пошаговая инструкция: Безопасный обмен на Uniswap</h2>
+
+    <div class="step-box">
+        <h3>Алгоритм безопасной работы с DEX:</h3>
+        <ol>
+            <li><strong>Подготовка:</strong>
+                <ul>
+                    <li>Убедись, что у тебя установлены <strong>Wallet Guard</strong> или <strong>Pocket Universe</strong></li>
+                    <li>Добавь <code>app.uniswap.org</code> в закладки (никогда не переходи по ссылкам из Telegram или рекламы)</li>
+                </ul>
+            </li>
+            <li><strong>Подключение кошелька:</strong>
+                <ul>
+                    <li>Зайди на <code>app.uniswap.org</code> (проверь URL!)</li>
+                    <li>Нажми "Connect Wallet"</li>
+                    <li>Выбери MetaMask</li>
+                    <li>Подтверди подключение</li>
+                </ul>
+            </li>
+            <li><strong>Выбор токенов:</strong>
+                <ul>
+                    <li>В поле "From" выбери токен, который хочешь обменять (например, USDT)</li>
+                    <li>В поле "To" выбери токен, который хочешь получить (например, ETH)</li>
+                    <li><strong>Важно:</strong> Если токена нет в списке, введи его адрес контракта вручную. Никогда не вводи название токена вручную — это может быть поддельный токен с таким же названием!</li>
+                </ul>
+            </li>
+            <li><strong>Проверка параметров:</strong>
+                <ul>
+                    <li><strong>Slippage Tolerance:</strong> Допустимое отклонение цены. Для ликвидных пар (USDT/ETH) — 0.5%. Для низколиквидных — 1-3%. Выше 5% — риск быть атакованным MEV-ботом.</li>
+                    <li><strong>Price Impact:</strong> Насколько твоя сделка сдвинет цену. Если больше 5% — сумма слишком велика для этой пары, разбей на несколько сделок.</li>
+                </ul>
+            </li>
+            <li><strong>Симуляция транзакции:</strong>
+                <ul>
+                    <li>Нажми "Swap"</li>
+                    <li>Появится окно MetaMask с запросом на подпись</li>
+                    <li><strong>НЕ нажимай "Confirm" сразу!</strong></li>
+                    <li>Wallet Guard / Pocket Universe покажет симуляцию: "You will send 100 USDT and receive 0.05 ETH"</li>
+                    <li>Проверь, что адреса и суммы корректны</li>
+                </ul>
+            </li>
+            <li><strong>Подтверждение:</strong>
+                <ul>
+                    <li>Если всё ок — нажми "Confirm" в MetaMask</li>
+                    <li>Подожди 1-5 минут, пока транзакция будет подтверждена</li>
+                    <li>Проверь баланс — новые токены должны появиться</li>
+                </ul>
+            </li>
+            <li><strong>Пост-обработка (опционально):</strong>
+                <ul>
+                    <li>Зайди на <code>revoke.cash</code></li>
+                    <li>Отзови разрешение у контракта Uniswap, если больше не планируешь использовать эту пару</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+
+    <div class="warning">
+        <strong>⚠️ Двойное подписание:</strong> При обмене ты подпишешь <strong>две</strong> транзакции:
+        <ol>
+            <li><strong>Approve</strong> — разрешение контракту Uniswap использовать твои USDT (единоразово для каждого токена)</li>
+            <li><strong>Swap</strong> — сам обмен</li>
+        </ol>
+        Обе транзакции требуют газа (комиссии).
+    </div>
+
+    <div class="page-break"></div>
+
+    <h2>5. Продвинутая защита: Использование аппаратного кошелька</h2>
+
+    <p>Если ты используешь Ledger или SafePal, процесс становится еще безопаснее:</p>
+
+    <div class="step-box">
+        <h3>Подключение Ledger к MetaMask:</h3>
+        <ol>
+            <li>Подключи Ledger к компьютеру по USB</li>
+            <li>Разблокируй устройство PIN-кодом</li>
+            <li>Открой приложение Ethereum на Ledger (нажми кнопки)</li>
+            <li>В MetaMask нажми на иконку профиля → "Connect Hardware Wallet"</li>
+            <li>Выбери Ledger</li>
+            <li>Теперь для каждой транзакции нужно будет <strong>физически нажать кнопки</strong> на устройстве Ledger</li>
+        </ol>
+    </div>
+
+    <div class="info-box">
+        <strong>💡 Преимущество:</strong> Даже если твой компьютер заражен вирусом, приватный ключ никогда не покинет устройство Ledger. Вирус не сможет подписать транзакцию без физического доступа к устройству.
+    </div>
+
+    <h2>6. Чек-лист безопасности (Sysadmin Edition)</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Проверка</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>[ ] URL-верификация</strong></td>
+                <td>Всегда проверяй домен сайта. Используй закладки для DEX.</td>
+            </tr>
+            <tr>
+                <td><strong>[ ] Симуляция транзакции</strong></td>
+                <td>Установлены Wallet Guard / Pocket Universe. Всегда читай предпросмотр.</td>
+            </tr>
+            <tr>
+                <td><strong>[ ] Проверка токена</strong></td>
+                <td>Для новых токенов: проверка на gopluslabs.io, анализ ликвидности на DEXTools.</td>
+            </tr>
+            <tr>
+                <td><strong>[ ] Разумные суммы</strong></td>
+                <td>Первая транзакция на новом DEX — минимальная (тестовая).</td>
+            </tr>
+            <tr>
+                <td><strong>[ ] Отзыв разрешений</strong></td>
+                <td>Периодическая проверка revoke.cash, отзыв неиспользуемых approvals.</td>
+            </tr>
+            <tr>
+                <td><strong>[ ] Разделение кошельков</strong></td>
+                <td>Горячий кошелек для DEX (небольшая сумма), холодный для хранения (основная сумма).</td>
+            </tr>
+            <tr>
+                <td><strong>[ ] Аппаратный кошелек</strong></td>
+                <td>Для сумм >$1000 используй Ledger/SafePal с подключением к MetaMask.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <h2>7. Практическое задание для закрепления</h2>
+
+    <div class="info-box">
+        <h3>Минимальный безопасный тест:</h3>
+        <ol>
+            <li>Установи <strong>Wallet Guard</strong> (расширение для Chrome/Firefox)</li>
+            <li>Зайди на <code>revoke.cash</code>, подключи кошелек, посмотри, какие разрешения уже выданы (если есть)</li>
+            <li>Зайди на <code>app.uniswap.org</code> (через закладку!)</li>
+            <li>Попробуй обменять минимальную сумму: 1 USDT на ETH (или другую монету)</li>
+            <li>Обрати внимание, как Wallet Guard показывает симуляцию транзакции</li>
+            <li>Подтверди транзакцию, проверь, что обмен прошел успешно</li>
+            <li>Вернись на revoke.cash и отзови разрешение у контракта Uniswap</li>
+        </ol>
+    </div>
+
+    <h2>8. Что делать, если тебя все-таки взломали</h2>
+
+    <div class="danger">
+        <strong>⚠️ К сожалению, в блокчейне транзакции необратимы.</strong> Если ты подписал вредоносную транзакцию, деньги вернуть <strong>невозможно</strong>.
+    </div>
+
+    <h3>Меры экстренного реагирования:</h3>
+    <ol>
+        <li><strong>Немедленно переведи оставшиеся средства</strong> на новый кошелек (с новой сид-фразой!)</li>
+        <li><strong>Отзови все разрешения</strong> через revoke.cash (если кошелек еще работает)</li>
+        <li><strong>Проанализируй, что пошло не так:</strong> фишинговый сайт? вредоносный контракт?</li>
+        <li><strong>Никогда не используй этот кошелек снова</strong> — он скомпрометирован</li>
+        <li><strong>Предупреди сообщество:</strong> Напиши в Twitter/Discord о скаме, чтобы другие не попались</li>
+    </ol>
+
+    <div class="page-break"></div>
+
+    <h2>9. Интеграция с твоим Python-сервером (Будущее)</h2>
+
+    <p>Когда ты освоишь базу, мы сможем создать на твоем сервере <code>149.154.68.226</code> веб-сервис, который будет:</p>
+
+    <ul>
+        <li><strong>Мониторить токены:</strong> Скрипт на Python (библиотека <code>web3.py</code>) будет отслеживать новые токены на DEX, анализировать их контракты через API gopluslabs и присылать тебе алерты в Telegram/на почту.</li>
+        <li><strong>Автоматизировать revoke:</strong> Периодический запуск скрипта, который проверяет твои разрешения и автоматически отзывает устаревшие (с подтверждением через веб-интерфейс).</li>
+        <li><strong>Агрегировать курсы:</strong> FastAPI + HTMX дашборд, показывающий лучшие курсы обмена между разными DEX в реальном времени (арбитражные возможности).</li>
+    </ul>
+
+    <div class="info-box">
+        <h3>Следующие шаги:</h3>
+        <ol>
+            <li>Освой ручную работу с DEX (Uniswap/PancakeSwap) с использованием Wallet Guard</li>
+            <li>Попрактикуйся с revoke.cash</li>
+            <li>Когда будешь готов — напиши мне, и мы начнем разрабатывать Python-скрипты для автоматизации</li>
+        </ol>
+    </div>
+
+    <div class="footer">
+        <p>Документ подготовлен для внутреннего использования | Ноябрь 2026</p>
+        <p>Сервер для размещения: 149.154.68.226</p>
+        <p>Версия 1.0 - Безопасность DEX</p>
+    </div>
+</body>
+</html>
