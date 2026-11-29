@@ -9,10 +9,10 @@ from typing import Any
 import httpx
 
 from .config import (
-    CA_BUNDLE, CRYPTO_EXCHANGES, CRYPTO_SYMBOLS, ISS_URL, PROXY, SSL_INSECURE,
-    TAPE_MAJORS, TAPE_SYMBOLS,
+    CA_BUNDLE, CORP_ISS_URL, CRYPTO_EXCHANGES, CRYPTO_SYMBOLS, ISS_URL, PROXY,
+    SSL_INSECURE, TAPE_MAJORS, TAPE_SYMBOLS,
 )
-from .models import Bond
+from .models import Bond, CorpBond
 
 try:
     import ccxt.async_support as ccxt
@@ -87,6 +87,84 @@ async def fetch_ofz() -> list[Bond]:
                         round(price, 2), round(offer, 2), round(ytm, 2), coupon, cpct,
                         num(s.get("ACCRUEDINT")), nxt, mat, round(years, 2), freq, n,
                         num(m.get("VALTODAY"))))
+    return out
+
+
+async def fetch_corp() -> list[CorpBond]:
+    """Тянет корпоративные облигации Мосбиржи (борд TQCB).
+
+    Оставляем рублёвые выпуски с корректной доходностью и купоном. Валютные,
+    структурные и казначейские («РФ ЗО») бумаги сюда не попадают: для них
+    модель ИИС-3 и YTM из ISS дают некорректное сравнение.
+    """
+    verify: Any = False if SSL_INSECURE else (CA_BUNDLE or True)
+    kw: dict[str, Any] = {"timeout": 30, "verify": verify}
+    if PROXY:
+        kw["proxy"] = PROXY
+    async with httpx.AsyncClient(**kw) as cli:
+        r = await cli.get(CORP_ISS_URL, headers={"User-Agent": "kaznachey/1.0"})
+        r.raise_for_status()
+        payload = r.json()
+
+    def rows(block: str) -> list[dict]:
+        b = payload.get(block, {})
+        cols = b.get("columns", [])
+        return [dict(zip(cols, row)) for row in b.get("data", [])]
+
+    sec = {r["SECID"]: r for r in rows("securities")}
+    md = {r["SECID"]: r for r in rows("marketdata")}
+    today = date.today()
+    out: list[CorpBond] = []
+    for secid, s in sec.items():
+        if s.get("FACEUNIT") != "SUR":
+            continue
+        btype = s.get("BONDTYPE") or ""
+        name = s.get("SHORTNAME") or secid
+        if name.startswith("РФ ЗО") or btype.startswith(("Структурная", "Линкер")):
+            continue
+        mat = pdate(s.get("MATDATE"))
+        if not mat:
+            continue
+        try:
+            years = (date.fromisoformat(mat) - today).days / 365.25
+        except ValueError:
+            continue
+        if years <= 0.25:
+            continue
+        face = num(s.get("FACEVALUE"))
+        if not (100 <= face <= 10000):
+            continue
+        m = md.get(secid, {})
+        price = (num(m.get("LAST")) or num(m.get("WAPRICE")) or
+                 num(s.get("PREVWAPRICE")) or num(s.get("PREVPRICE")) or
+                 num(s.get("PREVLEGALCLOSEPRICE")))
+        offer = num(m.get("OFFER")) or price
+        ytm = num(m.get("YIELD")) or num(m.get("YIELDATWAPRICE"))
+        period = num(s.get("COUPONPERIOD")) or 182.0
+        freq = max(1, round(365.0 / period))
+        coupon = num(s.get("COUPONVALUE"))
+        cpct = num(s.get("COUPONPERCENT"))
+        if coupon <= 0 and cpct > 0:
+            coupon = face * cpct / 100.0 / freq
+        nxt = pdate(s.get("NEXTCOUPON"))
+        # Заведомо нереалистичные доходности (ошибки ISS по амортизации/купонам)
+        # замусоривают таблицу и кривую — отбрасываем их на этапе загрузки.
+        if price <= 0 or not (0 < ytm <= 100) or coupon <= 0:
+            continue
+        try:
+            n = (max(1, round((date.fromisoformat(mat) - date.fromisoformat(nxt)).days / period) + 1)
+                 if nxt else max(1, round(years * freq)))
+        except ValueError:
+            n = max(1, round(years * freq))
+        turnover = num(m.get("VALTODAY_RUR")) or num(m.get("VALTODAY"))
+        out.append(CorpBond(
+            secid, name, s.get("ISIN") or "", face, round(price, 3), round(offer, 3),
+            round(ytm, 2), coupon, cpct, num(s.get("ACCRUEDINT")), nxt, mat,
+            round(years, 2), freq, n, turnover,
+            s.get("SECNAME") or "", btype, s.get("COUPON_DETAILS") or "",
+            int(num(s.get("LISTLEVEL"))),
+        ))
+    out.sort(key=lambda b: b.turnover, reverse=True)
     return out
 
 

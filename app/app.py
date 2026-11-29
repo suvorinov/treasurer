@@ -24,6 +24,7 @@ from .docs_registry import DOCS_DIR
 from .config import (
     APP_DIR,
     CA_BUNDLE,
+    CORP_ISS_URL,
     CRYPTO_EXCHANGES,
     CRYPTO_SYMBOLS,
     DATA_DIR,
@@ -40,12 +41,15 @@ from .config import (
     resolve_ca_bundle,
 )
 from .db import LOCK, _lock, db, ex, init_db, push_event, q, seed_defaults
-from .fragments import render_calc, render_crypto, render_ladder, render_ofz, router as fragments_router
-from .market import ccxt, fetch_crypto, fetch_ofz, num, pdate, spreads
-from .models import Bond
+from .fragments import (
+    render_calc, render_corp, render_corp_calc, render_corp_ladder,
+    render_crypto, render_ladder, render_ofz, router as fragments_router,
+)
+from .market import ccxt, fetch_corp, fetch_crypto, fetch_ofz, num, pdate, spreads
+from .models import Bond, CorpBond
 from .pages import index, router as pages_router
-from .params import money, params, view_bonds
-from .seed import SEED, SEED_CRYPTO, seed_bonds, seed_crypto
+from .params import money, params, view_bonds, view_corp
+from .seed import SEED, SEED_CORP, SEED_CRYPTO, seed_bonds, seed_corp, seed_crypto
 from .state import ST, loop, poll_once
 
 
@@ -62,7 +66,7 @@ async def lifespan(app: FastAPI):
 
 # Служебная документация API убрана с /docs: этот адрес занят каталогом
 # пользовательских материалов. Swagger доступен на /api-docs.
-app = FastAPI(title="Казначей · ОФЗ и крипта", lifespan=lifespan,
+app = FastAPI(title="Казначей · ОФЗ, корп. облигации и крипта", lifespan=lifespan,
               docs_url="/api-docs", redoc_url="/api-redoc",
               swagger_ui_oauth2_redirect_url=None)
 
@@ -79,9 +83,11 @@ app.include_router(api_router)
 __all__ = [
     "app", "lifespan", "index", "Bond", "ST", "poll_once", "loop",
     "db", "init_db", "q", "ex", "push_event", "seed_defaults", "LOCK",
-    "fetch_ofz", "fetch_crypto", "spreads", "num", "pdate", "ccxt",
+    "fetch_ofz", "fetch_corp", "fetch_crypto", "spreads", "num", "pdate", "ccxt",
     "select", "rank_key", "simulate", "ladder",
-    "params", "view_bonds", "money",
-    "seed_bonds", "seed_crypto", "SEED", "SEED_CRYPTO",
-    "render_ofz", "render_crypto", "render_calc", "render_ladder",
+    "params", "view_bonds", "view_corp", "money",
+    "CorpBond", "seed_bonds", "seed_corp", "seed_crypto",
+    "SEED", "SEED_CORP", "SEED_CRYPTO", "CORP_ISS_URL",
+    "render_ofz", "render_corp", "render_crypto", "render_calc", "render_ladder",
+    "render_corp_calc", "render_corp_ladder",
 ]

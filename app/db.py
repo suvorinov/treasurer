@@ -27,6 +27,7 @@ def init_db() -> None:
         c.execute("PRAGMA journal_mode=WAL")
         c.executescript("""
         CREATE TABLE IF NOT EXISTS ofz_hist(ts TEXT, secid TEXT, price REAL, ytm REAL);
+        CREATE TABLE IF NOT EXISTS corp_hist(ts TEXT, secid TEXT, price REAL, ytm REAL);
         CREATE TABLE IF NOT EXISTS cr_hist(ts TEXT, symbol TEXT, net REAL);
         CREATE TABLE IF NOT EXISTS watch(secid TEXT PRIMARY KEY, pos INTEGER, added TEXT);
         CREATE TABLE IF NOT EXISTS alerts(id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT,
@@ -34,6 +35,7 @@ def init_db() -> None:
         CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT,
             level TEXT, kind TEXT, msg TEXT);
         CREATE INDEX IF NOT EXISTS ix_oh ON ofz_hist(secid, ts);
+        CREATE INDEX IF NOT EXISTS ix_corp ON corp_hist(secid, ts);
         CREATE INDEX IF NOT EXISTS ix_ch ON cr_hist(symbol, ts);
         """)
 

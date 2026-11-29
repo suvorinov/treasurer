@@ -39,6 +39,161 @@
       <span>Контрольных сумм <b>{{ research.meta.hashes }}</b></span>
     </div>
 
+    {% if research.v3.available %}
+    {% set fr = research.freshness.datasets if research.freshness and research.freshness.datasets else {} %}
+    {% set v3fr = fr.get('today_v3', {}) %}
+    {% set v3st = v3fr.get('status', 'unknown') %}
+    <h3 id="res-v3" class="res-title">H-1 v3 · шорт breakdown на срезе
+      <span class="fresh {{ 'ok' if v3st=='ok' else ('stale' if v3st=='stale' else ('error' if v3st=='error' else '')) }}">
+        {{ 'актуально' if v3st=='ok' else ('устарело' if v3st=='stale' else ('ошибка обновления' if v3st=='error' else 'архив')) }}
+      </span>
+    </h3>
+    <p class="res-note">Отдельная стратегия из <code>scripts/dd_*.py</code>: шорт на пробое 20-дневного минимума
+      с гейтом BTC. Это <b>не</b> лонговые таблицы выше и не живой сигнал терминала. Свечи заканчиваются
+      на {{ research.v3.today.date }}; перед сделкой проверьте live-цену, стакан, borrow/funding и новости.</p>
+    <div class="res-meta">
+      <span>Режим <b>{{ research.v3.today.regime.gate }}</b> · гейт
+        <b>{{ 'открыт' if research.v3.today.regime.gate_open else 'закрыт' }}</b></span>
+      <span>BTC к 200DMA <b>{{ "%+.1f%%"|format(research.v3.today.regime.btc_dev_200dma_pct) }}</b></span>
+      <span>Вселенная <b>{{ research.v3.today.regime.universe }}</b></span>
+      <span>Цель <b>{{ "%.2f"|format(research.v3.today.goal) }}x</b> · сумма <b>{{ research.v3.today.amount }}</b> ₽ · срок <b>{{ research.v3.today.horizon }} дн.</b></span>
+      <span>Издержки симулятора <b>{{ "%.3f%%"|format(research.v3.fees.fee_side * 100) }}</b>/сторону +
+        <b>{{ "%.3f%%"|format(research.v3.fees.funding * 100) }}</b>/день (не равны демо-комиссии терминала)</span>
+    </div>
+    {% set liquid_rows = research.v3.today.candidates|selectattr('liquid')|list %}
+    <p class="res-note">Ликвидные альты под текущие параметры (объём ≥ ${{ research.v3.liquid_qvol_m }}M/день):
+      {% if liquid_rows %}<b>{{ liquid_rows|map(attribute='base')|join(', ') }}</b> — {{ liquid_rows|length }} из {{ research.v3.today.candidates|length }} кандидатов.
+      {% else %}<b>нет</b> — все кандидаты ниже порога ликвидности.
+      {% endif %}
+      {% if not research.v3.today.regime.gate_open %}Гейт закрыт: подсветка означает ликвидность, а не разрешение торговать.{% endif %}
+    </p>
+
+    {% if research.v3.today.feasibility %}
+    <div class="tbl-wrap short">
+      <table class="tbl" id="res-v3-feas">
+        <thead><tr><th>Окно</th><th class="num">Средн.</th><th class="num">P(цели)</th>
+          <th class="num">Убыток</th><th class="num">DD95</th><th class="num">Сделок</th>
+          <th class="num">PF</th><th class="num">К крайу</th><th class="num">Лет до цели</th></tr></thead>
+        <tbody>
+          {% for tag, row in research.v3.today.feasibility.items() %}
+          <tr><td>{{ 'Полный период' if tag=='full' else 'Последний год' }}</td>
+            <td class="num">{{ "%.3f"|format(row.mean) }}</td>
+            <td class="num">{{ "%.2f%%"|format(row.p_goal) }}</td>
+            <td class="num down">{{ "%.2f%%"|format(row.p_loss) }}</td>
+            <td class="num down">{{ "%.1f%%"|format(row.dd95) }}</td>
+            <td class="num">{{ row.trades }}</td>
+            <td class="num">{{ "%.2f"|format(row.pf) }}</td>
+            <td class="num">{{ "%.2f%%"|format(row.e_trade) }}</td>
+            <td class="num">{{ row.years_to_goal if row.years_to_goal is not none else '—' }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="res-sub">Требуемый край на сделку <b>{{ "%.2f%%"|format(research.v3.today.required_edge) }}</b>,
+      измеренный <b>{{ "%.2f%%"|format(research.v3.today.measured_edge) }}</b>. Цель достижима в полной выборке,
+      но на последнем году запас невелик — это оценка по снимку, а не прогноз.</p>
+    {% endif %}
+
+    {% if research.v3.today.candidates %}
+    <h3 class="res-title">Кандидаты на {{ research.v3.today.date }} (шорт)</h3>
+    <div class="tbl-wrap short">
+      <table class="tbl" id="res-v3-candidates">
+        <thead><tr><th>#</th><th>Альт</th><th class="num">Цена</th><th class="num">Мин20</th>
+          <th class="num">До пробоя</th><th class="num">Vol30</th><th class="num">Объём $M</th>
+          <th class="num">Залог ₽</th><th class="num">Стоп</th><th class="num">Цель</th></tr></thead>
+        <tbody>
+          {% for row in research.v3.today.candidates %}
+          <tr class="{{ 'v3-liquid' if row.liquid else '' }}"><td class="num">{{ loop.index }}</td>
+            <td><b>{{ row.base }}</b>{% if row.liquid %} <span class="badge liquid" title="Объём ≥ ${{ research.v3.liquid_qvol_m }}M/день">ликвидный</span>{% endif %}</td>
+            <td class="num">{{ "%.6g"|format(row.close) }}</td>
+            <td class="num">{{ "%.6g"|format(row.lo20) }}</td>
+            <td class="num down">{{ "%+.2f%%"|format(row.dist_lo20_pct) }}</td>
+            <td class="num">{{ "%.1f%%"|format(row.vol30_pct) }}</td>
+            <td class="num">{{ "%.1f"|format(row.qvol_m) }}</td>
+            <td class="num">{{ row.margin_rub }}</td>
+            <td class="num up">{{ "%.6g"|format(row.stop_price) }}</td>
+            <td class="num down">{{ "%.6g"|format(row.target_price) }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="res-note">На дату среза пробоев нет — стратегия вне рынка.</p>
+    {% endif %}
+
+    {% if research.v3.today.watch %}
+    <h3 class="res-title">У порога пробоя · наблюдение</h3>
+    <div class="tbl-wrap short">
+      <table class="tbl" id="res-v3-watch">
+        <thead><tr><th>#</th><th>Альт</th><th class="num">Цена</th><th class="num">Мин20</th>
+          <th class="num">До пробоя</th><th class="num">Vol30</th><th class="num">Объём $M</th></tr></thead>
+        <tbody>
+          {% for row in research.v3.today.watch %}
+          <tr class="{{ 'v3-liquid' if row.liquid else '' }}"><td class="num">{{ loop.index }}</td>
+            <td><b>{{ row.base }}</b>{% if row.liquid %} <span class="badge liquid" title="Объём ≥ ${{ research.v3.liquid_qvol_m }}M/день">ликвидный</span>{% endif %}</td>
+            <td class="num">{{ "%.6g"|format(row.close) }}</td>
+            <td class="num">{{ "%.6g"|format(row.lo20) }}</td>
+            <td class="num {{ 'down' if row.dist_lo20_pct < 0 else '' }}">{{ "%+.2f%%"|format(row.dist_lo20_pct) }}</td>
+            <td class="num">{{ "%.1f%%"|format(row.vol30_pct) }}</td>
+            <td class="num">{{ "%.1f"|format(row.qvol_m) }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if research.v3.walk %}
+    <h3 class="res-title">Walk-forward · вневыборочная проверка</h3>
+    <p class="res-note">Параметры выбирались на train и применялись к test без подгонки. Деградация — разница
+      среднего множителя test − train; отрицательное значение честно показывает падение вне выборки.</p>
+    <div class="tbl-wrap short">
+      <table class="tbl" id="res-v3-walk">
+        <thead><tr><th>Фолд</th><th>Выбранный конфиг</th><th class="num">Train</th>
+          <th class="num">Test</th><th class="num">Δ</th><th class="num">P(цели) train</th>
+          <th class="num">P(цели) test</th><th class="num">Убыток test</th></tr></thead>
+        <tbody>
+          {% for row in research.v3.walk %}
+          <tr><td><b>{{ row.fold }}</b></td><td>{{ row.chosen }}</td>
+            <td class="num">{{ "%.3f"|format(row.train.mean) }}</td>
+            <td class="num">{{ "%.3f"|format(row.test.mean) }}</td>
+            <td class="num down">{{ "%+.3f"|format(row.delta) }}</td>
+            <td class="num">{{ "%.2f%%"|format(row.train.p_goal) }}</td>
+            <td class="num">{{ "%.2f%%"|format(row.test.p_goal) }}</td>
+            <td class="num down">{{ "%.2f%%"|format(row.test.p_loss) }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if research.v3.placebo %}
+    <h3 class="res-title">Плацебо · что ломает стратегию</h3>
+    <p class="res-note">БАЗА — зафиксированная конфигурация; остальные строки заменяют один элемент.
+      Если «сигнал=random» или «сторона=long» дают сравнимый результат, выводы об edge несостоятельны.</p>
+    <div class="tbl-wrap short">
+      <table class="tbl" id="res-v3-placebo">
+        <thead><tr><th>Вариант</th><th class="num">Средн.</th><th class="num">P(цели)</th>
+          <th class="num">Убыток</th><th class="num">Win%</th><th class="num">PF</th>
+          <th class="num">E/сделку</th></tr></thead>
+        <tbody>
+          {% for row in research.v3.placebo %}
+          <tr><td>{% if row.name == 'БАЗА' %}<span class="badge ok">БАЗА</span>{% else %}{{ row.name }}{% endif %}</td>
+            <td class="num {{ 'up' if row.stats.mean > 1 else 'down' }}">{{ "%.3f"|format(row.stats.mean) }}</td>
+            <td class="num">{{ "%.2f%%"|format(row.stats.p_goal) }}</td>
+            <td class="num down">{{ "%.2f%%"|format(row.stats.p_loss) }}</td>
+            <td class="num">{{ "%.1f%%"|format(row.stats.win) }}</td>
+            <td class="num">{{ "%.2f"|format(row.stats.pf) }}</td>
+            <td class="num {{ 'up' if row.stats.e_trade > 0 else 'down' }}">{{ "%.2f%%"|format(row.stats.e_trade) }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+    <p class="res-sub">Источник v3: <code>scripts/dd2_data/dd_today.json</code>,
+      <code>dd_walk_wf.json</code>, <code>dd_walk_placebo.json</code>; в терминал попадают только
+      опубликованные агрегаты. Дневные свечи скрывают внутридневной риск исполнения стопов.</p>
+    {% endif %}
+
     <h3 class="res-title">Базовые вероятности по режиму BTC</h3>
     <div class="tbl-wrap short">
       <table class="tbl" id="res-regimes">

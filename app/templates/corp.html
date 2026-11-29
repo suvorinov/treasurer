@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Корпоративные облигации{% endblock %}
+{% block content %}
+<div class="page-head reveal">
+  <div><h1>Корпоративные облигации</h1>
+    <p>Котировки Мосбиржи (TQCB), доходность к погашению, дисконт и календарь купонов. рублёвые выпуски без структурных нот и валютных облигаций. Расчёт ИИС-3 и лесенка погашений — по той же модели, что и для ОФЗ: для плавающих купонов и амортизации это приближение.</p></div>
+  <div class="nav-badges"><span class="badge" id="src-corp">Корп.: —</span></div>
+</div>
+
+{% include "_deck_corp.html" %}
+{% include "_corp_panel.html" %}
+{% include "_corp_curve.html" %}
+{% include "_calc.html" %}
+{% include "_ladder.html" %}
+{% endblock %}

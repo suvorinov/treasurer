@@ -8,7 +8,7 @@ from fastapi import Request
 
 from .analytics import select
 from .db import q
-from .models import Bond
+from .models import Bond, CorpBond
 from .state import ST
 
 
@@ -57,6 +57,23 @@ def view_bonds(p: dict[str, Any]) -> list[Bond]:
     keys = {"ytm": lambda b: b.ytm, "price": lambda b: b.price, "discount": lambda b: b.discount,
             "years": lambda b: b.years, "coupon": lambda b: b.coupon_pct,
             "turnover": lambda b: b.turnover, "name": lambda b: b.name}
+    key = keys.get(p["sort"], keys["ytm"])
+    return sorted(rows, key=key, reverse=p["dir"] == "desc")
+
+
+def view_corp(p: dict[str, Any]) -> list[CorpBond]:
+    """Аналог view_bonds для корпоративных облигаций."""
+    watch = {w["secid"] for w in q("SELECT * FROM watch")}
+    rows = select(ST.corp_bonds, p["horizon"], p["minturn"], p["metric"])
+    if p["watch"]:
+        rows = [b for b in rows if b.secid in watch]
+    if p["q"]:
+        rows = [b for b in rows if p["q"] in b.secid.lower() or p["q"] in b.name.lower()
+                or p["q"] in b.issuer.lower()]
+    keys = {"ytm": lambda b: b.ytm, "price": lambda b: b.price,
+            "discount": lambda b: b.discount, "years": lambda b: b.years,
+            "coupon": lambda b: b.coupon_pct, "turnover": lambda b: b.turnover,
+            "name": lambda b: b.name, "listing": lambda b: b.list_level}
     key = keys.get(p["sort"], keys["ytm"])
     return sorted(rows, key=key, reverse=p["dir"] == "desc")
 

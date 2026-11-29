@@ -20,3 +20,7 @@ scripts/data/
 # Research bulk data
 research/dd2_data/prices/
 research/dd2_data/dd_windows*.csv
+scripts/dd2_data/prices/
+scripts/dd2_data/dd_windows*.csv
+scripts/dd2_data/dd_today_candidates.csv
+scripts/dd2_data/logs/

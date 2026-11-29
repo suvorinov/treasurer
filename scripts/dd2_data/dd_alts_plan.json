@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "as_of": "2026-11-28",
+    "horizon_days": 5,
+    "fee_side": 0.001,
+    "min_qvol": 300000,
+    "min_trades": 30,
+    "assets_loaded": 392,
+    "candidates": 1,
+    "note": "Сигнал на последней доступной дневной свече. Не торговый сигнал."
+  },
+  "candidates": [
+    {
+      "base": "BDX",
+      "qvol_m": 0.49,
+      "date": "2026-11-28",
+      "signal": "dip1 -3% s2/t4 h3",
+      "hold_days": 3,
+      "entry": 0.05207,
+      "take_profit": 0.054153,
+      "stop_loss": 0.051029,
+      "break_even": 0.052174,
+      "net_at_target_pct": 3.8,
+      "net_at_stop_pct": -2.2,
+      "hold_until": "2026-12-01",
+      "stats": {
+        "trades": 68,
+        "win": 47.1,
+        "net_pct": 9.01,
+        "pf": 1.084,
+        "maxdd_pct": -22.55,
+        "pos_years": 2,
+        "years": 3,
+        "score": 4.385
+      }
+    }
+  ]
+}

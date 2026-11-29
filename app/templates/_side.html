@@ -1,14 +1,14 @@
 <section id="side" class="reveal">
   <div class="side-grid">
     <div class="panel">
-      <div class="p-head"><span class="mark"></span><h2>Наблюдение</h2><div class="sp"><span class="cnt">перетащите для порядка</span></div></div>
+      <div class="p-head"><span class="mark"></span><h2>Наблюдение</h2><div class="sp"><span class="cnt">{% if page == 'crypto' %}пары с оповещениями{% else %}перетащите для порядка{% endif %}</span></div></div>
       <div class="wl" id="wl"></div>
     </div>
     <div class="panel">
       <div class="p-head"><span class="mark vi"></span><h2>Оповещения</h2></div>
       <div class="al" id="al"></div>
       <div class="form">
-        <select id="f-kind"><option value="ytm">YTM выпуска</option><option value="price">Цена выпуска</option><option value="spread">Спред пары</option></select>
+        <select id="f-kind">{% if page == 'crypto' %}<option value="spread">Спред пары</option>{% else %}<option value="ytm">YTM выпуска</option><option value="price">Цена выпуска</option><option value="spread">Спред пары</option>{% endif %}</select>
         <select id="f-target"></select>
         <select id="f-op"><option value="gte">≥</option><option value="lte">≤</option></select>
         <input type="number" id="f-val" value="17" step="0.1">

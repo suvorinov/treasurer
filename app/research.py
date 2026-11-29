@@ -20,6 +20,11 @@ LATEST_DIR = RESEARCH_LATEST_DIR
 REGIMES = (("all", "Все окна"), ("risk_on", "Risk-on · BTC > 200DMA"),
            ("risk_off", "Risk-off · BTC < 200DMA"))
 
+# Подсветка «ликвидных альтов» в v3: запас объёма должен быть заметно выше
+# порога отбора вселенной (MIN_QVOL=1M/день). BTC и стейблкоины не альты.
+V3_LIQUID_QVOL = 10_000_000
+V3_NOT_ALTS = {"BTC", "USDT", "USDC", "DAI", "RLUSD", "FDUSD", "TUSD", "BUSD", "USDE"}
+
 # Показательные конфигурации сетки масштабирования (есть в текущем снимке).
 SIM_KEYS = (
     "w0.05 pos20", "w0.10 pos10", "gov 0.15/0.25/0.35",
@@ -90,6 +95,206 @@ def _num(value, default=0.0):
         return float(value)
     except (TypeError, ValueError):
         return default
+
+
+def _v3_stats(block) -> dict:
+    """Сжимает метрики симуляции до того, что реально показывается в UI."""
+    if not isinstance(block, dict):
+        return {}
+    return {
+        "runs": int(_num(block.get("runs"))),
+        "mean": round(_num(block.get("mean"), 1.0), 3),
+        "median": round(_num(block.get("median"), 1.0), 3),
+        "p_goal": round(_num(block.get("p_goal")), 2),
+        "p_loss": round(_num(block.get("p_loss")), 2),
+        "p_dd30": round(_num(block.get("p_dd30")), 2),
+        "dd95": round(_num(block.get("dd95")), 1),
+        "win": round(_num(block.get("win")), 1),
+        "pf": round(_num(block.get("pf")), 2),
+        "e_trade": round(_num(block.get("e_trade")), 2),
+        "trades": round(_num(block.get("trades")), 1),
+        "cost": round(_num(block.get("cost")), 2),
+    }
+
+
+def _v3_row(row) -> dict:
+    if not isinstance(row, dict):
+        return {}
+    return {
+        "base": str(row.get("base", "")),
+        "close": _num(row.get("close")),
+        "lo20": _num(row.get("lo20")),
+        "dist_lo20_pct": round(_num(row.get("dist_lo20")) * 100, 2),
+        "vol30_pct": round(_num(row.get("vol30")) * 100, 1),
+        "qvol_m": round(_num(row.get("qvol30")) / 1e6, 2),
+        "liquid": (str(row.get("base", "")).upper() not in V3_NOT_ALTS
+                   and _num(row.get("qvol30")) >= V3_LIQUID_QVOL),
+        "margin_rub": int(_num(row.get("margin_rub"))),
+        "stop_price": _num(row.get("stop_price")),
+        "target_price": _num(row.get("target_price")),
+    }
+
+
+def _v3_snapshot() -> dict:
+    """Снимок v3: шорт breakdown на сегодня + проверка walk-forward."""
+    today = _load("dd_v3_today.json")
+    walk = _load("dd_v3_walk_wf.json")
+    placebo = _load("dd_v3_walk_placebo.json")
+
+    walk_block = walk.get("walk_forward")
+    walk_block = walk_block if isinstance(walk_block, dict) else {}
+    rows = []
+    for fold, block in walk_block.items():
+        if not isinstance(block, dict):
+            continue
+        train = _v3_stats(block.get("train"))
+        test = _v3_stats(block.get("test"))
+        rows.append({
+            "fold": str(fold),
+            "chosen": str(block.get("chosen", "")),
+            "train": train,
+            "test": test,
+            "delta": round(_num(test.get("mean"), 1.0) - _num(train.get("mean"), 1.0), 3),
+        })
+
+    placebo_block = placebo.get("placebo")
+    placebo_block = placebo_block if isinstance(placebo_block, dict) else {}
+    placebo_rows = []
+    for name, block in placebo_block.items():
+        if not isinstance(block, dict):
+            continue
+        stats = _v3_stats(block.get("stats"))
+        cfg = block.get("cfg") if isinstance(block.get("cfg"), dict) else {}
+        placebo_rows.append({"name": str(name), "stats": stats, "cfg": {
+            "side": cfg.get("side", ""), "signal": cfg.get("signal", ""),
+            "gate": cfg.get("gate", ""),
+        }})
+
+    cfg = today.get("config") if isinstance(today.get("config"), dict) else {}
+    regime = today.get("regime") if isinstance(today.get("regime"), dict) else {}
+    feas_raw = today.get("feasibility") if isinstance(today.get("feasibility"), dict) else {}
+    feas = {}
+    for tag in ("full", "recent"):
+        block = feas_raw.get(tag)
+        if not isinstance(block, dict):
+            continue
+        stats = _v3_stats(block)
+        stats["years_to_goal"] = feas_raw.get(f"{tag}_years_to_goal")
+        stats["annual"] = feas_raw.get(f"{tag}_annual")
+        feas[tag] = stats
+
+    candidates = [_v3_row(r) for r in (today.get("candidates") or [])][:10]
+    watch = [_v3_row(r) for r in (today.get("watch") or [])][:8]
+    candidates = [r for r in candidates if r]
+    watch = [r for r in watch if r]
+
+    return {
+        "available": bool(today.get("date") or rows or placebo_rows),
+        "today": {
+            "date": str(today.get("date", "")),
+            "goal": round(_num(today.get("goal"), 1.0), 3),
+            "amount": int(_num(today.get("amount"))),
+            "horizon": int(_num(today.get("horizon"), 150)),
+            "regime": {
+                "btc_dev_200dma_pct": round(_num(regime.get("btc_dev_200dma")) * 100, 1),
+                "gate": regime.get("gate", ""),
+                "gate_open": bool(regime.get("gate_open")),
+                "universe": int(_num(regime.get("universe"))),
+            },
+            "feasibility": feas,
+            "required_edge": round(_num(feas_raw.get("required_edge_per_trade")), 2),
+            "measured_edge": round(_num(feas_raw.get("measured_edge_per_trade")), 2),
+            "candidates": candidates,
+            "watch": watch,
+        },
+        "walk": rows,
+        "placebo": placebo_rows,
+        "liquid_qvol_m": int(V3_LIQUID_QVOL / 1e6),
+        "fees": {
+            "fee_side": _num(cfg.get("fee"), 0.001),
+            "funding": _num(cfg.get("funding"), 0.0003),
+            "terminal": FEE_RATE,
+        },
+    }
+
+
+def _forecast_row(row) -> dict:
+    """Одна строка сценарного прогноза: квантили и вероятности по горизонтам."""
+    if not isinstance(row, dict):
+        return {}
+    horizons = {}
+    raw = row.get("horizons")
+    if isinstance(raw, dict):
+        for key, block in raw.items():
+            try:
+                horizon = int(key)
+            except (TypeError, ValueError):
+                continue
+            if not isinstance(block, dict):
+                continue
+            horizons[horizon] = {
+                "p10": round(_num(block.get("p10")), 1),
+                "p50": round(_num(block.get("p50")), 1),
+                "p90": round(_num(block.get("p90")), 1),
+                "p_up20": round(_num(block.get("p_up20")), 1),
+                "p_up50": round(_num(block.get("p_up50")), 1),
+                "p_2x": round(_num(block.get("p_2x")), 1),
+                "p_loss": round(_num(block.get("p_loss")), 1),
+                "dd95": round(_num(block.get("dd95")), 1),
+                "samples": int(_num(block.get("samples"))),
+                "base_samples": int(_num(block.get("base_samples"))),
+                "basis": str(block.get("basis", "")),
+                "confidence": int(_num(block.get("confidence"))),
+                "shrink": round(_num(block.get("shrink")), 2),
+            }
+    base = str(row.get("base", ""))
+    if not base or not horizons:
+        return {}
+    return {
+        "base": base,
+        "close": _num(row.get("close")),
+        "qvol_m": round(_num(row.get("qvol_m")), 2),
+        "ret365_pct": round(_num(row.get("ret365_pct")), 1),
+        "dd365_pct": round(_num(row.get("dd365_pct")), 1),
+        "vol30_pct": round(_num(row.get("vol30_pct")), 1),
+        "trend": str(row.get("trend", "")),
+        "horizons": horizons,
+    }
+
+
+def _forecast_snapshot() -> dict:
+    """Сценарный bootstrap роста альтов, отдельный от v3-шорта."""
+    raw = _load("dd_forecast.json")
+    rows = [_forecast_row(r) for r in (raw.get("rows") or [])]
+    rows = [r for r in rows if r]
+    # По умолчанию показываем горизонт 90 дней; он есть у всех монет с историей.
+    rows.sort(key=lambda r: -r["horizons"].get(90, {}).get("p_up20", 0))
+    horizons = []
+    for value in (raw.get("horizons") or []):
+        try:
+            horizons.append(int(value))
+        except (TypeError, ValueError):
+            continue
+    if not horizons:
+        horizons = sorted({h for r in rows for h in r["horizons"]})
+    regime = raw.get("regime") if isinstance(raw.get("regime"), dict) else {}
+    caveats = raw.get("caveats") if isinstance(raw.get("caveats"), list) else []
+    return {
+        "available": bool(rows),
+        "as_of": str(raw.get("as_of") or raw.get("date", "")),
+        "built_at": str(raw.get("built_at", "")),
+        "method": str(raw.get("method", "bootstrap_shrunk")),
+        "horizons": horizons,
+        "runs": int(_num(raw.get("runs"))),
+        "universe": int(_num(raw.get("universe"))),
+        "min_qvol_m": round(_num(raw.get("min_qvol")) / 1e6, 2),
+        "regime": {
+            "bucket": str(regime.get("bucket", "")),
+            "btc_dev_200dma_pct": round(_num(regime.get("btc_dev_200dma_pct")), 1),
+        },
+        "caveats": [str(x) for x in caveats],
+        "rows": rows,
+    }
 
 
 def snapshot() -> dict:
@@ -348,4 +553,6 @@ def snapshot() -> dict:
             "buy": actions.get("buy", []) if isinstance(actions.get("buy"), list) else [],
             "exit": actions.get("exit", []) if isinstance(actions.get("exit"), list) else [],
         },
+        "v3": _v3_snapshot(),
+        "forecast": _forecast_snapshot(),
     }

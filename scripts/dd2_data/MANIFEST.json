@@ -1,0 +1,105 @@
+{
+  "schema": "h1-snapshot/1",
+  "built_at": "2026-11-28T17:07:47+00:00",
+  "environment": {
+    "python": "3.12.3",
+    "ccxt": "4.5.94",
+    "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39"
+  },
+  "report_params": {
+    "dd_features.py": {
+      "min_age": 90,
+      "min_qvol": 0
+    },
+    "dd_combo.py": {
+      "window": 150,
+      "min_qvol": 1000000
+    }
+  },
+  "windows": {
+    "count": 90325,
+    "assets": 455,
+    "first_start": "2023-12-29",
+    "last_start": "2026-07-01",
+    "last_end": "2026-11-28"
+  },
+  "prices": {
+    "files": 1241,
+    "first_date": "2023-11-29",
+    "last_date": "2026-11-28"
+  },
+  "files": {
+    "dd_windows.csv": {
+      "bytes": 4954434,
+      "sha256": "77511643e3442b59c6d46c0ffb895d8a3f0866cc8f98b67809b9e9bc963f7aa0"
+    },
+    "dd_summary.json": {
+      "bytes": 741,
+      "sha256": "ead0a9409e7068a47947da17c04640bf64daebfa71d1c91752b700ddbfe1c94a"
+    },
+    "dd_report.json": {
+      "bytes": 2912,
+      "sha256": "4c9ce3628454132ebf94abd31f10497f4c0f756233a8d3f16dcae833b4d80445"
+    },
+    "dd_features.json": {
+      "bytes": 4150,
+      "sha256": "26fb4d37afdae9ed98c9854334d0383aa5302b2b97a23e77b95ab8df86f69d8d"
+    },
+    "dd_combo.json": {
+      "bytes": 10459,
+      "sha256": "1988ba7cecda3a99c8142d230957d291e250427eb618a8fb8fc515657161bb4f"
+    },
+    "dd_path.json": {
+      "bytes": 21094,
+      "sha256": "5b62b7c52d2f60f190556f597baaa986205ca82fdf1b02e00334df177f784c98"
+    },
+    "dd_path2.json": {
+      "bytes": 754,
+      "sha256": "138128042778a8e74b69867573e78af769f0421778d961b163283175f8dca8d7"
+    },
+    "grid_gov.json": {
+      "bytes": 68485,
+      "sha256": "412688d38c051035a6971d21f5a0e1a9567b59dd6fc06660e809c343ed5c1d04"
+    },
+    "grid_nogov.json": {
+      "bytes": 68562,
+      "sha256": "6ac6f8f172635bc4785824c2323cab64cf8637131864f49669e5a97c48634534"
+    },
+    "scale2.json": {
+      "bytes": 32436,
+      "sha256": "f0bafae88337c1cfd1aeb01f31e89c17bedbcbcaf9c73cf20728746b470631ba"
+    },
+    "scale_t20.json": {
+      "bytes": 21302,
+      "sha256": "228e8bde459e2b35773fd77714e17211652a29141e3c7faeae06bdd5a7977dc9"
+    },
+    "scale_t40.json": {
+      "bytes": 21293,
+      "sha256": "76c1f0b47a7e854b80c46dbc425fea107254ce218de5b17a1b61283480c3e2e7"
+    },
+    "symbols.json": {
+      "bytes": 143613,
+      "sha256": "eaf98a139c622edf2fd7a8603a3a897b99625f42bb2e3f83eab32dd92659f01b"
+    },
+    "dd_alts.json": {
+      "bytes": 33781,
+      "sha256": "a8d77e16c55ffb477941953c7ed31cad072dd39760ecf648d8b24334ec75a912"
+    },
+    "dd_alts_plan.json": {
+      "bytes": 904,
+      "sha256": "4511a7905bddaa3603142897f1fbb3e10f04766419362f47dc7203702a9eee67"
+    },
+    "dd_alts_attractiveness.json": {
+      "bytes": 24321,
+      "sha256": "a3e3e8b9190ac16c144f4c2407924bf8c462de680fc393bc0773ec28d643df02"
+    },
+    "dd_alts_enrich.json": {
+      "bytes": 12370,
+      "sha256": "6917e43998db6dd0aafbd6ec44e0b5354dfc95051a6d94a0d552baa6c40d5a83"
+    },
+    "dd_alts_actions.json": {
+      "bytes": 26756,
+      "sha256": "ab895b0be2cdfb104692cc6083bcf308289e8b5c1bf09407ce217799415418c4"
+    }
+  }
+}

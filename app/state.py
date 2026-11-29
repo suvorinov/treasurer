@@ -9,9 +9,9 @@ from typing import Optional
 from .analytics import select
 from .config import FEE_RATE, POLL_DEFAULT
 from .db import LOCK, db, ex, push_event, q
-from .market import fetch_crypto, fetch_ofz, spreads
-from .models import Bond
-from .seed import seed_bonds, seed_crypto, seed_tape
+from .market import fetch_corp, fetch_crypto, fetch_ofz, spreads
+from .models import Bond, CorpBond
+from .seed import seed_bonds, seed_corp, seed_crypto, seed_tape
 
 
 class State:
@@ -19,10 +19,12 @@ class State:
 
     def __init__(self) -> None:
         self.bonds: list[Bond] = seed_bonds()
+        self.corp_bonds: list[CorpBond] = seed_corp()
         self.tickers: list[dict] = seed_crypto()
         self.tape: list[dict] = seed_tape()
         self.mode = "demo"
         self.ofz_error = ""
+        self.corp_error = ""
         self.crypto_error = ""
         self.updated = datetime.now().isoformat(timespec="seconds")
         self.leader: Optional[str] = None
@@ -45,6 +47,16 @@ async def poll_once(force_live: bool = False) -> None:
     except Exception as e:
         ST.ofz_error = str(e)[:180]
         ST.bonds = seed_bonds(jitter=True)
+    try:
+        corp = await fetch_corp()
+        if corp:
+            ST.corp_bonds = corp
+            ST.corp_error = ""
+        else:
+            raise RuntimeError("пустой ответ Мосбиржи (TQCB)")
+    except Exception as e:
+        ST.corp_error = str(e)[:180]
+        ST.corp_bonds = seed_corp(jitter=True)
     try:
         ST.tickers, ST.tape = await fetch_crypto()
         ST.crypto_error = ""
@@ -75,6 +87,13 @@ async def poll_once(force_live: bool = False) -> None:
                 if not last:
                     push_event("info", "coupon", f"{b.name}: купон {b.coupon:.2f} ₽ через {b.days_to_coupon} дн. — пора докупать")
 
+    # История корп. выпусков ведётся независимо от доступности ОФЗ; писать все
+    # 1200 бумаг каждые 30 секунд слишком дорого — достаточно лидеров оборота.
+    with LOCK, db() as c:
+        c.executemany("INSERT INTO corp_hist VALUES(?,?,?,?)",
+                      [(ts, b.secid, b.price, b.ytm) for b in ST.corp_bonds[:40]])
+        c.commit()
+
     sp = spreads(ST.tickers, FEE_RATE)
     if sp:
         with LOCK, db() as c:
@@ -82,15 +101,19 @@ async def poll_once(force_live: bool = False) -> None:
                           [(ts, s["symbol"], s["net"]) for s in sp[:12]])
             c.commit()
 
+    def find_bond(secid: str):
+        return (next((x for x in ST.bonds if x.secid == secid), None) or
+                next((x for x in ST.corp_bonds if x.secid == secid), None))
+
     for a in q("SELECT * FROM alerts"):
         val, hit, txt = a["value"], False, ""
         if a["kind"] == "ytm":
-            b = next((x for x in ST.bonds if x.secid == a["target"]), None)
+            b = find_bond(a["target"])
             if b:
                 hit = b.ytm >= val if a["op"] == "gte" else b.ytm <= val
                 txt = f"{b.name}: YTM {b.ytm:.2f}% {'≥' if a['op']=='gte' else '≤'} {val:.2f}%"
         elif a["kind"] == "price":
-            b = next((x for x in ST.bonds if x.secid == a["target"]), None)
+            b = find_bond(a["target"])
             if b:
                 hit = b.price <= val if a["op"] == "lte" else b.price >= val
                 txt = f"{b.name}: цена {b.price:.2f}% {'≤' if a['op']=='lte' else '≥'} {val:.2f}%"
@@ -105,6 +128,7 @@ async def poll_once(force_live: bool = False) -> None:
                 push_event("ok", "alert", txt)
 
     ex("DELETE FROM ofz_hist WHERE ts < ?", ((datetime.now() - timedelta(days=7)).isoformat(),))
+    ex("DELETE FROM corp_hist WHERE ts < ?", ((datetime.now() - timedelta(days=7)).isoformat(),))
     ex("DELETE FROM cr_hist WHERE ts < ?", ((datetime.now() - timedelta(days=7)).isoformat(),))
 
 

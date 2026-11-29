@@ -1,4 +1,4 @@
-"""Страницы терминала: обзор, ОФЗ, крипта и каталог документации.
+"""Страницы терминала: обзор, ОФЗ, корп. облигации, крипта и документация.
 
 Разметка вынесена в шаблоны; серверные HTML-фрагменты по-прежнему рендерятся
 до запуска JS и обновляются теми же URL /frag/* через общий core.js.
@@ -12,7 +12,10 @@ from fastapi.templating import Jinja2Templates
 
 from .config import TEMPLATES_DIR
 from .docs_registry import categories, doc_info, list_docs, resolve_path
-from .fragments import render_calc, render_crypto, render_ladder, render_ofz
+from .fragments import (
+    render_calc, render_corp, render_corp_calc, render_corp_ladder,
+    render_crypto, render_ladder, render_ofz,
+)
 from .research import snapshot as research_snapshot
 
 router = APIRouter()
@@ -36,6 +39,21 @@ async def ofz_page(r: Request) -> HTMLResponse:
                        ofz=await render_ofz(r),
                        calc=await render_calc(r),
                        ladder=await render_ladder(r))
+
+
+@router.get("/corp", response_class=HTMLResponse)
+async def corp_page(r: Request) -> HTMLResponse:
+    """Детальная страница корпоративных облигаций: таблица, калькулятор, лесенка."""
+    return await _page(r, "corp.html", page="corp",
+                       corp=await render_corp(r),
+                       calc=await render_corp_calc(r),
+                       ladder=await render_corp_ladder(r))
+
+
+@router.get("/corporate", response_class=HTMLResponse)
+async def corporate_alias(r: Request) -> HTMLResponse:
+    """Читаемый алиас для /corp."""
+    return await corp_page(r)
 
 
 @router.get("/crypto", response_class=HTMLResponse)

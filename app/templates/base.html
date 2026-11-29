@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}Казначей{% endblock %} · ОФЗ и крипта</title>
+<title>{% block title %}Казначей{% endblock %} · ОФЗ, корп. облигации и крипта</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -24,11 +24,12 @@
       <circle cx="31" cy="12" r="3.2" fill="url(#lg)"/>
       <path d="M9 31h22" stroke="#f5b544" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
     </svg>
-    <div><span>Казначей</span><span class="t2">ОФЗ · Крипта</span></div>
+    <div><span>Казначей</span><span class="t2">ОФЗ · Корп. · Крипта</span></div>
   </div>
   <div class="nav-links" id="navlinks">
     <a href="/" data-nav="home">Обзор</a>
     <a href="/ofz" data-nav="ofz">ОФЗ</a>
+    <a href="/corp" data-nav="corp">Корп. облигации</a>
     <a href="/crypto" data-nav="crypto">Крипта</a>
     <a href="/docs" data-nav="docs">Документация</a>
   </div>
@@ -44,6 +45,7 @@
 
 <div class="tape"><div class="tape-in" id="tape"></div></div>
 <div class="tape tape2"><span class="tape-label">Крипта</span><div class="tape-in" id="tape-crypto"></div></div>
+<div class="tape tape3"><span class="tape-label">Корп.</span><div class="tape-in" id="tape-corp"></div></div>
 
 <div class="shell">
   {% block content %}{% endblock %}

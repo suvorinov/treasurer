@@ -54,3 +54,17 @@ class Bond:
             days_to_coupon=self.days_to_coupon,
         )
         return d
+
+
+@dataclass
+class CorpBond(Bond):
+    """Корпоративная облигация Мосбиржи (борд TQCB).
+
+    Наследует всю финансовую логику ОФЗ-ПД, добавляя только метаданные
+    эмитента/credit-профиля. Расчёты ИИС-3 и лесенка работают с тем же API.
+    """
+
+    issuer: str = ""
+    bond_type: str = ""
+    coupon_kind: str = ""
+    list_level: int = 0

@@ -23,6 +23,12 @@ ISS_URL = (
     "https://iss.moex.com/iss/engines/stock/markets/bonds/boards/TQOB/"
     "securities.json?iss.meta=off&iss.only=securities,marketdata&limit=100"
 )
+# Корпоративные облигации; лимит 2000 покрывает весь борд TQCB за один запрос.
+CORP_ISS_URL = os.getenv(
+    "CORP_ISS_URL",
+    "https://iss.moex.com/iss/engines/stock/markets/bonds/boards/TQCB/"
+    "securities.json?iss.meta=off&iss.only=securities,marketdata&limit=2000",
+)
 
 
 def resolve_ca_bundle() -> Optional[str]:

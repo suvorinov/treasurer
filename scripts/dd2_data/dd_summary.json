@@ -1,0 +1,39 @@
+{
+  "version": "2.1",
+  "window_days": 150,
+  "dd_threshold": 0.3,
+  "top_n": 100,
+  "junk_dropped": 13,
+  "assets_loaded": 835,
+  "assets_used": 774,
+  "all": {
+    "windows": 90325,
+    "pct_dd_breach": 93.31,
+    "median_dd": -0.5699,
+    "p10_dd": -0.792,
+    "pct_2x": 4.52,
+    "pct_3x": 1.73,
+    "pct_5x": 0.38,
+    "pct_10x": 0.05
+  },
+  "risk_on": {
+    "windows": 39228,
+    "pct_dd_breach": 95.2,
+    "median_dd": -0.6375,
+    "p10_dd": -0.8281,
+    "pct_2x": 3.2,
+    "pct_3x": 1.33,
+    "pct_5x": 0.21,
+    "pct_10x": 0.0
+  },
+  "risk_off": {
+    "windows": 34199,
+    "pct_dd_breach": 90.69,
+    "median_dd": -0.4922,
+    "p10_dd": -0.7216,
+    "pct_2x": 6.89,
+    "pct_3x": 2.45,
+    "pct_5x": 0.59,
+    "pct_10x": 0.01
+  }
+}

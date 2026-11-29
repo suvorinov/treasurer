@@ -1,0 +1,86 @@
+<section class="panel research" id="forecast">
+  <div class="p-head">
+    <span class="mark vi"></span>
+    <h2>Прогноз роста альтов · сценарный bootstrap</h2>
+    <div class="sp">
+      {% set fr = research.freshness.datasets if research.freshness and research.freshness.datasets else {} %}
+      {% set ffr = fr.get('forecast_v3', {}) %}
+      {% set fst = ffr.get('status', 'unknown') %}
+      <span class="fresh {{ 'ok' if fst=='ok' else ('stale' if fst=='stale' else ('error' if fst=='error' else '')) }}">
+        {{ 'актуально' if fst=='ok' else ('устарело' if fst=='stale' else ('ошибка обновления' if fst=='error' else 'архив')) }}
+      </span>
+    </div>
+  </div>
+  <div class="p-body">
+    {% if research.available and research.forecast.available %}
+    <p class="res-note">Не предсказание цены, а распределение исходов: для каждой монеты бутстрепятся её
+      исторические окна с похожим режимом BTC и трендом, затем оценка сжимается к её же безусловной базе.
+      P10/P50/P90 — квантили результата, P(+20%) и P(2x) — доли сценариев, DD95 — типичная глубокая просадка
+      внутри окна. Это отдельный аналитический снимок, не живой сигнал и не таблицы покупки выше.</p>
+    <div class="res-meta">
+      <span>Срез <b>{{ research.forecast.as_of }}</b></span>
+      <span>Режим <b>{{ research.forecast.regime.bucket }}</b> · BTC к 200DMA
+        <b>{{ "%+.1f%%"|format(research.forecast.regime.btc_dev_200dma_pct) }}</b></span>
+      <span>Монет <b>{{ research.forecast.rows|length }}</b> из <b>{{ research.forecast.universe }}</b></span>
+      <span>Прогонов <b>{{ research.forecast.runs }}</b> на горизонт</span>
+      <span>Метод <b>{{ research.forecast.method }}</b></span>
+    </div>
+    {% set default_h = 90 if 90 in research.forecast.horizons else research.forecast.horizons[0] %}
+    <div class="forecast-tabs" id="forecast-tabs">
+      {% for h in research.forecast.horizons %}
+      <button type="button" class="btn xs {{ 'on' if h == default_h else '' }}" data-forecast-h="{{ h }}">{{ h }} дн.</button>
+      {% endfor %}
+    </div>
+    {% for h in research.forecast.horizons %}
+    <div class="forecast-view" data-forecast-view="{{ h }}" {% if h != default_h %}hidden{% endif %}>
+      <div class="tbl-wrap short">
+        <table class="tbl" id="res-forecast-{{ h }}">
+          <thead><tr>
+            <th title="Позиция в таблице">#</th>
+            <th title="Базовый актив (альткоин)">Альт</th>
+            <th class="num" title="30-дневный объём на срезе">Объём $M</th>
+            <th title="Цена относительно SMA50">Тренд</th>
+            <th class="num" title="10-й перцентиль результата за окно">P10</th>
+            <th class="num" title="Медианный результат за окно">P50</th>
+            <th class="num" title="90-й перцентиль результата за окно">P90</th>
+            <th class="num" title="Доля сценариев с ростом от 20%">P(+20%)</th>
+            <th class="num" title="Доля сценариев с удвоением цены">P(2x)</th>
+            <th class="num" title="Доля сценариев с убытком">P(убытка)</th>
+            <th class="num" title="5-й перцентиль просадки внутри окна">DD95</th>
+            <th title="Сколько похожих окон найдено и какова база сравнения">Окон / база</th>
+          </tr></thead>
+          <tbody>
+            {% for row in research.forecast.rows %}
+            {% set s = row.horizons.get(h, {}) %}
+            <tr>
+              <td class="num">{{ loop.index }}</td>
+              <td><b>{{ row.base }}</b></td>
+              <td class="num">{{ "%.2f"|format(row.qvol_m) }}</td>
+              <td class="{{ 'up' if row.trend=='рост' else 'down' }}">{{ row.trend }}</td>
+              <td class="num {{ 'up' if s.get('p10',0)>0 else 'down' }}">{{ "%+.1f%%"|format(s.get('p10',0)) }}</td>
+              <td class="num {{ 'up' if s.get('p50',0)>0 else 'down' }}"><b>{{ "%+.1f%%"|format(s.get('p50',0)) }}</b></td>
+              <td class="num {{ 'up' if s.get('p90',0)>0 else 'down' }}">{{ "%+.1f%%"|format(s.get('p90',0)) }}</td>
+              <td class="num">{{ "%.1f%%"|format(s.get('p_up20',0)) }}</td>
+              <td class="num">{{ "%.1f%%"|format(s.get('p_2x',0)) }}</td>
+              <td class="num down">{{ "%.1f%%"|format(s.get('p_loss',0)) }}</td>
+              <td class="num down">{{ "%.1f%%"|format(s.get('dd95',0)) }}</td>
+              <td title="{{ s.get('samples',0) }} похожих окон; {{ s.get('base_samples',0) }} в базе; вес {{ s.get('shrink',0) }}">
+                {{ s.get('samples',0) }} /
+                {{ {'regime+trend':'режим+тренд','regime':'режим','trend':'тренд','liquid':'объём','empty':'нет'}.get(s.get('basis',''), s.get('basis','')) }}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endfor %}
+    <ul class="res-sub forecast-caveats">
+      {% for item in research.forecast.caveats %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+    {% else %}
+    <p class="res-note">Сценарный прогноз ещё не опубликован. Запустите
+      <code>scripts/refresh_research.py --v3-mode today</code> — прогноз публикуется вместе с v3-снимком.</p>
+    {% endif %}
+  </div>
+</section>

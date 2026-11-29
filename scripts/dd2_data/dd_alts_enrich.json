@@ -1,0 +1,408 @@
+{
+  "meta": {
+    "built_at": "2026-11-28T16:53:47.157546+00:00",
+    "assets": 15,
+    "sources": [
+      "coingecko:/coins/markets",
+      "binance:order_book",
+      "binance:funding_rate(best-effort)",
+      "manual:dd_alts_manual.json"
+    ],
+    "note": "Автоматические поля — рыночные/биржевые. Фундаментал/токеномика/unlocks/регуляторика/биржевые риски — ручной слой с источниками."
+  },
+  "assets": {
+    "TRX": {
+      "base": "TRX",
+      "symbol": "TRX/USDT",
+      "updated_at": "2026-11-28T16:53:22.869620+00:00",
+      "coingecko": {
+        "id": "tron",
+        "market_cap": 28461594705,
+        "fdv": 28461750232,
+        "fdv_mcap": 1.0000054644513638,
+        "circulating_supply": 95062058599.20456,
+        "total_supply": 95062578060.59106,
+        "max_supply": null,
+        "circ_ratio": 0.9999945355849053,
+        "ath_change_pct": -30.58238,
+        "atl_change_pct": 16492.7626
+      },
+      "micro": {
+        "symbol": "TRX/USDT",
+        "spread_bps": 3.338,
+        "slippage_buy_1k_bps": 1.669,
+        "slippage_sell_1k_bps": 1.669,
+        "slippage_buy_10k_bps": 1.669,
+        "slippage_sell_10k_bps": 1.669
+      },
+      "funding": {
+        "funding_rate": -0.00031589,
+        "funding_annualized": -0.34589955,
+        "funding_symbol": "TRX/USDT:USDT"
+      }
+    },
+    "LINK": {
+      "base": "LINK",
+      "symbol": "LINK/USDT",
+      "updated_at": "2026-11-28T16:53:37.218996+00:00",
+      "coingecko": {
+        "id": "chainlink",
+        "market_cap": 6991971143,
+        "fdv": 9117782373,
+        "fdv_mcap": 1.3040360417002368,
+        "circulating_supply": 766849970.424884,
+        "total_supply": 1000000000.0,
+        "max_supply": 1000000000.0,
+        "circ_ratio": 0.766849970424884,
+        "ath_change_pct": -82.70001,
+        "atl_change_pct": 6052.18695
+      },
+      "micro": {
+        "symbol": "LINK/USDT",
+        "spread_bps": 1.097,
+        "slippage_buy_1k_bps": 0.548,
+        "slippage_sell_1k_bps": 1.018,
+        "slippage_buy_10k_bps": 1.106,
+        "slippage_sell_10k_bps": 2.982
+      },
+      "funding": {
+        "funding_rate": 3.262e-05,
+        "funding_annualized": 0.035718900000000005,
+        "funding_symbol": "LINK/USDT:USDT"
+      }
+    },
+    "DBR": {
+      "base": "DBR",
+      "symbol": "DBR/USDT",
+      "updated_at": "2026-11-28T16:53:37.974461+00:00",
+      "micro": {
+        "symbol": "DBR/USDT",
+        "book_error": "binance does not have market symbol DBR/USDT"
+      },
+      "funding": {}
+    },
+    "GMX": {
+      "base": "GMX",
+      "symbol": "GMX/USDT",
+      "updated_at": "2026-11-28T16:53:38.124804+00:00",
+      "coingecko": {
+        "id": "gmx",
+        "market_cap": 90122948,
+        "fdv": 90122969,
+        "fdv_mcap": 1.0000002330150142,
+        "circulating_supply": 10750750.625986082,
+        "total_supply": 10750753.099900158,
+        "max_supply": 13250000.0,
+        "circ_ratio": 0.999999769884579,
+        "ath_change_pct": -90.79385,
+        "atl_change_pct": 74.3603
+      },
+      "micro": {
+        "symbol": "GMX/USDT",
+        "spread_bps": 23.838,
+        "slippage_buy_1k_bps": 11.919,
+        "slippage_sell_1k_bps": 11.919,
+        "slippage_buy_10k_bps": 36.759,
+        "slippage_sell_10k_bps": 36.122
+      },
+      "funding": {
+        "funding_rate": 3.693e-05,
+        "funding_annualized": 0.04043835,
+        "funding_symbol": "GMX/USDT:USDT"
+      }
+    },
+    "LTC": {
+      "base": "LTC",
+      "symbol": "LTC/USDT",
+      "updated_at": "2026-11-28T16:53:39.061021+00:00",
+      "coingecko": {
+        "id": "litecoin",
+        "market_cap": 3415636763,
+        "fdv": 3415762313,
+        "fdv_mcap": 1.0000367574214448,
+        "circulating_supply": 77876018.20167863,
+        "total_supply": 77878880.71084397,
+        "max_supply": 84000000.0,
+        "circ_ratio": 0.9999632440895503,
+        "ath_change_pct": -89.30974,
+        "atl_change_pct": 3717.56986
+      },
+      "micro": {
+        "symbol": "LTC/USDT",
+        "spread_bps": 2.28,
+        "slippage_buy_1k_bps": 2.184,
+        "slippage_sell_1k_bps": 1.14,
+        "slippage_buy_10k_bps": 3.398,
+        "slippage_sell_10k_bps": 3.12
+      },
+      "funding": {
+        "funding_rate": -4.18e-05,
+        "funding_annualized": -0.045771000000000006,
+        "funding_symbol": "LTC/USDT:USDT"
+      }
+    },
+    "SHIB": {
+      "base": "SHIB",
+      "symbol": "SHIB/USDT",
+      "updated_at": "2026-11-28T16:53:39.937861+00:00",
+      "coingecko": {
+        "id": "shiba-inu",
+        "market_cap": 2106764354,
+        "fdv": 2107685400,
+        "fdv_mcap": 1.0004371851072245,
+        "circulating_supply": 589237929754377.2,
+        "total_supply": 589495535798178.9,
+        "max_supply": null,
+        "circ_ratio": 0.9995630059463422,
+        "ath_change_pct": -95.85025,
+        "atl_change_pct": 6342989.26738
+      },
+      "micro": {
+        "symbol": "SHIB/USDT",
+        "spread_bps": 27.972,
+        "slippage_buy_1k_bps": 13.986,
+        "slippage_sell_1k_bps": 13.986,
+        "slippage_buy_10k_bps": 13.986,
+        "slippage_sell_10k_bps": 13.986
+      },
+      "funding": {}
+    },
+    "CAKE": {
+      "base": "CAKE",
+      "symbol": "CAKE/USDT",
+      "updated_at": "2026-11-28T16:53:40.389897+00:00",
+      "coingecko": {
+        "id": "pancakeswap-token",
+        "market_cap": 544530649,
+        "fdv": 562408323,
+        "fdv_mcap": 1.032831345733856,
+        "circulating_supply": 350681591.47932875,
+        "total_supply": 362194939.77895534,
+        "max_supply": 400000000.0,
+        "circ_ratio": 0.9682122883697571,
+        "ath_change_pct": -96.46927,
+        "atl_change_pct": 698.32626
+      },
+      "micro": {
+        "symbol": "CAKE/USDT",
+        "spread_bps": 6.437,
+        "slippage_buy_1k_bps": 3.219,
+        "slippage_sell_1k_bps": 8.349,
+        "slippage_buy_10k_bps": 8.118,
+        "slippage_sell_10k_bps": 13.774
+      },
+      "funding": {
+        "funding_rate": -4.69e-05,
+        "funding_annualized": -0.0513555,
+        "funding_symbol": "CAKE/USDT:USDT"
+      }
+    },
+    "PIEVERSE": {
+      "base": "PIEVERSE",
+      "symbol": "PIEVERSE/USDT",
+      "updated_at": "2026-11-28T16:53:41.316910+00:00",
+      "coingecko": {
+        "id": "pieverse",
+        "market_cap": 1052413419,
+        "fdv": 3830440105,
+        "fdv_mcap": 3.6396724289582627,
+        "circulating_supply": 274750000.0,
+        "total_supply": 1000000000.0,
+        "max_supply": 1000000000.0,
+        "circ_ratio": 0.27475,
+        "ath_change_pct": -28.12346,
+        "atl_change_pct": 3107.36499
+      },
+      "micro": {
+        "symbol": "PIEVERSE/USDT",
+        "book_error": "binance does not have market symbol PIEVERSE/USDT"
+      },
+      "funding": {
+        "funding_rate": 5e-05,
+        "funding_annualized": 0.05475000000000001,
+        "funding_symbol": "PIEVERSE/USDT:USDT"
+      }
+    },
+    "VVV": {
+      "base": "VVV",
+      "symbol": "VVV/USDT",
+      "updated_at": "2026-11-28T16:53:41.866711+00:00",
+      "micro": {
+        "symbol": "VVV/USDT",
+        "book_error": "binance does not have market symbol VVV/USDT"
+      },
+      "funding": {
+        "funding_rate": 5e-05,
+        "funding_annualized": 0.05475000000000001,
+        "funding_symbol": "VVV/USDT:USDT"
+      }
+    },
+    "JST": {
+      "base": "JST",
+      "symbol": "JST/USDT",
+      "updated_at": "2026-11-28T16:53:42.338382+00:00",
+      "coingecko": {
+        "id": "just",
+        "market_cap": 1180726634,
+        "fdv": 1180726634,
+        "fdv_mcap": 1.0,
+        "circulating_supply": 8018019892.341737,
+        "total_supply": 8018019892.341737,
+        "max_supply": 9900000000.0,
+        "circ_ratio": 1.0,
+        "ath_change_pct": -23.78269,
+        "atl_change_pct": 2992.60824
+      },
+      "micro": {
+        "symbol": "JST/USDT",
+        "spread_bps": 1.356,
+        "slippage_buy_1k_bps": 0.678,
+        "slippage_sell_1k_bps": 3.414,
+        "slippage_buy_10k_bps": 2.378,
+        "slippage_sell_10k_bps": 12.486
+      },
+      "funding": {
+        "funding_rate": -0.00022558,
+        "funding_annualized": -0.2470101,
+        "funding_symbol": "JST/USDT:USDT"
+      }
+    },
+    "RUNE": {
+      "base": "RUNE",
+      "symbol": "RUNE/USDT",
+      "updated_at": "2026-11-28T16:53:43.259177+00:00",
+      "coingecko": {
+        "id": "thorchain",
+        "market_cap": 185126096,
+        "fdv": 199058978,
+        "fdv_mcap": 1.0752615773845304,
+        "circulating_supply": 329029114.0,
+        "total_supply": 353792364.0,
+        "max_supply": 353792369.0,
+        "circ_ratio": 0.9300062620910609,
+        "ath_change_pct": -97.30366,
+        "atl_change_pct": 6509.7
+      },
+      "micro": {
+        "symbol": "RUNE/USDT",
+        "spread_bps": 17.809,
+        "slippage_buy_1k_bps": 26.52,
+        "slippage_sell_1k_bps": 8.905,
+        "slippage_buy_10k_bps": 26.695,
+        "slippage_sell_10k_bps": 8.905
+      },
+      "funding": {
+        "funding_rate": -0.00012852,
+        "funding_annualized": -0.14072939999999998,
+        "funding_symbol": "RUNE/USDT:USDT"
+      }
+    },
+    "KAS": {
+      "base": "KAS",
+      "symbol": "KAS/USDT",
+      "updated_at": "2026-11-28T16:53:44.182113+00:00",
+      "coingecko": {
+        "id": "kaspa",
+        "market_cap": 722013667,
+        "fdv": 722028732,
+        "fdv_mcap": 1.0000208652560034,
+        "circulating_supply": 27832816991.57077,
+        "total_supply": 27833397731.47216,
+        "max_supply": 28704026601.0,
+        "circ_ratio": 0.9999791351416384,
+        "ath_change_pct": -87.49454,
+        "atl_change_pct": 15063.85116
+      },
+      "micro": {
+        "symbol": "KAS/USDT",
+        "book_error": "binance does not have market symbol KAS/USDT"
+      },
+      "funding": {
+        "funding_rate": 5e-05,
+        "funding_annualized": 0.05475000000000001,
+        "funding_symbol": "KAS/USDT:USDT"
+      }
+    },
+    "BEAM": {
+      "base": "BEAM",
+      "symbol": "BEAM/USDT",
+      "updated_at": "2026-11-28T16:53:44.795060+00:00",
+      "coingecko": {
+        "id": "beam-2",
+        "market_cap": 175075472,
+        "fdv": 175075472,
+        "fdv_mcap": 1.0,
+        "circulating_supply": 57485935307.0,
+        "total_supply": 57485935307.0,
+        "max_supply": 57485935307.0,
+        "circ_ratio": 1.0,
+        "ath_change_pct": -93.10374,
+        "atl_change_pct": 150.95962
+      },
+      "micro": {
+        "symbol": "BEAM/USDT"
+      },
+      "funding": {}
+    },
+    "MORPHO": {
+      "base": "MORPHO",
+      "symbol": "MORPHO/USDT",
+      "updated_at": "2026-11-28T16:53:45.312325+00:00",
+      "coingecko": {
+        "id": "morpho",
+        "market_cap": 1126394652,
+        "fdv": 1595341766,
+        "fdv_mcap": 1.4163257639472528,
+        "circulating_supply": 706052255.0756757,
+        "total_supply": 1000000000.0,
+        "max_supply": 1000000000.0,
+        "circ_ratio": 0.7060522550756757,
+        "ath_change_pct": -61.7545,
+        "atl_change_pct": 123.66496
+      },
+      "micro": {
+        "symbol": "MORPHO/USDT",
+        "spread_bps": 12.539,
+        "slippage_buy_1k_bps": 6.27,
+        "slippage_sell_1k_bps": 6.27,
+        "slippage_buy_10k_bps": 11.344,
+        "slippage_sell_10k_bps": 10.421
+      },
+      "funding": {
+        "funding_rate": 5e-05,
+        "funding_annualized": 0.05475000000000001,
+        "funding_symbol": "MORPHO/USDT:USDT"
+      }
+    },
+    "ALGO": {
+      "base": "ALGO",
+      "symbol": "ALGO/USDT",
+      "updated_at": "2026-11-28T16:53:46.126964+00:00",
+      "coingecko": {
+        "id": "algorand",
+        "market_cap": 705993399,
+        "fdv": 705998773,
+        "fdv_mcap": 1.0000076119691879,
+        "circulating_supply": 9083339571.068792,
+        "total_supply": 9083408717.46178,
+        "max_supply": 10000000000.0,
+        "circ_ratio": 0.999992387616242,
+        "ath_change_pct": -97.81909,
+        "atl_change_pct": 11.52643
+      },
+      "micro": {
+        "symbol": "ALGO/USDT",
+        "spread_bps": 12.878,
+        "slippage_buy_1k_bps": 6.439,
+        "slippage_sell_1k_bps": 7.265,
+        "slippage_buy_10k_bps": 6.439,
+        "slippage_sell_10k_bps": 18.114
+      },
+      "funding": {
+        "funding_rate": -0.00010052,
+        "funding_annualized": -0.11006940000000001,
+        "funding_symbol": "ALGO/USDT:USDT"
+      }
+    }
+  }
+}

@@ -11,8 +11,8 @@ from .analytics import ladder, select, simulate
 from .config import CRYPTO_EXCHANGES, FEE_RATE, IIS_CAP, NDFL
 from .db import q
 from .market import spreads
-from .params import money, params, view_bonds
-from .seed import seed_bonds
+from .params import money, params, view_bonds, view_corp
+from .seed import seed_bonds, seed_corp
 from .state import ST
 
 router = APIRouter()
@@ -72,6 +72,62 @@ async def render_ofz(r: Request) -> str:
     <span class="src">{'Мосбиржа ISS · TQOB' if not ST.ofz_error else 'Посевные данные (сеть недоступна)'}</span></div>"""
 
 
+@router.get("/frag/corp", response_class=HTMLResponse)
+async def render_corp(r: Request) -> str:
+    """Таблица корпоративных облигаций для HTMX-подмены."""
+    p = params(r)
+    rows = view_corp(p)
+    watch = {w["secid"] for w in q("SELECT * FROM watch")}
+    lead = select(ST.corp_bonds, p["horizon"], p["minturn"], p["metric"])
+    lead_id = lead[0].secid if lead else ""
+    if not rows:
+        return ('<div class="empty"><b>Ничего не найдено</b>'
+                '<span>Ослабьте фильтр ликвидности или увеличьте горизонт.</span></div>')
+    body = []
+    for b in rows:
+        d = b.discount
+        tone = "t-gold" if d >= 25 else "t-amber" if d >= 12 else "t-cyan" if d >= 5 else "t-slate"
+        star = "on" if b.secid in watch else ""
+        crown = '<span class="crown" title="Лидер по выбранной метрике">◆</span>' if b.secid == lead_id else ""
+        soon = b.days_to_coupon <= 7
+        kind = (b.bond_type or "Корп. облигация").replace("Облигация с ", "")
+        body.append(f"""
+        <tr class="row" data-secid="{b.secid}" tabindex="0">
+          <td class="c-chk"><input type="checkbox" class="chk" data-secid="{b.secid}" aria-label="Выбрать {escape(b.name)}"></td>
+          <td class="c-star"><button class="star {star}" data-watch="{b.secid}" title="В наблюдение" aria-label="Наблюдать">★</button></td>
+          <td class="c-name"><div class="nm" title="{escape(b.issuer)}">{escape(b.name)}{crown}</div>
+            <div class="sub">{b.secid} · {escape(kind)}</div></td>
+          <td class="num">{b.price:.2f}<span class="unit">%</span></td>
+          <td class="num"><span class="pill {tone}">{'-' if d >= 0 else '+'}{abs(d):.1f}%</span></td>
+          <td class="num strong">{b.ytm:.2f}<span class="unit">%</span></td>
+          <td class="num">{b.coupon_pct:.2f}<span class="unit">%</span></td>
+          <td class="num {'soon' if soon else ''}">{b.days_to_coupon}<span class="unit">дн</span></td>
+          <td class="num">{b.years:.1f}</td>
+          <td class="num">{b.turnover/1e6:.0f}</td>
+          <td class="num">{b.list_level}</td>
+          <td class="c-go"><span class="chev">›</span></td>
+        </tr>""")
+    heads = [("name", "Выпуск"), ("price", "Цена"), ("discount", "Дисконт"), ("ytm", "YTM"),
+             ("coupon", "Купон %"), ("", "До купона"), ("years", "Лет"),
+             ("turnover", "Оборот, млн"), ("listing", "Листинг")]
+    th = []
+    for k, label in heads:
+        active = p["sort"] == k
+        arrow = "▼" if p["dir"] == "desc" else "▲"
+        attr = f'data-sort="{k}"' if k else ""
+        th.append(f'<th class="{"num" if k not in ("name",) else ""} {"act" if active else ""}" {attr}>'
+                  f'{label}{f"<i>{arrow}</i>" if active and k else ""}</th>')
+    return f"""
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th class="c-chk"><input type="checkbox" id="chk-all" aria-label="Выбрать все"></th><th class="c-star"></th>{''.join(th)}<th class="c-go"></th></tr></thead>
+        <tbody>{''.join(body)}</tbody>
+      </table>
+    </div>
+    <div class="tbl-foot"><span>Показано <b>{len(rows)}</b> выпусков · горизонт {p['horizon']:g} лет · метрика <b>{p['metric']}</b></span>
+    <span class="src">{'Мосбиржа ISS · TQCB' if not ST.corp_error else 'Посевные данные (сеть недоступна)'}</span></div>"""
+
+
 @router.get("/frag/crypto", response_class=HTMLResponse)
 async def render_crypto(r: Request) -> str:
     """Таблица спредов и котировок по биржам."""
@@ -126,15 +182,14 @@ async def render_crypto(r: Request) -> str:
     <span class="src">{'ccxt · ' + ', '.join(CRYPTO_EXCHANGES) if not ST.crypto_error else 'Посевные данные (биржи недоступны)'}</span></div>"""
 
 
-@router.get("/frag/calc", response_class=HTMLResponse)
-async def render_calc(r: Request) -> str:
-    """Сравнение обычного счёта и ИИС-3 для трёх бюджетов."""
+def _calc_html(r: Request, bonds: list, fallback: list) -> str:
+    """Общий рендер калькулятора для ОФЗ и корпоративных облигаций."""
     p = params(r)
-    ranked = select(ST.bonds, p["horizon"], p["minturn"], p["metric"])
+    ranked = select(bonds, p["horizon"], p["minturn"], p["metric"])
     # Калькулятор не должен пустовать из-за жёстких фильтров таблицы:
     # при отсутствии выборки берём любой выпуск из текущего снимка.
     if not ranked:
-        ranked = select(ST.bonds, 30, 0, "ytm") or seed_bonds()
+        ranked = select(bonds, 30, 0, "ytm") or fallback
     secid = r.query_params.get("secid")
     b = next((x for x in ranked if x.secid == secid), None) if secid else (ranked[0] if ranked else None)
     if not b:
@@ -173,11 +228,22 @@ async def render_calc(r: Request) -> str:
     <div class="calc-grid">{''.join(cards)}</div>"""
 
 
-@router.get("/frag/ladder", response_class=HTMLResponse)
-async def render_ladder(r: Request) -> str:
-    """Лесенка погашений под горизонт внутри ИИС-3."""
+@router.get("/frag/calc", response_class=HTMLResponse)
+async def render_calc(r: Request) -> str:
+    """Сравнение обычного счёта и ИИС-3 для трёх бюджетов (ОФЗ)."""
+    return _calc_html(r, ST.bonds, seed_bonds())
+
+
+@router.get("/frag/corp_calc", response_class=HTMLResponse)
+async def render_corp_calc(r: Request) -> str:
+    """Тот же расчёт для корпоративных облигаций."""
+    return _calc_html(r, ST.corp_bonds, seed_corp())
+
+
+def _ladder_html(r: Request, bonds: list) -> str:
+    """Общий рендер лесенки погашений для ОФЗ и корп. облигаций."""
     p = params(r)
-    pool = select(ST.bonds, p["horizon"] + 1.5, p["minturn"], p["metric"])
+    pool = select(bonds, p["horizon"] + 1.5, p["minturn"], p["metric"])
     rows = ladder(pool, p["horizon"], p["rungs"], p["budget"], p["metric"], p["commission"])
     if not rows:
         return '<div class="empty"><b>Не удалось построить лесенку</b><span>Увеличьте горизонт.</span></div>'
@@ -210,3 +276,15 @@ async def render_ladder(r: Request) -> str:
       <div><span class="lbl">Сумма итогов ступеней</span><b>{money(total)} ₽</b><span class="dim">даты разные</span></div>
       <div><span class="lbl">Вычет на взносы</span><b class="ok">{money(ded)} ₽</b></div>
     </div>"""
+
+
+@router.get("/frag/ladder", response_class=HTMLResponse)
+async def render_ladder(r: Request) -> str:
+    """Лесенка погашений под горизонт внутри ИИС-3 (ОФЗ)."""
+    return _ladder_html(r, ST.bonds)
+
+
+@router.get("/frag/corp_ladder", response_class=HTMLResponse)
+async def render_corp_ladder(r: Request) -> str:
+    """Лесенка погашений корпоративных облигаций."""
+    return _ladder_html(r, ST.corp_bonds)

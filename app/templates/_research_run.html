@@ -1,0 +1,30 @@
+<section class="panel research-run reveal" id="research-run">
+  <div class="p-head">
+    <span class="mark vi"></span>
+    <h2>Пересчёт аналитики на сегодня</h2>
+    <div class="sp"><span class="badge" id="run-current">снимок загружается…</span></div>
+  </div>
+  <div class="p-body">
+    <p class="res-note">Запуск существующего research-скрипта <code>dd_today.py</code> с вашими параметрами.
+      Задача выполняется в фоне, страница не блокируется; после завершения блок «Исследование H-1» обновится сам.
+      Полный пересчёт использует <code>run_all.sh FORCE=1</code> и может идти несколько минут и требовать сети.</p>
+    <form class="run-form" id="research-run-form">
+      <label>Цель, x
+        <input id="run-goal" name="goal" type="number" min="1.01" max="20" step="any" value="2">
+      </label>
+      <label>Сумма, ₽
+        <input id="run-amount" name="amount" type="number" min="1000" max="1000000000" step="any" value="1000000">
+      </label>
+      <label>Горизонт, дн.
+        <input id="run-horizon" name="horizon" type="number" min="30" max="3650" step="any" value="150">
+      </label>
+      <button class="btn pri" type="submit" id="run-today">Рассчитать на сегодня</button>
+      <button class="btn" type="button" id="run-full">Пересчитать всё заново</button>
+    </form>
+    <div class="run-status" id="run-status">Готово к запуску.</div>
+    <div class="run-result" id="run-result"></div>
+    <p class="res-sub">Это офлайн-исследование по дневным свечам, а не живой сигнал. Комиссия 0,1%/сторону
+      и funding 0,03%/день в симуляторе отличаются от демо-комиссии терминала 0,01%. Стратегия шортовая,
+      лонговые таблицы привлекательности выше остаются отдельным снимком.</p>
+  </div>
+</section>
