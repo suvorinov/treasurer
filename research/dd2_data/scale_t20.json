@@ -1,0 +1,1102 @@
+{
+  "x1 w0.10 pos5": {
+    "cfg": {
+      "window": 150,
+      "fee": 0.001,
+      "funding": 0.0003,
+      "gov": true,
+      "side": "short",
+      "signal": "breakdown",
+      "gate": "hot",
+      "stop": 0.12,
+      "target": 0.2,
+      "hold": 15,
+      "trail": null,
+      "cooldown": 3,
+      "weight": 0.1,
+      "maxpos": 5,
+      "lev": 1.0
+    },
+    "stats": {
+      "runs": 400,
+      "mean": 1.078,
+      "median": 1.021,
+      "p2x": 0.0,
+      "p_loss": 3.0,
+      "p_dd30": 0.0,
+      "p_dd20": 0.0,
+      "dd50": -2.8,
+      "dd75": -10.4,
+      "dd90": -12.5,
+      "dd95": -13.5,
+      "dd_worst": -16.1,
+      "e_trade": 4.949,
+      "pf": 1.992,
+      "trades": 17.5,
+      "expo": 6.4,
+      "cost": 0.66,
+      "by_year": {
+        "2024": {
+          "n": 75,
+          "mean": 1.216,
+          "p_loss": 8.0
+        },
+        "2025": {
+          "n": 202,
+          "mean": 1.062,
+          "p_loss": 1.5
+        },
+        "2026": {
+          "n": 123,
+          "mean": 1.019,
+          "p_loss": 2.4
+        }
+      }
+    }
+  },
+  "x1 w0.10 pos8": {
+    "cfg": {
+      "window": 150,
+      "fee": 0.001,
+      "funding": 0.0003,
+      "gov": true,
+      "side": "short",
+      "signal": "breakdown",
+      "gate": "hot",
+      "stop": 0.12,
+      "target": 0.2,
+      "hold": 15,
+      "trail": null,
+      "cooldown": 3,
+      "weight": 0.1,
+      "maxpos": 8,
+      "lev": 1.0
+    },
+    "stats": {
+      "runs": 400,
+      "mean": 1.119,
+      "median": 1.057,
+      "p2x": 0.0,
+      "p_loss": 1.5,
+      "p_dd30": 0.0,
+      "p_dd20": 0.75,
+      "dd50": -4.9,
+      "dd75": -14.0,
+      "dd90": -16.6,
+      "dd95": -17.6,
+      "dd_worst": -22.3,
+      "e_trade": 5.212,
+      "pf": 2.064,
+      "trades": 29.8,
+      "expo": 9.8,
+      "cost": 1.06,
+      "by_year": {
+        "2024": {
+          "n": 90,
+          "mean": 1.318,
+          "p_loss": 3.3
+        },
+        "2025": {
+          "n": 203,
+          "mean": 1.078,
+          "p_loss": 0.5
+        },
+        "2026": {
+          "n": 107,
+          "mean": 1.029,
+          "p_loss": 1.9
+        }
+      }
+    }
+  },
+  "x1 w0.20 pos5": {
+    "cfg": {
+      "window": 150,
+      "fee": 0.001,
+      "funding": 0.0003,
+      "gov": true,
+      "side": "short",
+      "signal": "breakdown",
+      "gate": "hot",
+      "stop": 0.12,
+      "target": 0.2,
+      "hold": 15,
+      "trail": null,
+      "cooldown": 3,
+      "weight": 0.2,
+      "maxpos": 5,
+      "lev": 1.0
+    },
+    "stats": {
+      "runs": 400,
+      "mean": 1.146,
+      "median": 1.08,
+      "p2x": 0.0,
+      "p_loss": 7.25,
+      "p_dd30": 0.0,
+      "p_dd20": 7.0,
+      "dd50": -6.9,
+      "dd75": -16.2,
+      "dd90": -19.0,
+      "dd95": -20.7,
+      "dd_worst": -26.4,
+      "e_trade": 5.408,
+      "pf": 2.142,
+      "trades": 18.4,
+      "expo": 12.0,
+      "cost": 1.27,
+      "by_year": {
+        "2024": {
+          "n": 88,
+          "mean": 1.28,
+          "p_loss": 14.8
+        },
+        "2025": {
+          "n": 201,
+          "mean": 1.139,
+          "p_loss": 5.5
+        },
+        "2026": {
+          "n": 111,
+          "mean": 1.054,
+          "p_loss": 4.5
+        }
+      }
+    }
+  },
+  "x1 w0.20 pos8": {
+    "cfg": {
+      "window": 150,
+      "fee": 0.001,
+      "funding": 0.0003,
+      "gov": true,
+      "side": "short",
+      "signal": "breakdown",
+      "gate": "hot",
+      "stop": 0.12,
+      "target": 0.2,
+      "hold": 15,
+      "trail": null,
+      "cooldown": 3,
+      "weight": 0.2,
+      "maxpos": 8,
+      "lev": 1.0
+    },
+    "stats": {
+      "runs": 400,
+      "mean": 1.159,
+      "median": 1.089,
+      "p2x": 0.25,
+      "p_loss": 3.25,
+      "p_dd30": 0.0,
+      "p_dd20": 10.75,
+      "dd50": -6.7,
+      "dd75": -16.8,
+      "dd90": -20.0,
+      "dd95": -22.0,
+      "dd_worst": -26.0,
+      "e_trade": 5.64,
+      "pf": 2.206,
+      "trades": 20.3,
+      "expo": 12.6,
+      "cost": 1.35,
+      "by_year": {
+        "2024": {
+          "n": 78,
+          "mean": 1.378,
+          "p_loss": 5.1
+        },
+        "2025": {
+          "n": 222,
+          "mean": 1.128,
+          "p_loss": 4.1
+        },
+        "2026": {
+          "n": 100,
+          "mean": 1.057,
+          "p_loss": 0.0
+        }
+      }
+    }
+  },
+  "x2 w0.10 pos5": {
+    "cfg": {
+      "window": 150,
+      "fee": 0.001,
+      "funding": 0.0003,
+      "gov": true,
+      "side": "short",
+      "signal": "breakdown",
+      "gate": "hot",
+      "stop": 0.12,
+      "target": 0.2,
+      "hold": 15,
+      "trail": null,
+      "cooldown": 3,
+      "weight": 0.1,
+      "maxpos": 5,
+      "lev": 2.0
+    },
+    "stats": {
+      "runs": 400,
+      "mean": 1.131,
+      "median": 1.045,
+      "p2x": 0.25,
+      "p_loss": 5.5,
+      "p_dd30": 0.0,
+      "p_dd20": 13.0,
+      "dd50": -7.1,
+      "dd75": -18.1,
+      "dd90": -20.6,
+      "dd95": -22.4,
+      "dd_worst": -25.1,
+      "e_trade": 9.929,
+      "pf": 1.995,
+      "trades": 18.4,
+      "expo": 11.7,
+      "cost": 1.25,
+      "by_year": {
+        "2024": {
+          "n": 81,
+          "mean": 1.279,
+          "p_loss": 16.0
+        },
+        "2025": {
+          "n": 199,
+          "mean": 1.115,
+          "p_loss": 3.5
+        },
+        "2026": {
+          "n": 120,
+          "mean": 1.056,
+          "p_loss": 1.7
+        }
+      }
+    }
+  },
+  "x2 w0.10 pos8": {
+    "cfg": {
+      "window": 150,
+      "fee": 0.001,
+      "funding": 0.0003,
+      "gov": true,
+      "side": "short",
+      "signal": "breakdown",
+      "gate": "hot",
+      "stop": 0.12,
+      "target": 0.2,
+      "hold": 15,
+      "trail": null,
+      "cooldown": 3,
+      "weight": 0.1,
+      "maxpos": 8,
+      "lev": 2.0
+    },
+    "stats": {
+      "runs": 400,
+      "mean": 1.088,
+      "median": 1.039,
+      "p2x": 0.0,
+      "p_loss": 16.5,
+      "p_dd30": 2.5,
+      "p_dd20": 37.75,
+      "dd50": -12.0,
+      "dd75": -23.9,
+      "dd90": -27.2,
+      "dd95": -28.8,
+      "dd_worst": -32.7,
+      "e_trade": 7.465,
+      "pf": 1.72,
+      "trades": 17.1,
+      "expo": 12.5,
+      "cost": 1.31,
+      "by_year": {
+        "2024": {
+          "n": 88,
+          "mean": 1.019,
+          "p_loss": 60.2
+        },
+        "2025": {
+          "n": 207,
+          "mean": 1.122,
+          "p_loss": 5.3
+        },
+        "2026": {
+          "n": 105,
+          "mean": 1.077,
+          "p_loss": 1.9
+        }
+      }
+    }
+  },
+  "x2 w0.20 pos5": {
+    "cfg": {
+      "window": 150,
+      "fee": 0.001,
+      "funding": 0.0003,
+      "gov": true,
+      "side": "short",
+      "signal": "breakdown",
+      "gate": "hot",
+      "stop": 0.12,
+      "target": 0.2,
+      "hold": 15,
+      "trail": null,
+      "cooldown": 3,
+      "weight": 0.2,
+      "maxpos": 5,
+      "lev": 2.0
+    },
+    "stats": {
+      "runs": 400,
+      "mean": 1.12,
+      "median": 1.058,
+      "p2x": 1.25,
+      "p_loss": 22.75,
+      "p_dd30": 4.0,
+      "p_dd20": 47.75,
+      "dd50": -19.0,
+      "dd75": -23.4,
+      "dd90": -27.7,
+      "dd95": -28.8,
+      "dd_worst": -35.5,
+      "e_trade": 7.066,
+      "pf": 1.712,
+      "trades": 9.0,
+      "expo": 13.9,
+      "cost": 1.49,
+      "by_year": {
+        "2024": {
+          "n": 89,
+          "mean": 0.914,
+          "p_loss": 77.5
+        },
+        "2025": {
+          "n": 214,
+          "mean": 1.218,
+          "p_loss": 9.3
+        },
+        "2026": {
+          "n": 97,
+          "mean": 1.095,
+          "p_loss": 2.1
+        }
+      }
+    }
+  },
+  "x2 w0.20 pos8": {
+    "cfg": {
+      "window": 150,
+      "fee": 0.001,
+      "funding": 0.0003,
+      "gov": true,
+      "side": "short",
+      "signal": "breakdown",
+      "gate": "hot",
+      "stop": 0.12,
+      "target": 0.2,
+      "hold": 15,
+      "trail": null,
+      "cooldown": 3,
+      "weight": 0.2,
+      "maxpos": 8,
+      "lev": 2.0
+    },
+    "stats": {
+      "runs": 400,
+      "mean": 1.141,
+      "median": 1.078,
+      "p2x": 1.5,
+      "p_loss": 20.5,
+      "p_dd30": 6.5,
+      "p_dd20": 46.25,
+      "dd50": -18.3,
+      "dd75": -23.4,
+      "dd90": -28.3,
+      "dd95": -30.7,
+      "dd_worst": -33.5,
+      "e_trade": 8.156,
+      "pf": 1.873,
+      "trades": 9.2,
+      "expo": 14.0,
+      "cost": 1.54,
+      "by_year": {
+        "2024": {
+          "n": 81,
+          "mean": 0.932,
+          "p_loss": 76.5
+        },
+        "2025": {
+          "n": 222,
+          "mean": 1.237,
+          "p_loss": 8.1
+        },
+        "2026": {
+          "n": 97,
+          "mean": 1.095,
+          "p_loss": 2.1
+        }
+      }
+    }
+  },
+  "x3 w0.10 pos5": {
+    "cfg": {
+      "window": 150,
+      "fee": 0.001,
+      "funding": 0.0003,
+      "gov": true,
+      "side": "short",
+      "signal": "breakdown",
+      "gate": "hot",
+      "stop": 0.12,
+      "target": 0.2,
+      "hold": 15,
+      "trail": null,
+      "cooldown": 3,
+      "weight": 0.1,
+      "maxpos": 5,
+      "lev": 3.0
+    },
+    "stats": {
+      "runs": 400,
+      "mean": 1.142,
+      "median": 1.059,
+      "p2x": 1.25,
+      "p_loss": 17.75,
+      "p_dd30": 2.0,
+      "p_dd20": 46.25,
+      "dd50": -16.8,
+      "dd75": -23.5,
+      "dd90": -26.0,
+      "dd95": -27.3,
+      "dd_worst": -32.3,
+      "e_trade": 12.932,
+      "pf": 1.848,
+      "trades": 14.7,
+      "expo": 14.8,
+      "cost": 1.6,
+      "by_year": {
+        "2024": {
+          "n": 84,
+          "mean": 1.069,
+          "p_loss": 59.5
+        },
+        "2025": {
+          "n": 219,
+          "mean": 1.201,
+          "p_loss": 7.8
+        },
+        "2026": {
+          "n": 97,
+          "mean": 1.073,
+          "p_loss": 4.1
+        }
+      }
+    }
+  },
+  "x3 w0.10 pos8": {
+    "cfg": {
+      "window": 150,
+      "fee": 0.001,
+      "funding": 0.0003,
+      "gov": true,
+      "side": "short",
+      "signal": "breakdown",
+      "gate": "hot",
+      "stop": 0.12,
+      "target": 0.2,
+      "hold": 15,
+      "trail": null,
+      "cooldown": 3,
+      "weight": 0.1,
+      "maxpos": 8,
+      "lev": 3.0
+    },
+    "stats": {
+      "runs": 400,
+      "mean": 1.079,
+      "median": 1.0,
+      "p2x": 1.0,
+      "p_loss": 24.25,
+      "p_dd30": 28.0,
+      "p_dd20": 47.5,
+      "dd50": -14.0,
+      "dd75": -30.3,
+      "dd90": -32.9,
+      "dd95": -34.9,
+      "dd_worst": -46.2,
+      "e_trade": 9.071,
+      "pf": 1.561,
+      "trades": 13.6,
+      "expo": 14.6,
+      "cost": 1.61,
+      "by_year": {
+        "2024": {
+          "n": 83,
+          "mean": 0.922,
+          "p_loss": 73.5
+        },
+        "2025": {
+          "n": 215,
+          "mean": 1.142,
+          "p_loss": 13.5
+        },
+        "2026": {
+          "n": 102,
+          "mean": 1.075,
+          "p_loss": 6.9
+        }
+      }
+    }
+  },
+  "x3 w0.20 pos5": {
+    "cfg": {
+      "window": 150,
+      "fee": 0.001,
+      "funding": 0.0003,
+      "gov": true,
+      "side": "short",
+      "signal": "breakdown",
+      "gate": "hot",
+      "stop": 0.12,
+      "target": 0.2,
+      "hold": 15,
+      "trail": null,
+      "cooldown": 3,
+      "weight": 0.2,
+      "maxpos": 5,
+      "lev": 3.0
+    },
+    "stats": {
+      "runs": 400,
+      "mean": 1.132,
+      "median": 1.015,
+      "p2x": 1.25,
+      "p_loss": 23.5,
+      "p_dd30": 23.25,
+      "p_dd20": 50.5,
+      "dd50": -21.6,
+      "dd75": -28.6,
+      "dd90": -31.7,
+      "dd95": -33.7,
+      "dd_worst": -41.6,
+      "e_trade": 11.707,
+      "pf": 1.879,
+      "trades": 7.1,
+      "expo": 16.4,
+      "cost": 1.83,
+      "by_year": {
+        "2024": {
+          "n": 84,
+          "mean": 0.829,
+          "p_loss": 85.7
+        },
+        "2025": {
+          "n": 206,
+          "mean": 1.262,
+          "p_loss": 9.2
+        },
+        "2026": {
+          "n": 110,
+          "mean": 1.119,
+          "p_loss": 2.7
+        }
+      }
+    }
+  },
+  "x3 w0.20 pos8": {
+    "cfg": {
+      "window": 150,
+      "fee": 0.001,
+      "funding": 0.0003,
+      "gov": true,
+      "side": "short",
+      "signal": "breakdown",
+      "gate": "hot",
+      "stop": 0.12,
+      "target": 0.2,
+      "hold": 15,
+      "trail": null,
+      "cooldown": 3,
+      "weight": 0.2,
+      "maxpos": 8,
+      "lev": 3.0
+    },
+    "stats": {
+      "runs": 400,
+      "mean": 1.119,
+      "median": 1.0,
+      "p2x": 1.5,
+      "p_loss": 27.5,
+      "p_dd30": 25.25,
+      "p_dd20": 53.5,
+      "dd50": -23.8,
+      "dd75": -30.1,
+      "dd90": -33.2,
+      "dd95": -35.7,
+      "dd_worst": -48.1,
+      "e_trade": 10.475,
+      "pf": 1.749,
+      "trades": 7.3,
+      "expo": 15.8,
+      "cost": 1.8,
+      "by_year": {
+        "2024": {
+          "n": 102,
+          "mean": 0.792,
+          "p_loss": 90.2
+        },
+        "2025": {
+          "n": 209,
+          "mean": 1.267,
+          "p_loss": 8.6
+        },
+        "2026": {
+          "n": 89,
+          "mean": 1.145,
+          "p_loss": 0.0
+        }
+      }
+    }
+  },
+  "фандинг 0.000%/д": {
+    "cfg": {
+      "window": 150,
+      "fee": 0.001,
+      "funding": 0.0,
+      "gov": true,
+      "side": "short",
+      "signal": "breakdown",
+      "gate": "hot",
+      "stop": 0.12,
+      "target": 0.2,
+      "hold": 15,
+      "trail": null,
+      "cooldown": 3,
+      "weight": 0.2,
+      "maxpos": 5,
+      "lev": 2.0
+    },
+    "stats": {
+      "runs": 200,
+      "mean": 1.133,
+      "median": 1.0,
+      "p2x": 2.5,
+      "p_loss": 24.5,
+      "p_dd30": 7.0,
+      "p_dd20": 46.5,
+      "dd50": -18.8,
+      "dd75": -24.3,
+      "dd90": -28.6,
+      "dd95": -30.4,
+      "dd_worst": -33.2,
+      "e_trade": 7.231,
+      "pf": 1.708,
+      "trades": 9.0,
+      "expo": 13.2,
+      "cost": 0.74,
+      "by_year": {
+        "2024": {
+          "n": 43,
+          "mean": 0.981,
+          "p_loss": 72.1
+        },
+        "2025": {
+          "n": 112,
+          "mean": 1.213,
+          "p_loss": 12.5
+        },
+        "2026": {
+          "n": 45,
+          "mean": 1.077,
+          "p_loss": 8.9
+        }
+      }
+    }
+  },
+  "фандинг 0.030%/д": {
+    "cfg": {
+      "window": 150,
+      "fee": 0.001,
+      "funding": 0.0003,
+      "gov": true,
+      "side": "short",
+      "signal": "breakdown",
+      "gate": "hot",
+      "stop": 0.12,
+      "target": 0.2,
+      "hold": 15,
+      "trail": null,
+      "cooldown": 3,
+      "weight": 0.2,
+      "maxpos": 5,
+      "lev": 2.0
+    },
+    "stats": {
+      "runs": 200,
+      "mean": 1.127,
+      "median": 1.058,
+      "p2x": 1.5,
+      "p_loss": 22.0,
+      "p_dd30": 4.0,
+      "p_dd20": 46.0,
+      "dd50": -18.8,
+      "dd75": -23.4,
+      "dd90": -27.5,
+      "dd95": -28.8,
+      "dd_worst": -33.3,
+      "e_trade": 7.558,
+      "pf": 1.787,
+      "trades": 9.1,
+      "expo": 14.3,
+      "cost": 1.53,
+      "by_year": {
+        "2024": {
+          "n": 43,
+          "mean": 0.964,
+          "p_loss": 72.1
+        },
+        "2025": {
+          "n": 111,
+          "mean": 1.208,
+          "p_loss": 10.8
+        },
+        "2026": {
+          "n": 46,
+          "mean": 1.084,
+          "p_loss": 2.2
+        }
+      }
+    }
+  },
+  "фандинг 0.100%/д": {
+    "cfg": {
+      "window": 150,
+      "fee": 0.001,
+      "funding": 0.001,
+      "gov": true,
+      "side": "short",
+      "signal": "breakdown",
+      "gate": "hot",
+      "stop": 0.12,
+      "target": 0.2,
+      "hold": 15,
+      "trail": null,
+      "cooldown": 3,
+      "weight": 0.2,
+      "maxpos": 5,
+      "lev": 2.0
+    },
+    "stats": {
+      "runs": 200,
+      "mean": 1.09,
+      "median": 1.0,
+      "p2x": 0.5,
+      "p_loss": 23.0,
+      "p_dd30": 7.5,
+      "p_dd20": 50.0,
+      "dd50": -19.7,
+      "dd75": -24.0,
+      "dd90": -29.1,
+      "dd95": -30.5,
+      "dd_worst": -38.2,
+      "e_trade": 6.687,
+      "pf": 1.663,
+      "trades": 8.6,
+      "expo": 13.3,
+      "cost": 3.07,
+      "by_year": {
+        "2024": {
+          "n": 44,
+          "mean": 0.854,
+          "p_loss": 81.8
+        },
+        "2025": {
+          "n": 103,
+          "mean": 1.186,
+          "p_loss": 8.7
+        },
+        "2026": {
+          "n": 53,
+          "mean": 1.099,
+          "p_loss": 1.9
+        }
+      }
+    }
+  },
+  "фандинг 0.200%/д": {
+    "cfg": {
+      "window": 150,
+      "fee": 0.001,
+      "funding": 0.002,
+      "gov": true,
+      "side": "short",
+      "signal": "breakdown",
+      "gate": "hot",
+      "stop": 0.12,
+      "target": 0.2,
+      "hold": 15,
+      "trail": null,
+      "cooldown": 3,
+      "weight": 0.2,
+      "maxpos": 5,
+      "lev": 2.0
+    },
+    "stats": {
+      "runs": 200,
+      "mean": 1.063,
+      "median": 1.008,
+      "p2x": 0.0,
+      "p_loss": 24.0,
+      "p_dd30": 3.5,
+      "p_dd20": 44.5,
+      "dd50": -13.9,
+      "dd75": -24.2,
+      "dd90": -27.9,
+      "dd95": -29.3,
+      "dd_worst": -35.0,
+      "e_trade": 7.207,
+      "pf": 1.75,
+      "trades": 7.6,
+      "expo": 12.4,
+      "cost": 4.85,
+      "by_year": {
+        "2024": {
+          "n": 34,
+          "mean": 0.861,
+          "p_loss": 88.2
+        },
+        "2025": {
+          "n": 117,
+          "mean": 1.113,
+          "p_loss": 14.5
+        },
+        "2026": {
+          "n": 49,
+          "mean": 1.085,
+          "p_loss": 2.0
+        }
+      }
+    }
+  },
+  "гейт hot thr0.05": {
+    "cfg": {
+      "window": 150,
+      "fee": 0.001,
+      "funding": 0.0003,
+      "gov": true,
+      "side": "short",
+      "signal": "breakdown",
+      "gate": "hot",
+      "stop": 0.12,
+      "target": 0.2,
+      "hold": 15,
+      "trail": null,
+      "cooldown": 3,
+      "weight": 0.2,
+      "maxpos": 5,
+      "lev": 2.0
+    },
+    "stats": {
+      "runs": 200,
+      "mean": 1.127,
+      "median": 1.058,
+      "p2x": 1.5,
+      "p_loss": 22.0,
+      "p_dd30": 4.0,
+      "p_dd20": 46.0,
+      "dd50": -18.8,
+      "dd75": -23.4,
+      "dd90": -27.5,
+      "dd95": -28.8,
+      "dd_worst": -33.3,
+      "e_trade": 7.558,
+      "pf": 1.787,
+      "trades": 9.1,
+      "expo": 14.3,
+      "cost": 1.53,
+      "by_year": {
+        "2024": {
+          "n": 43,
+          "mean": 0.964,
+          "p_loss": 72.1
+        },
+        "2025": {
+          "n": 111,
+          "mean": 1.208,
+          "p_loss": 10.8
+        },
+        "2026": {
+          "n": 46,
+          "mean": 1.084,
+          "p_loss": 2.2
+        }
+      }
+    }
+  },
+  "гейт hot thr0.1": {
+    "cfg": {
+      "window": 150,
+      "fee": 0.001,
+      "funding": 0.0003,
+      "gov": true,
+      "side": "short",
+      "signal": "breakdown",
+      "gate": "hot",
+      "stop": 0.12,
+      "target": 0.2,
+      "hold": 15,
+      "trail": null,
+      "cooldown": 3,
+      "weight": 0.2,
+      "maxpos": 5,
+      "lev": 2.0
+    },
+    "stats": {
+      "runs": 200,
+      "mean": 1.127,
+      "median": 1.058,
+      "p2x": 1.5,
+      "p_loss": 22.0,
+      "p_dd30": 4.0,
+      "p_dd20": 46.0,
+      "dd50": -18.8,
+      "dd75": -23.4,
+      "dd90": -27.5,
+      "dd95": -28.8,
+      "dd_worst": -33.3,
+      "e_trade": 7.558,
+      "pf": 1.787,
+      "trades": 9.1,
+      "expo": 14.3,
+      "cost": 1.53,
+      "by_year": {
+        "2024": {
+          "n": 43,
+          "mean": 0.964,
+          "p_loss": 72.1
+        },
+        "2025": {
+          "n": 111,
+          "mean": 1.208,
+          "p_loss": 10.8
+        },
+        "2026": {
+          "n": 46,
+          "mean": 1.084,
+          "p_loss": 2.2
+        }
+      }
+    }
+  },
+  "гейт hot thr0.15": {
+    "cfg": {
+      "window": 150,
+      "fee": 0.001,
+      "funding": 0.0003,
+      "gov": true,
+      "side": "short",
+      "signal": "breakdown",
+      "gate": "hot",
+      "stop": 0.12,
+      "target": 0.2,
+      "hold": 15,
+      "trail": null,
+      "cooldown": 3,
+      "weight": 0.2,
+      "maxpos": 5,
+      "lev": 2.0
+    },
+    "stats": {
+      "runs": 200,
+      "mean": 1.127,
+      "median": 1.058,
+      "p2x": 1.5,
+      "p_loss": 22.0,
+      "p_dd30": 4.0,
+      "p_dd20": 46.0,
+      "dd50": -18.8,
+      "dd75": -23.4,
+      "dd90": -27.5,
+      "dd95": -28.8,
+      "dd_worst": -33.3,
+      "e_trade": 7.558,
+      "pf": 1.787,
+      "trades": 9.1,
+      "expo": 14.3,
+      "cost": 1.53,
+      "by_year": {
+        "2024": {
+          "n": 43,
+          "mean": 0.964,
+          "p_loss": 72.1
+        },
+        "2025": {
+          "n": 111,
+          "mean": 1.208,
+          "p_loss": 10.8
+        },
+        "2026": {
+          "n": 46,
+          "mean": 1.084,
+          "p_loss": 2.2
+        }
+      }
+    }
+  },
+  "гейт hot thr0.25": {
+    "cfg": {
+      "window": 150,
+      "fee": 0.001,
+      "funding": 0.0003,
+      "gov": true,
+      "side": "short",
+      "signal": "breakdown",
+      "gate": "hot",
+      "stop": 0.12,
+      "target": 0.2,
+      "hold": 15,
+      "trail": null,
+      "cooldown": 3,
+      "weight": 0.2,
+      "maxpos": 5,
+      "lev": 2.0
+    },
+    "stats": {
+      "runs": 200,
+      "mean": 1.127,
+      "median": 1.058,
+      "p2x": 1.5,
+      "p_loss": 22.0,
+      "p_dd30": 4.0,
+      "p_dd20": 46.0,
+      "dd50": -18.8,
+      "dd75": -23.4,
+      "dd90": -27.5,
+      "dd95": -28.8,
+      "dd_worst": -33.3,
+      "e_trade": 7.558,
+      "pf": 1.787,
+      "trades": 9.1,
+      "expo": 14.3,
+      "cost": 1.53,
+      "by_year": {
+        "2024": {
+          "n": 43,
+          "mean": 0.964,
+          "p_loss": 72.1
+        },
+        "2025": {
+          "n": 111,
+          "mean": 1.208,
+          "p_loss": 10.8
+        },
+        "2026": {
+          "n": 46,
+          "mean": 1.084,
+          "p_loss": 2.2
+        }
+      }
+    }
+  }
+}

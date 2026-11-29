@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Крипта{% endblock %}
+{% block content %}
+<div class="page-head reveal">
+  <div><h1>Криптовалюты · межбиржевые спреды</h1>
+    <p>Котировки ccxt, разница цен покупки и продажи на разных биржах и чистый спред с учётом комиссии в обе стороны.</p></div>
+  <div class="nav-badges"><span class="badge" id="src-crypto">Крипта: —</span></div>
+</div>
+
+{% include "_deck_crypto.html" %}
+{% include "_crypto_panel.html" %}
+{% include "_research.html" %}
+{% endblock %}

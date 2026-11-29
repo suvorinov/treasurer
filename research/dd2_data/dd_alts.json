@@ -1,0 +1,1539 @@
+{
+  "meta": {
+    "start": "2023-11-29",
+    "end": "2026-11-28",
+    "assets_tested": 181,
+    "assets_loaded": 392,
+    "fee_side": 0.001,
+    "min_qvol": 300000,
+    "min_trades": 30,
+    "horizon_days": "1-5",
+    "strategies": [
+      "L dip1 -3% s2/t4 h3",
+      "L dip3 -6% s3/t5 h5",
+      "L breakout s2/t4 h5",
+      "L trend_dip -4% s3/t5 h5",
+      "S pump1 +3% s2/t4 h3",
+      "S pump3 +6% s3/t5 h5",
+      "S breakdown s2/t4 h5",
+      "S trend_pump +4% s3/t5 h5"
+    ]
+  },
+  "top": [
+    {
+      "base": "SUSHI",
+      "qvol_m": 0.55,
+      "days": 1096,
+      "best": {
+        "trades": 65,
+        "win": 61.5,
+        "net_pct": 74.55,
+        "avg_pct": 1.147,
+        "med_pct": 4.8,
+        "pf": 1.635,
+        "maxdd_pct": -21.26,
+        "equity": 1.9463,
+        "pos_years": 3,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 18,
+            "net": 24.54,
+            "win": 61.1
+          },
+          "2025": {
+            "trades": 31,
+            "net": 45.65,
+            "win": 67.7
+          },
+          "2026": {
+            "trades": 16,
+            "net": 4.36,
+            "win": 50.0
+          }
+        },
+        "name": "S trend_pump +4% s3/t5 h5",
+        "side": "short",
+        "score": 49.464
+      },
+      "long": {
+        "trades": 40,
+        "win": 37.5,
+        "net_pct": -51.1,
+        "avg_pct": -1.278,
+        "med_pct": -3.2,
+        "pf": 0.585,
+        "maxdd_pct": -45.95,
+        "equity": 0.5665,
+        "pos_years": 0,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 18,
+            "net": -24.56,
+            "win": 44.4
+          },
+          "2025": {
+            "trades": 9,
+            "net": -24.27,
+            "win": 11.1
+          },
+          "2026": {
+            "trades": 13,
+            "net": -2.27,
+            "win": 46.2
+          }
+        },
+        "name": "L trend_dip -4% s3/t5 h5",
+        "side": "long",
+        "score": -28.176
+      },
+      "short": {
+        "trades": 65,
+        "win": 61.5,
+        "net_pct": 74.55,
+        "avg_pct": 1.147,
+        "med_pct": 4.8,
+        "pf": 1.635,
+        "maxdd_pct": -21.26,
+        "equity": 1.9463,
+        "pos_years": 3,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 18,
+            "net": 24.54,
+            "win": 61.1
+          },
+          "2025": {
+            "trades": 31,
+            "net": 45.65,
+            "win": 67.7
+          },
+          "2026": {
+            "trades": 16,
+            "net": 4.36,
+            "win": 50.0
+          }
+        },
+        "name": "S trend_pump +4% s3/t5 h5",
+        "side": "short",
+        "score": 49.464
+      }
+    },
+    {
+      "base": "DOGE",
+      "qvol_m": 29.39,
+      "days": 1096,
+      "best": {
+        "trades": 50,
+        "win": 68.0,
+        "net_pct": 64.47,
+        "avg_pct": 1.289,
+        "med_pct": 4.8,
+        "pf": 1.677,
+        "maxdd_pct": -17.93,
+        "equity": 1.7618,
+        "pos_years": 3,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 12,
+            "net": 10.29,
+            "win": 66.7
+          },
+          "2025": {
+            "trades": 24,
+            "net": 26.35,
+            "win": 62.5
+          },
+          "2026": {
+            "trades": 14,
+            "net": 27.83,
+            "win": 78.6
+          }
+        },
+        "name": "S trend_pump +4% s3/t5 h5",
+        "side": "short",
+        "score": 43.047
+      },
+      "long": {
+        "trades": 41,
+        "win": 29.3,
+        "net_pct": -61.3,
+        "avg_pct": -1.495,
+        "med_pct": -2.2,
+        "pf": 0.427,
+        "maxdd_pct": -51.46,
+        "equity": 0.5189,
+        "pos_years": 1,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 23,
+            "net": -53.78,
+            "win": 21.7
+          },
+          "2025": {
+            "trades": 9,
+            "net": -10.9,
+            "win": 33.3
+          },
+          "2026": {
+            "trades": 9,
+            "net": 3.38,
+            "win": 44.4
+          }
+        },
+        "name": "L breakout s2/t4 h5",
+        "side": "long",
+        "score": -41.129
+      },
+      "short": {
+        "trades": 50,
+        "win": 68.0,
+        "net_pct": 64.47,
+        "avg_pct": 1.289,
+        "med_pct": 4.8,
+        "pf": 1.677,
+        "maxdd_pct": -17.93,
+        "equity": 1.7618,
+        "pos_years": 3,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 12,
+            "net": 10.29,
+            "win": 66.7
+          },
+          "2025": {
+            "trades": 24,
+            "net": 26.35,
+            "win": 62.5
+          },
+          "2026": {
+            "trades": 14,
+            "net": 27.83,
+            "win": 78.6
+          }
+        },
+        "name": "S trend_pump +4% s3/t5 h5",
+        "side": "short",
+        "score": 43.047
+      }
+    },
+    {
+      "base": "C98",
+      "qvol_m": 0.41,
+      "days": 1096,
+      "best": {
+        "trades": 74,
+        "win": 55.4,
+        "net_pct": 60.38,
+        "avg_pct": 0.816,
+        "med_pct": 4.8,
+        "pf": 1.454,
+        "maxdd_pct": -15.61,
+        "equity": 1.6917,
+        "pos_years": 2,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 22,
+            "net": 24.96,
+            "win": 59.1
+          },
+          "2025": {
+            "trades": 38,
+            "net": 36.45,
+            "win": 57.9
+          },
+          "2026": {
+            "trades": 14,
+            "net": -1.03,
+            "win": 42.9
+          }
+        },
+        "name": "S trend_pump +4% s3/t5 h5",
+        "side": "short",
+        "score": 31.175
+      },
+      "long": {
+        "trades": 39,
+        "win": 35.9,
+        "net_pct": -87.22,
+        "avg_pct": -2.237,
+        "med_pct": -3.2,
+        "pf": 0.435,
+        "maxdd_pct": -66.7,
+        "equity": 0.355,
+        "pos_years": 0,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 16,
+            "net": -49.38,
+            "win": 25.0
+          },
+          "2025": {
+            "trades": 7,
+            "net": -35.64,
+            "win": 42.9
+          },
+          "2026": {
+            "trades": 16,
+            "net": -2.2,
+            "win": 43.8
+          }
+        },
+        "name": "L trend_dip -4% s3/t5 h5",
+        "side": "long",
+        "score": -52.322
+      },
+      "short": {
+        "trades": 74,
+        "win": 55.4,
+        "net_pct": 60.38,
+        "avg_pct": 0.816,
+        "med_pct": 4.8,
+        "pf": 1.454,
+        "maxdd_pct": -15.61,
+        "equity": 1.6917,
+        "pos_years": 2,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 22,
+            "net": 24.96,
+            "win": 59.1
+          },
+          "2025": {
+            "trades": 38,
+            "net": 36.45,
+            "win": 57.9
+          },
+          "2026": {
+            "trades": 14,
+            "net": -1.03,
+            "win": 42.9
+          }
+        },
+        "name": "S trend_pump +4% s3/t5 h5",
+        "side": "short",
+        "score": 31.175
+      }
+    },
+    {
+      "base": "APE",
+      "qvol_m": 1.49,
+      "days": 1096,
+      "best": {
+        "trades": 65,
+        "win": 58.5,
+        "net_pct": 56.14,
+        "avg_pct": 0.864,
+        "med_pct": 4.8,
+        "pf": 1.45,
+        "maxdd_pct": -20.76,
+        "equity": 1.62,
+        "pos_years": 2,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 20,
+            "net": -1.55,
+            "win": 45.0
+          },
+          "2025": {
+            "trades": 28,
+            "net": 45.86,
+            "win": 67.9
+          },
+          "2026": {
+            "trades": 17,
+            "net": 11.82,
+            "win": 58.8
+          }
+        },
+        "name": "S trend_pump +4% s3/t5 h5",
+        "side": "short",
+        "score": 28.968
+      },
+      "long": {
+        "trades": 39,
+        "win": 23.1,
+        "net_pct": -80.1,
+        "avg_pct": -2.054,
+        "med_pct": -3.2,
+        "pf": 0.35,
+        "maxdd_pct": -58.94,
+        "equity": 0.4303,
+        "pos_years": 0,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 16,
+            "net": -54.59,
+            "win": 12.5
+          },
+          "2025": {
+            "trades": 10,
+            "net": -9.89,
+            "win": 30.0
+          },
+          "2026": {
+            "trades": 13,
+            "net": -15.62,
+            "win": 30.8
+          }
+        },
+        "name": "L trend_dip -4% s3/t5 h5",
+        "side": "long",
+        "score": -44.293
+      },
+      "short": {
+        "trades": 65,
+        "win": 58.5,
+        "net_pct": 56.14,
+        "avg_pct": 0.864,
+        "med_pct": 4.8,
+        "pf": 1.45,
+        "maxdd_pct": -20.76,
+        "equity": 1.62,
+        "pos_years": 2,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 20,
+            "net": -1.55,
+            "win": 45.0
+          },
+          "2025": {
+            "trades": 28,
+            "net": 45.86,
+            "win": 67.9
+          },
+          "2026": {
+            "trades": 17,
+            "net": 11.82,
+            "win": 58.8
+          }
+        },
+        "name": "S trend_pump +4% s3/t5 h5",
+        "side": "short",
+        "score": 28.968
+      }
+    },
+    {
+      "base": "XAI",
+      "qvol_m": 0.56,
+      "days": 1055,
+      "best": {
+        "trades": 67,
+        "win": 56.7,
+        "net_pct": 47.12,
+        "avg_pct": 0.703,
+        "med_pct": 4.8,
+        "pf": 1.355,
+        "maxdd_pct": -18.86,
+        "equity": 1.4743,
+        "pos_years": 2,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 18,
+            "net": 16.76,
+            "win": 55.6
+          },
+          "2025": {
+            "trades": 34,
+            "net": 37.71,
+            "win": 61.8
+          },
+          "2026": {
+            "trades": 15,
+            "net": -7.35,
+            "win": 46.7
+          }
+        },
+        "name": "S trend_pump +4% s3/t5 h5",
+        "side": "short",
+        "score": 23.956
+      },
+      "long": {
+        "trades": 37,
+        "win": 18.9,
+        "net_pct": -110.95,
+        "avg_pct": -2.999,
+        "med_pct": -2.2,
+        "pf": 0.193,
+        "maxdd_pct": -69.36,
+        "equity": 0.3064,
+        "pos_years": 0,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 13,
+            "net": -15.56,
+            "win": 23.1
+          },
+          "2025": {
+            "trades": 9,
+            "net": -37.47,
+            "win": 11.1
+          },
+          "2026": {
+            "trades": 15,
+            "net": -57.92,
+            "win": 20.0
+          }
+        },
+        "name": "L breakout s2/t4 h5",
+        "side": "long",
+        "score": -58.535
+      },
+      "short": {
+        "trades": 67,
+        "win": 56.7,
+        "net_pct": 47.12,
+        "avg_pct": 0.703,
+        "med_pct": 4.8,
+        "pf": 1.355,
+        "maxdd_pct": -18.86,
+        "equity": 1.4743,
+        "pos_years": 2,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 18,
+            "net": 16.76,
+            "win": 55.6
+          },
+          "2025": {
+            "trades": 34,
+            "net": 37.71,
+            "win": 61.8
+          },
+          "2026": {
+            "trades": 15,
+            "net": -7.35,
+            "win": 46.7
+          }
+        },
+        "name": "S trend_pump +4% s3/t5 h5",
+        "side": "short",
+        "score": 23.956
+      }
+    },
+    {
+      "base": "STX",
+      "qvol_m": 1.31,
+      "days": 1096,
+      "best": {
+        "trades": 75,
+        "win": 56.0,
+        "net_pct": 49.42,
+        "avg_pct": 0.659,
+        "med_pct": 4.8,
+        "pf": 1.328,
+        "maxdd_pct": -26.95,
+        "equity": 1.4908,
+        "pos_years": 2,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 15,
+            "net": -7.49,
+            "win": 46.7
+          },
+          "2025": {
+            "trades": 38,
+            "net": 52.47,
+            "win": 60.5
+          },
+          "2026": {
+            "trades": 22,
+            "net": 4.45,
+            "win": 54.5
+          }
+        },
+        "name": "S trend_pump +4% s3/t5 h5",
+        "side": "short",
+        "score": 23.458
+      },
+      "long": {
+        "trades": 49,
+        "win": 34.7,
+        "net_pct": -42.68,
+        "avg_pct": -0.871,
+        "med_pct": -2.2,
+        "pf": 0.602,
+        "maxdd_pct": -42.46,
+        "equity": 0.6294,
+        "pos_years": 0,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 21,
+            "net": -23.98,
+            "win": 33.3
+          },
+          "2025": {
+            "trades": 10,
+            "net": -4.1,
+            "win": 50.0
+          },
+          "2026": {
+            "trades": 18,
+            "net": -14.6,
+            "win": 27.8
+          }
+        },
+        "name": "L breakout s2/t4 h5",
+        "side": "long",
+        "score": -23.532
+      },
+      "short": {
+        "trades": 75,
+        "win": 56.0,
+        "net_pct": 49.42,
+        "avg_pct": 0.659,
+        "med_pct": 4.8,
+        "pf": 1.328,
+        "maxdd_pct": -26.95,
+        "equity": 1.4908,
+        "pos_years": 2,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 15,
+            "net": -7.49,
+            "win": 46.7
+          },
+          "2025": {
+            "trades": 38,
+            "net": 52.47,
+            "win": 60.5
+          },
+          "2026": {
+            "trades": 22,
+            "net": 4.45,
+            "win": 54.5
+          }
+        },
+        "name": "S trend_pump +4% s3/t5 h5",
+        "side": "short",
+        "score": 23.458
+      }
+    },
+    {
+      "base": "LINK",
+      "qvol_m": 13.8,
+      "days": 1096,
+      "best": {
+        "trades": 53,
+        "win": 52.8,
+        "net_pct": 31.32,
+        "avg_pct": 0.591,
+        "med_pct": 4.8,
+        "pf": 1.312,
+        "maxdd_pct": -23.11,
+        "equity": 1.2964,
+        "pos_years": 2,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 15,
+            "net": -13.12,
+            "win": 40.0
+          },
+          "2025": {
+            "trades": 24,
+            "net": 21.04,
+            "win": 54.2
+          },
+          "2026": {
+            "trades": 14,
+            "net": 23.4,
+            "win": 64.3
+          }
+        },
+        "name": "S trend_pump +4% s3/t5 h5",
+        "side": "short",
+        "score": 15.815
+      },
+      "long": {
+        "trades": 56,
+        "win": 39.3,
+        "net_pct": -35.02,
+        "avg_pct": -0.625,
+        "med_pct": -2.2,
+        "pf": 0.705,
+        "maxdd_pct": -41.47,
+        "equity": 0.6755,
+        "pos_years": 1,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 24,
+            "net": -32.36,
+            "win": 29.2
+          },
+          "2025": {
+            "trades": 15,
+            "net": -6.76,
+            "win": 46.7
+          },
+          "2026": {
+            "trades": 17,
+            "net": 4.1,
+            "win": 47.1
+          }
+        },
+        "name": "L breakout s2/t4 h5",
+        "side": "long",
+        "score": -25.163
+      },
+      "short": {
+        "trades": 53,
+        "win": 52.8,
+        "net_pct": 31.32,
+        "avg_pct": 0.591,
+        "med_pct": 4.8,
+        "pf": 1.312,
+        "maxdd_pct": -23.11,
+        "equity": 1.2964,
+        "pos_years": 2,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 15,
+            "net": -13.12,
+            "win": 40.0
+          },
+          "2025": {
+            "trades": 24,
+            "net": 21.04,
+            "win": 54.2
+          },
+          "2026": {
+            "trades": 14,
+            "net": 23.4,
+            "win": 64.3
+          }
+        },
+        "name": "S trend_pump +4% s3/t5 h5",
+        "side": "short",
+        "score": 15.815
+      }
+    },
+    {
+      "base": "EGLD",
+      "qvol_m": 0.43,
+      "days": 1096,
+      "best": {
+        "trades": 71,
+        "win": 49.3,
+        "net_pct": 25.84,
+        "avg_pct": 0.364,
+        "med_pct": -0.276,
+        "pf": 1.187,
+        "maxdd_pct": -28.37,
+        "equity": 1.2079,
+        "pos_years": 3,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 22,
+            "net": 4.01,
+            "win": 45.5
+          },
+          "2025": {
+            "trades": 32,
+            "net": 19.74,
+            "win": 53.1
+          },
+          "2026": {
+            "trades": 17,
+            "net": 2.09,
+            "win": 47.1
+          }
+        },
+        "name": "S trend_pump +4% s3/t5 h5",
+        "side": "short",
+        "score": 13.291
+      },
+      "long": {
+        "trades": 38,
+        "win": 39.5,
+        "net_pct": -43.89,
+        "avg_pct": -1.155,
+        "med_pct": -2.2,
+        "pf": 0.565,
+        "maxdd_pct": -45.51,
+        "equity": 0.6098,
+        "pos_years": 1,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 17,
+            "net": -33.82,
+            "win": 29.4
+          },
+          "2025": {
+            "trades": 12,
+            "net": -13.43,
+            "win": 41.7
+          },
+          "2026": {
+            "trades": 9,
+            "net": 3.36,
+            "win": 55.6
+          }
+        },
+        "name": "L breakout s2/t4 h5",
+        "side": "long",
+        "score": -31.063
+      },
+      "short": {
+        "trades": 71,
+        "win": 49.3,
+        "net_pct": 25.84,
+        "avg_pct": 0.364,
+        "med_pct": -0.276,
+        "pf": 1.187,
+        "maxdd_pct": -28.37,
+        "equity": 1.2079,
+        "pos_years": 3,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 22,
+            "net": 4.01,
+            "win": 45.5
+          },
+          "2025": {
+            "trades": 32,
+            "net": 19.74,
+            "win": 53.1
+          },
+          "2026": {
+            "trades": 17,
+            "net": 2.09,
+            "win": 47.1
+          }
+        },
+        "name": "S trend_pump +4% s3/t5 h5",
+        "side": "short",
+        "score": 13.291
+      }
+    },
+    {
+      "base": "CARV",
+      "qvol_m": 0.59,
+      "days": 780,
+      "best": {
+        "trades": 56,
+        "win": 50.0,
+        "net_pct": 15.8,
+        "avg_pct": 0.282,
+        "med_pct": 0.8,
+        "pf": 1.174,
+        "maxdd_pct": -17.85,
+        "equity": 1.1263,
+        "pos_years": 2,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 1,
+            "net": -6.54,
+            "win": 0.0
+          },
+          "2025": {
+            "trades": 28,
+            "net": 11.98,
+            "win": 46.4
+          },
+          "2026": {
+            "trades": 27,
+            "net": 10.36,
+            "win": 55.6
+          }
+        },
+        "name": "S breakdown s2/t4 h5",
+        "side": "short",
+        "score": 7.804
+      },
+      "long": {
+        "trades": 89,
+        "win": 36.0,
+        "net_pct": -133.72,
+        "avg_pct": -1.503,
+        "med_pct": -3.2,
+        "pf": 0.527,
+        "maxdd_pct": -77.98,
+        "equity": 0.2308,
+        "pos_years": 0,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 4,
+            "net": -13.62,
+            "win": 25.0
+          },
+          "2025": {
+            "trades": 50,
+            "net": -102.94,
+            "win": 32.0
+          },
+          "2026": {
+            "trades": 35,
+            "net": -17.17,
+            "win": 42.9
+          }
+        },
+        "name": "L dip3 -6% s3/t5 h5",
+        "side": "long",
+        "score": -71.947
+      },
+      "short": {
+        "trades": 56,
+        "win": 50.0,
+        "net_pct": 15.8,
+        "avg_pct": 0.282,
+        "med_pct": 0.8,
+        "pf": 1.174,
+        "maxdd_pct": -17.85,
+        "equity": 1.1263,
+        "pos_years": 2,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 1,
+            "net": -6.54,
+            "win": 0.0
+          },
+          "2025": {
+            "trades": 28,
+            "net": 11.98,
+            "win": 46.4
+          },
+          "2026": {
+            "trades": 27,
+            "net": 10.36,
+            "win": 55.6
+          }
+        },
+        "name": "S breakdown s2/t4 h5",
+        "side": "short",
+        "score": 7.804
+      }
+    },
+    {
+      "base": "TRX",
+      "qvol_m": 7.64,
+      "days": 1096,
+      "best": {
+        "trades": 30,
+        "win": 50.0,
+        "net_pct": 13.01,
+        "avg_pct": 0.434,
+        "med_pct": 0.645,
+        "pf": 1.332,
+        "maxdd_pct": -10.33,
+        "equity": 1.1216,
+        "pos_years": 2,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 8,
+            "net": 17.78,
+            "win": 75.0
+          },
+          "2025": {
+            "trades": 12,
+            "net": 1.93,
+            "win": 50.0
+          },
+          "2026": {
+            "trades": 10,
+            "net": -6.7,
+            "win": 30.0
+          }
+        },
+        "name": "S breakdown s2/t4 h5",
+        "side": "short",
+        "score": 6.59
+      },
+      "long": {
+        "trades": 43,
+        "win": 46.5,
+        "net_pct": -19.37,
+        "avg_pct": -0.45,
+        "med_pct": -2.2,
+        "pf": 0.744,
+        "maxdd_pct": -27.18,
+        "equity": 0.8023,
+        "pos_years": 0,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 16,
+            "net": -4.76,
+            "win": 50.0
+          },
+          "2025": {
+            "trades": 20,
+            "net": -10.66,
+            "win": 40.0
+          },
+          "2026": {
+            "trades": 7,
+            "net": -3.95,
+            "win": 57.1
+          }
+        },
+        "name": "L dip1 -3% s2/t4 h3",
+        "side": "long",
+        "score": -6.194
+      },
+      "short": {
+        "trades": 30,
+        "win": 50.0,
+        "net_pct": 13.01,
+        "avg_pct": 0.434,
+        "med_pct": 0.645,
+        "pf": 1.332,
+        "maxdd_pct": -10.33,
+        "equity": 1.1216,
+        "pos_years": 2,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 8,
+            "net": 17.78,
+            "win": 75.0
+          },
+          "2025": {
+            "trades": 12,
+            "net": 1.93,
+            "win": 50.0
+          },
+          "2026": {
+            "trades": 10,
+            "net": -6.7,
+            "win": 30.0
+          }
+        },
+        "name": "S breakdown s2/t4 h5",
+        "side": "short",
+        "score": 6.59
+      }
+    },
+    {
+      "base": "GALA",
+      "qvol_m": 3.26,
+      "days": 1096,
+      "best": {
+        "trades": 69,
+        "win": 55.1,
+        "net_pct": 19.35,
+        "avg_pct": 0.28,
+        "med_pct": 4.8,
+        "pf": 1.124,
+        "maxdd_pct": -30.4,
+        "equity": 1.1002,
+        "pos_years": 2,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 19,
+            "net": -26.67,
+            "win": 36.8
+          },
+          "2025": {
+            "trades": 34,
+            "net": 37.42,
+            "win": 61.8
+          },
+          "2026": {
+            "trades": 16,
+            "net": 8.59,
+            "win": 62.5
+          }
+        },
+        "name": "S trend_pump +4% s3/t5 h5",
+        "side": "short",
+        "score": 5.16
+      },
+      "long": {
+        "trades": 41,
+        "win": 22.0,
+        "net_pct": -85.89,
+        "avg_pct": -2.095,
+        "med_pct": -2.2,
+        "pf": 0.285,
+        "maxdd_pct": -59.45,
+        "equity": 0.4055,
+        "pos_years": 0,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 20,
+            "net": -28.12,
+            "win": 20.0
+          },
+          "2025": {
+            "trades": 10,
+            "net": -24.61,
+            "win": 30.0
+          },
+          "2026": {
+            "trades": 11,
+            "net": -33.17,
+            "win": 18.2
+          }
+        },
+        "name": "L breakout s2/t4 h5",
+        "side": "long",
+        "score": -45.717
+      },
+      "short": {
+        "trades": 69,
+        "win": 55.1,
+        "net_pct": 19.35,
+        "avg_pct": 0.28,
+        "med_pct": 4.8,
+        "pf": 1.124,
+        "maxdd_pct": -30.4,
+        "equity": 1.1002,
+        "pos_years": 2,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 19,
+            "net": -26.67,
+            "win": 36.8
+          },
+          "2025": {
+            "trades": 34,
+            "net": 37.42,
+            "win": 61.8
+          },
+          "2026": {
+            "trades": 16,
+            "net": 8.59,
+            "win": 62.5
+          }
+        },
+        "name": "S trend_pump +4% s3/t5 h5",
+        "side": "short",
+        "score": 5.16
+      }
+    },
+    {
+      "base": "CHZ",
+      "qvol_m": 0.54,
+      "days": 1096,
+      "best": {
+        "trades": 59,
+        "win": 49.2,
+        "net_pct": 10.33,
+        "avg_pct": 0.175,
+        "med_pct": -1.142,
+        "pf": 1.082,
+        "maxdd_pct": -18.41,
+        "equity": 1.0376,
+        "pos_years": 2,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 16,
+            "net": -3.92,
+            "win": 37.5
+          },
+          "2025": {
+            "trades": 29,
+            "net": 4.59,
+            "win": 51.7
+          },
+          "2026": {
+            "trades": 14,
+            "net": 9.66,
+            "win": 57.1
+          }
+        },
+        "name": "S trend_pump +4% s3/t5 h5",
+        "side": "short",
+        "score": 5.026
+      },
+      "long": {
+        "trades": 52,
+        "win": 25.0,
+        "net_pct": -85.58,
+        "avg_pct": -1.646,
+        "med_pct": -2.2,
+        "pf": 0.366,
+        "maxdd_pct": -59.19,
+        "equity": 0.4081,
+        "pos_years": 0,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 21,
+            "net": -39.45,
+            "win": 19.0
+          },
+          "2025": {
+            "trades": 17,
+            "net": -13.46,
+            "win": 41.2
+          },
+          "2026": {
+            "trades": 14,
+            "net": -32.66,
+            "win": 14.3
+          }
+        },
+        "name": "L breakout s2/t4 h5",
+        "side": "long",
+        "score": -45.721
+      },
+      "short": {
+        "trades": 59,
+        "win": 49.2,
+        "net_pct": 10.33,
+        "avg_pct": 0.175,
+        "med_pct": -1.142,
+        "pf": 1.082,
+        "maxdd_pct": -18.41,
+        "equity": 1.0376,
+        "pos_years": 2,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 16,
+            "net": -3.92,
+            "win": 37.5
+          },
+          "2025": {
+            "trades": 29,
+            "net": 4.59,
+            "win": 51.7
+          },
+          "2026": {
+            "trades": 14,
+            "net": 9.66,
+            "win": 57.1
+          }
+        },
+        "name": "S trend_pump +4% s3/t5 h5",
+        "side": "short",
+        "score": 5.026
+      }
+    },
+    {
+      "base": "BDX",
+      "qvol_m": 0.49,
+      "days": 1096,
+      "best": {
+        "trades": 68,
+        "win": 47.1,
+        "net_pct": 9.01,
+        "avg_pct": 0.133,
+        "med_pct": -0.579,
+        "pf": 1.084,
+        "maxdd_pct": -22.55,
+        "equity": 1.0416,
+        "pos_years": 2,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 27,
+            "net": 7.3,
+            "win": 48.1
+          },
+          "2025": {
+            "trades": 19,
+            "net": 14.5,
+            "win": 52.6
+          },
+          "2026": {
+            "trades": 22,
+            "net": -12.78,
+            "win": 40.9
+          }
+        },
+        "name": "L dip1 -3% s2/t4 h3",
+        "side": "long",
+        "score": 4.385
+      },
+      "long": {
+        "trades": 68,
+        "win": 47.1,
+        "net_pct": 9.01,
+        "avg_pct": 0.133,
+        "med_pct": -0.579,
+        "pf": 1.084,
+        "maxdd_pct": -22.55,
+        "equity": 1.0416,
+        "pos_years": 2,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 27,
+            "net": 7.3,
+            "win": 48.1
+          },
+          "2025": {
+            "trades": 19,
+            "net": 14.5,
+            "win": 52.6
+          },
+          "2026": {
+            "trades": 22,
+            "net": -12.78,
+            "win": 40.9
+          }
+        },
+        "name": "L dip1 -3% s2/t4 h3",
+        "side": "long",
+        "score": 4.385
+      },
+      "short": {
+        "trades": 32,
+        "win": 34.4,
+        "net_pct": -44.84,
+        "avg_pct": -1.401,
+        "med_pct": -3.2,
+        "pf": 0.503,
+        "maxdd_pct": -45.52,
+        "equity": 0.6157,
+        "pos_years": 0,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 16,
+            "net": -26.32,
+            "win": 31.2
+          },
+          "2025": {
+            "trades": 8,
+            "net": -5.65,
+            "win": 37.5
+          },
+          "2026": {
+            "trades": 8,
+            "net": -12.86,
+            "win": 37.5
+          }
+        },
+        "name": "S pump3 +6% s3/t5 h5",
+        "side": "short",
+        "score": -26.286
+      }
+    },
+    {
+      "base": "AVAX",
+      "qvol_m": 12.34,
+      "days": 1096,
+      "best": {
+        "trades": 55,
+        "win": 50.9,
+        "net_pct": 17.86,
+        "avg_pct": 0.325,
+        "med_pct": 1.576,
+        "pf": 1.158,
+        "maxdd_pct": -29.12,
+        "equity": 1.129,
+        "pos_years": 1,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 15,
+            "net": -9.26,
+            "win": 40.0
+          },
+          "2025": {
+            "trades": 26,
+            "net": -1.94,
+            "win": 46.2
+          },
+          "2026": {
+            "trades": 14,
+            "net": 29.05,
+            "win": 71.4
+          }
+        },
+        "name": "S trend_pump +4% s3/t5 h5",
+        "side": "short",
+        "score": 3.303
+      },
+      "long": {
+        "trades": 46,
+        "win": 37.0,
+        "net_pct": -52.77,
+        "avg_pct": -1.147,
+        "med_pct": -2.2,
+        "pf": 0.55,
+        "maxdd_pct": -46.65,
+        "equity": 0.5587,
+        "pos_years": 0,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 19,
+            "net": -45.08,
+            "win": 31.6
+          },
+          "2025": {
+            "trades": 14,
+            "net": -4.57,
+            "win": 42.9
+          },
+          "2026": {
+            "trades": 13,
+            "net": -3.12,
+            "win": 38.5
+          }
+        },
+        "name": "L breakout s2/t4 h5",
+        "side": "long",
+        "score": -29.035
+      },
+      "short": {
+        "trades": 55,
+        "win": 50.9,
+        "net_pct": 17.86,
+        "avg_pct": 0.325,
+        "med_pct": 1.576,
+        "pf": 1.158,
+        "maxdd_pct": -29.12,
+        "equity": 1.129,
+        "pos_years": 1,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 15,
+            "net": -9.26,
+            "win": 40.0
+          },
+          "2025": {
+            "trades": 26,
+            "net": -1.94,
+            "win": 46.2
+          },
+          "2026": {
+            "trades": 14,
+            "net": 29.05,
+            "win": 71.4
+          }
+        },
+        "name": "S trend_pump +4% s3/t5 h5",
+        "side": "short",
+        "score": 3.303
+      }
+    },
+    {
+      "base": "SHIB",
+      "qvol_m": 3.67,
+      "days": 1096,
+      "best": {
+        "trades": 53,
+        "win": 49.1,
+        "net_pct": 6.78,
+        "avg_pct": 0.128,
+        "med_pct": -3.2,
+        "pf": 1.059,
+        "maxdd_pct": -23.21,
+        "equity": 1.0081,
+        "pos_years": 1,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 16,
+            "net": -0.86,
+            "win": 43.8
+          },
+          "2025": {
+            "trades": 30,
+            "net": 26.61,
+            "win": 56.7
+          },
+          "2026": {
+            "trades": 7,
+            "net": -18.98,
+            "win": 28.6
+          }
+        },
+        "name": "S trend_pump +4% s3/t5 h5",
+        "side": "short",
+        "score": 2.465
+      },
+      "long": {
+        "trades": 33,
+        "win": 39.4,
+        "net_pct": -12.42,
+        "avg_pct": -0.376,
+        "med_pct": -2.2,
+        "pf": 0.799,
+        "maxdd_pct": -17.98,
+        "equity": 0.864,
+        "pos_years": 1,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 18,
+            "net": -13.25,
+            "win": 33.3
+          },
+          "2025": {
+            "trades": 8,
+            "net": 12.4,
+            "win": 62.5
+          },
+          "2026": {
+            "trades": 7,
+            "net": -11.57,
+            "win": 28.6
+          }
+        },
+        "name": "L breakout s2/t4 h5",
+        "side": "long",
+        "score": -4.321
+      },
+      "short": {
+        "trades": 53,
+        "win": 49.1,
+        "net_pct": 6.78,
+        "avg_pct": 0.128,
+        "med_pct": -3.2,
+        "pf": 1.059,
+        "maxdd_pct": -23.21,
+        "equity": 1.0081,
+        "pos_years": 1,
+        "years": 3,
+        "by_year": {
+          "2024": {
+            "trades": 16,
+            "net": -0.86,
+            "win": 43.8
+          },
+          "2025": {
+            "trades": 30,
+            "net": 26.61,
+            "win": 56.7
+          },
+          "2026": {
+            "trades": 7,
+            "net": -18.98,
+            "win": 28.6
+          }
+        },
+        "name": "S trend_pump +4% s3/t5 h5",
+        "side": "short",
+        "score": 2.465
+      }
+    }
+  ]
+}

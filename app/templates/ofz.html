@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}ОФЗ{% endblock %}
+{% block content %}
+<div class="page-head reveal">
+  <div><h1>Облигации федерального займа</h1>
+    <p>Котировки Мосбиржи (TQOB), доходность к погашению, дисконт, календарь купонов и моделирование доходности внутри ИИС-3.</p></div>
+  <div class="nav-badges"><span class="badge" id="src-ofz">ОФЗ: —</span></div>
+</div>
+
+{% include "_deck_ofz.html" %}
+{% include "_ofz_panel.html" %}
+{% include "_curve.html" %}
+{% include "_calc.html" %}
+{% include "_ladder.html" %}
+{% endblock %}

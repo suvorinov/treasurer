@@ -1,0 +1,9725 @@
+{
+  "BTC": {
+    "base": "BTC",
+    "symbol": "BTC/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ETH": {
+    "base": "ETH",
+    "symbol": "ETH/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "XRP": {
+    "base": "XRP",
+    "symbol": "XRP/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "DOT": {
+    "base": "DOT",
+    "symbol": "DOT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "XLM": {
+    "base": "XLM",
+    "symbol": "XLM/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "LTC": {
+    "base": "LTC",
+    "symbol": "LTC/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "DOGE": {
+    "base": "DOGE",
+    "symbol": "DOGE/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "CHZ": {
+    "base": "CHZ",
+    "symbol": "CHZ/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "AXS": {
+    "base": "AXS",
+    "symbol": "AXS/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "MANA": {
+    "base": "MANA",
+    "symbol": "MANA/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "DYDX": {
+    "base": "DYDX",
+    "symbol": "DYDX/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "COMP": {
+    "base": "COMP",
+    "symbol": "COMP/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "AAVE": {
+    "base": "AAVE",
+    "symbol": "AAVE/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "YFI": {
+    "base": "YFI",
+    "symbol": "YFI/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "LINK": {
+    "base": "LINK",
+    "symbol": "LINK/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "SUSHI": {
+    "base": "SUSHI",
+    "symbol": "SUSHI/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "UNI": {
+    "base": "UNI",
+    "symbol": "UNI/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "KSM": {
+    "base": "KSM",
+    "symbol": "KSM/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ICP": {
+    "base": "ICP",
+    "symbol": "ICP/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ADA": {
+    "base": "ADA",
+    "symbol": "ADA/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ETC": {
+    "base": "ETC",
+    "symbol": "ETC/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "XTZ": {
+    "base": "XTZ",
+    "symbol": "XTZ/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "BCH": {
+    "base": "BCH",
+    "symbol": "BCH/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "QNT": {
+    "base": "QNT",
+    "symbol": "QNT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "USDC": {
+    "base": "USDC",
+    "symbol": "USDC/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "GRT": {
+    "base": "GRT",
+    "symbol": "GRT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "SOL": {
+    "base": "SOL",
+    "symbol": "SOL/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "FIL": {
+    "base": "FIL",
+    "symbol": "FIL/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "BAT": {
+    "base": "BAT",
+    "symbol": "BAT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ZRX": {
+    "base": "ZRX",
+    "symbol": "ZRX/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "CRV": {
+    "base": "CRV",
+    "symbol": "CRV/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "AGLD": {
+    "base": "AGLD",
+    "symbol": "AGLD/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ANKR": {
+    "base": "ANKR",
+    "symbol": "ANKR/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "WAVES": {
+    "base": "WAVES",
+    "symbol": "WAVES/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "LUNC": {
+    "base": "LUNC",
+    "symbol": "LUNC/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "SHIB": {
+    "base": "SHIB",
+    "symbol": "SHIB/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ATOM": {
+    "base": "ATOM",
+    "symbol": "ATOM/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ALGO": {
+    "base": "ALGO",
+    "symbol": "ALGO/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ENJ": {
+    "base": "ENJ",
+    "symbol": "ENJ/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "SAND": {
+    "base": "SAND",
+    "symbol": "SAND/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "AVAX": {
+    "base": "AVAX",
+    "symbol": "AVAX/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "WOO": {
+    "base": "WOO",
+    "symbol": "WOO/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "FTT": {
+    "base": "FTT",
+    "symbol": "FTT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "IMX": {
+    "base": "IMX",
+    "symbol": "IMX/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ENS": {
+    "base": "ENS",
+    "symbol": "ENS/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "CAKE": {
+    "base": "CAKE",
+    "symbol": "CAKE/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "STETH": {
+    "base": "STETH",
+    "symbol": "STETH/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "okx"
+    ]
+  },
+  "C98": {
+    "base": "C98",
+    "symbol": "C98/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "AVA": {
+    "base": "AVA",
+    "symbol": "AVA/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "BOBA": {
+    "base": "BOBA",
+    "symbol": "BOBA/USDT",
+    "exchanges": [
+      "bybit"
+    ]
+  },
+  "JASMY": {
+    "base": "JASMY",
+    "symbol": "JASMY/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "GALA": {
+    "base": "GALA",
+    "symbol": "GALA/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "WEMIX": {
+    "base": "WEMIX",
+    "symbol": "WEMIX/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "BICO": {
+    "base": "BICO",
+    "symbol": "BICO/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "UMA": {
+    "base": "UMA",
+    "symbol": "UMA/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "NEXO": {
+    "base": "NEXO",
+    "symbol": "NEXO/USDT",
+    "exchanges": [
+      "bybit"
+    ]
+  },
+  "SNX": {
+    "base": "SNX",
+    "symbol": "SNX/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "1INCH": {
+    "base": "1INCH",
+    "symbol": "1INCH/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "TEL": {
+    "base": "TEL",
+    "symbol": "TEL/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "LRC": {
+    "base": "LRC",
+    "symbol": "LRC/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "LDO": {
+    "base": "LDO",
+    "symbol": "LDO/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "QTUM": {
+    "base": "QTUM",
+    "symbol": "QTUM/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ZEN": {
+    "base": "ZEN",
+    "symbol": "ZEN/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "THETA": {
+    "base": "THETA",
+    "symbol": "THETA/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "MX": {
+    "base": "MX",
+    "symbol": "MX/USDT",
+    "exchanges": [
+      "bybit"
+    ]
+  },
+  "RVN": {
+    "base": "RVN",
+    "symbol": "RVN/USDT",
+    "exchanges": [
+      "bybit",
+      "okx"
+    ]
+  },
+  "EGLD": {
+    "base": "EGLD",
+    "symbol": "EGLD/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "RUNE": {
+    "base": "RUNE",
+    "symbol": "RUNE/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "XDC": {
+    "base": "XDC",
+    "symbol": "XDC/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "HNT": {
+    "base": "HNT",
+    "symbol": "HNT/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "ZIL": {
+    "base": "ZIL",
+    "symbol": "ZIL/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "HBAR": {
+    "base": "HBAR",
+    "symbol": "HBAR/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "FLOW": {
+    "base": "FLOW",
+    "symbol": "FLOW/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "STX": {
+    "base": "STX",
+    "symbol": "STX/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "GMX": {
+    "base": "GMX",
+    "symbol": "GMX/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ACH": {
+    "base": "ACH",
+    "symbol": "ACH/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "JST": {
+    "base": "JST",
+    "symbol": "JST/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "SUN": {
+    "base": "SUN",
+    "symbol": "SUN/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "BTT": {
+    "base": "BTT",
+    "symbol": "BTT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "TRX": {
+    "base": "TRX",
+    "symbol": "TRX/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "NFT": {
+    "base": "NFT",
+    "symbol": "NFT/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "USTC": {
+    "base": "USTC",
+    "symbol": "USTC/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "BNB": {
+    "base": "BNB",
+    "symbol": "BNB/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "NEAR": {
+    "base": "NEAR",
+    "symbol": "NEAR/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "SD": {
+    "base": "SD",
+    "symbol": "SD/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "APE": {
+    "base": "APE",
+    "symbol": "APE/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "FIDA": {
+    "base": "FIDA",
+    "symbol": "FIDA/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "MINA": {
+    "base": "MINA",
+    "symbol": "MINA/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "SC": {
+    "base": "SC",
+    "symbol": "SC/USDT",
+    "exchanges": [
+      "bybit"
+    ]
+  },
+  "GLMR": {
+    "base": "GLMR",
+    "symbol": "GLMR/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "MOVR": {
+    "base": "MOVR",
+    "symbol": "MOVR/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "WBTC": {
+    "base": "WBTC",
+    "symbol": "WBTC/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "GMT": {
+    "base": "GMT",
+    "symbol": "GMT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "CELO": {
+    "base": "CELO",
+    "symbol": "CELO/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "APEX": {
+    "base": "APEX",
+    "symbol": "APEX/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx"
+    ]
+  },
+  "CTC": {
+    "base": "CTC",
+    "symbol": "CTC/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "OP": {
+    "base": "OP",
+    "symbol": "OP/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "LUNA": {
+    "base": "LUNA",
+    "symbol": "LUNA/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "BEL": {
+    "base": "BEL",
+    "symbol": "BEL/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx"
+    ]
+  },
+  "FORT": {
+    "base": "FORT",
+    "symbol": "FORT/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "FLOKI": {
+    "base": "FLOKI",
+    "symbol": "FLOKI/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "BABYDOGE": {
+    "base": "BABYDOGE",
+    "symbol": "BABYDOGE/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "WAXP": {
+    "base": "WAXP",
+    "symbol": "WAXP/USDT",
+    "exchanges": [
+      "bybit",
+      "okx"
+    ]
+  },
+  "AR": {
+    "base": "AR",
+    "symbol": "AR/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ROSE": {
+    "base": "ROSE",
+    "symbol": "ROSE/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "PSG": {
+    "base": "PSG",
+    "symbol": "PSG/USDT",
+    "exchanges": [
+      "bybit"
+    ]
+  },
+  "JUV": {
+    "base": "JUV",
+    "symbol": "JUV/USDT",
+    "exchanges": [
+      "bybit"
+    ]
+  },
+  "CITY": {
+    "base": "CITY",
+    "symbol": "CITY/USDT",
+    "exchanges": [
+      "bybit",
+      "okx"
+    ]
+  },
+  "ETHW": {
+    "base": "ETHW",
+    "symbol": "ETHW/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "okx"
+    ]
+  },
+  "INJ": {
+    "base": "INJ",
+    "symbol": "INJ/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "MPLX": {
+    "base": "MPLX",
+    "symbol": "MPLX/USDT",
+    "exchanges": [
+      "bybit"
+    ]
+  },
+  "APT": {
+    "base": "APT",
+    "symbol": "APT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "MASK": {
+    "base": "MASK",
+    "symbol": "MASK/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "PEOPLE": {
+    "base": "PEOPLE",
+    "symbol": "PEOPLE/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "TWT": {
+    "base": "TWT",
+    "symbol": "TWT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "MAGIC": {
+    "base": "MAGIC",
+    "symbol": "MAGIC/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "MEE": {
+    "base": "MEE",
+    "symbol": "MEE/USDT",
+    "exchanges": [
+      "bybit"
+    ]
+  },
+  "GRAM": {
+    "base": "GRAM",
+    "symbol": "GRAM/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "BONK": {
+    "base": "BONK",
+    "symbol": "BONK/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "FLR": {
+    "base": "FLR",
+    "symbol": "FLR/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "RPL": {
+    "base": "RPL",
+    "symbol": "RPL/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "SSV": {
+    "base": "SSV",
+    "symbol": "SSV/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "CORE": {
+    "base": "CORE",
+    "symbol": "CORE/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "okx"
+    ]
+  },
+  "BLUR": {
+    "base": "BLUR",
+    "symbol": "BLUR/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ACS": {
+    "base": "ACS",
+    "symbol": "ACS/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "PRIME": {
+    "base": "PRIME",
+    "symbol": "PRIME/USDT",
+    "exchanges": [
+      "bybit"
+    ]
+  },
+  "ID": {
+    "base": "ID",
+    "symbol": "ID/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ARB": {
+    "base": "ARB",
+    "symbol": "ARB/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "AXL": {
+    "base": "AXL",
+    "symbol": "AXL/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "CGPT": {
+    "base": "CGPT",
+    "symbol": "CGPT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "SUI": {
+    "base": "SUI",
+    "symbol": "SUI/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "PEPE": {
+    "base": "PEPE",
+    "symbol": "PEPE/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "LMWR": {
+    "base": "LMWR",
+    "symbol": "LMWR/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "VELO": {
+    "base": "VELO",
+    "symbol": "VELO/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "PENDLE": {
+    "base": "PENDLE",
+    "symbol": "PENDLE/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "NYM": {
+    "base": "NYM",
+    "symbol": "NYM/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "MNT": {
+    "base": "MNT",
+    "symbol": "MNT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "ARKM": {
+    "base": "ARKM",
+    "symbol": "ARKM/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "WLD": {
+    "base": "WLD",
+    "symbol": "WLD/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "SEI": {
+    "base": "SEI",
+    "symbol": "SEI/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "CYBER": {
+    "base": "CYBER",
+    "symbol": "CYBER/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "ORDI": {
+    "base": "ORDI",
+    "symbol": "ORDI/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "KAVA": {
+    "base": "KAVA",
+    "symbol": "KAVA/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "PYUSD": {
+    "base": "PYUSD",
+    "symbol": "PYUSD/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "KAS": {
+    "base": "KAS",
+    "symbol": "KAS/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "FET": {
+    "base": "FET",
+    "symbol": "FET/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "BEAM": {
+    "base": "BEAM",
+    "symbol": "BEAM/USDT",
+    "exchanges": [
+      "bybit"
+    ]
+  },
+  "POL": {
+    "base": "POL",
+    "symbol": "POL/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "TIA": {
+    "base": "TIA",
+    "symbol": "TIA/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "MEME": {
+    "base": "MEME",
+    "symbol": "MEME/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "PYTH": {
+    "base": "PYTH",
+    "symbol": "PYTH/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "KUB": {
+    "base": "KUB",
+    "symbol": "KUB/USDT",
+    "exchanges": [
+      "bybit"
+    ]
+  },
+  "KCS": {
+    "base": "KCS",
+    "symbol": "KCS/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "JTO": {
+    "base": "JTO",
+    "symbol": "JTO/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "METH": {
+    "base": "METH",
+    "symbol": "METH/USDT",
+    "exchanges": [
+      "bybit"
+    ]
+  },
+  "ZIG": {
+    "base": "ZIG",
+    "symbol": "ZIG/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "AIOZ": {
+    "base": "AIOZ",
+    "symbol": "AIOZ/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "RATS": {
+    "base": "RATS",
+    "symbol": "RATS/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "SATS": {
+    "base": "SATS",
+    "symbol": "SATS/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "XAI": {
+    "base": "XAI",
+    "symbol": "XAI/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "ONDO": {
+    "base": "ONDO",
+    "symbol": "ONDO/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "USDY": {
+    "base": "USDY",
+    "symbol": "USDY/USDT",
+    "exchanges": [
+      "bybit"
+    ]
+  },
+  "MANTA": {
+    "base": "MANTA",
+    "symbol": "MANTA/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "DYM": {
+    "base": "DYM",
+    "symbol": "DYM/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "ZETA": {
+    "base": "ZETA",
+    "symbol": "ZETA/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "JUP": {
+    "base": "JUP",
+    "symbol": "JUP/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "MAVIA": {
+    "base": "MAVIA",
+    "symbol": "MAVIA/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "ALT": {
+    "base": "ALT",
+    "symbol": "ALT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx"
+    ]
+  },
+  "HTX": {
+    "base": "HTX",
+    "symbol": "HTX/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "CSPR": {
+    "base": "CSPR",
+    "symbol": "CSPR/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "STRK": {
+    "base": "STRK",
+    "symbol": "STRK/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "PORTAL": {
+    "base": "PORTAL",
+    "symbol": "PORTAL/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "AEVO": {
+    "base": "AEVO",
+    "symbol": "AEVO/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "BOME": {
+    "base": "BOME",
+    "symbol": "BOME/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ZKJ": {
+    "base": "ZKJ",
+    "symbol": "ZKJ/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ETHFI": {
+    "base": "ETHFI",
+    "symbol": "ETHFI/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "DEGEN": {
+    "base": "DEGEN",
+    "symbol": "DEGEN/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ENA": {
+    "base": "ENA",
+    "symbol": "ENA/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "USDE": {
+    "base": "USDE",
+    "symbol": "USDE/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "W": {
+    "base": "W",
+    "symbol": "W/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ESE": {
+    "base": "ESE",
+    "symbol": "ESE/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "TNSR": {
+    "base": "TNSR",
+    "symbol": "TNSR/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "BRETT": {
+    "base": "BRETT",
+    "symbol": "BRETT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "MEW": {
+    "base": "MEW",
+    "symbol": "MEW/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "MERL": {
+    "base": "MERL",
+    "symbol": "MERL/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "SAFE": {
+    "base": "SAFE",
+    "symbol": "SAFE/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "WIF": {
+    "base": "WIF",
+    "symbol": "WIF/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "KMNO": {
+    "base": "KMNO",
+    "symbol": "KMNO/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ZENT": {
+    "base": "ZENT",
+    "symbol": "ZENT/USDT",
+    "exchanges": [
+      "bybit",
+      "okx"
+    ]
+  },
+  "BB": {
+    "base": "BB",
+    "symbol": "BB/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "NOT": {
+    "base": "NOT",
+    "symbol": "NOT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "DRIFT": {
+    "base": "DRIFT",
+    "symbol": "DRIFT/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "SQD": {
+    "base": "SQD",
+    "symbol": "SQD/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "MOG": {
+    "base": "MOG",
+    "symbol": "MOG/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "TAIKO": {
+    "base": "TAIKO",
+    "symbol": "TAIKO/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "AURORA": {
+    "base": "AURORA",
+    "symbol": "AURORA/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "IO": {
+    "base": "IO",
+    "symbol": "IO/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "ATH": {
+    "base": "ATH",
+    "symbol": "ATH/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "COOKIE": {
+    "base": "COOKIE",
+    "symbol": "COOKIE/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "ZK": {
+    "base": "ZK",
+    "symbol": "ZK/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "POPCAT": {
+    "base": "POPCAT",
+    "symbol": "POPCAT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "ZRO": {
+    "base": "ZRO",
+    "symbol": "ZRO/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "MOCA": {
+    "base": "MOCA",
+    "symbol": "MOCA/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "A8": {
+    "base": "A8",
+    "symbol": "A8/USDT",
+    "exchanges": [
+      "bybit"
+    ]
+  },
+  "CLOUD": {
+    "base": "CLOUD",
+    "symbol": "CLOUD/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "AVAIL": {
+    "base": "AVAIL",
+    "symbol": "AVAIL/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "RENDER": {
+    "base": "RENDER",
+    "symbol": "RENDER/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "G": {
+    "base": "G",
+    "symbol": "G/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "DOGS": {
+    "base": "DOGS",
+    "symbol": "DOGS/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ORDER": {
+    "base": "ORDER",
+    "symbol": "ORDER/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "CATI": {
+    "base": "CATI",
+    "symbol": "CATI/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "HMSTR": {
+    "base": "HMSTR",
+    "symbol": "HMSTR/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "EIGEN": {
+    "base": "EIGEN",
+    "symbol": "EIGEN/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "NAVX": {
+    "base": "NAVX",
+    "symbol": "NAVX/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "BBSOL": {
+    "base": "BBSOL",
+    "symbol": "BBSOL/USDT",
+    "exchanges": [
+      "bybit"
+    ]
+  },
+  "CARV": {
+    "base": "CARV",
+    "symbol": "CARV/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "DEEP": {
+    "base": "DEEP",
+    "symbol": "DEEP/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "PUFFER": {
+    "base": "PUFFER",
+    "symbol": "PUFFER/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "DBR": {
+    "base": "DBR",
+    "symbol": "DBR/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "SCR": {
+    "base": "SCR",
+    "symbol": "SCR/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "COOK": {
+    "base": "COOK",
+    "symbol": "COOK/USDT",
+    "exchanges": [
+      "bybit"
+    ]
+  },
+  "GRASS": {
+    "base": "GRASS",
+    "symbol": "GRASS/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "KAIA": {
+    "base": "KAIA",
+    "symbol": "KAIA/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "SWELL": {
+    "base": "SWELL",
+    "symbol": "SWELL/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "GOAT": {
+    "base": "GOAT",
+    "symbol": "GOAT/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "MORPHO": {
+    "base": "MORPHO",
+    "symbol": "MORPHO/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "NEIROCTO": {
+    "base": "NEIROCTO",
+    "symbol": "NEIROCTO/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "BAN": {
+    "base": "BAN",
+    "symbol": "BAN/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "VIRTUAL": {
+    "base": "VIRTUAL",
+    "symbol": "VIRTUAL/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "MAJOR": {
+    "base": "MAJOR",
+    "symbol": "MAJOR/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "PNUT": {
+    "base": "PNUT",
+    "symbol": "PNUT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "SPX": {
+    "base": "SPX",
+    "symbol": "SPX/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "CHILLGUY": {
+    "base": "CHILLGUY",
+    "symbol": "CHILLGUY/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "SUPRA": {
+    "base": "SUPRA",
+    "symbol": "SUPRA/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "F": {
+    "base": "F",
+    "symbol": "F/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "MOVE": {
+    "base": "MOVE",
+    "symbol": "MOVE/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ME": {
+    "base": "ME",
+    "symbol": "ME/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ZEREBRO": {
+    "base": "ZEREBRO",
+    "symbol": "ZEREBRO/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "AERO": {
+    "base": "AERO",
+    "symbol": "AERO/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "VANA": {
+    "base": "VANA",
+    "symbol": "VANA/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "PENGU": {
+    "base": "PENGU",
+    "symbol": "PENGU/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "FLUID": {
+    "base": "FLUID",
+    "symbol": "FLUID/USDT",
+    "exchanges": [
+      "bybit",
+      "okx"
+    ]
+  },
+  "ALCH": {
+    "base": "ALCH",
+    "symbol": "ALCH/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx"
+    ]
+  },
+  "FLOCK": {
+    "base": "FLOCK",
+    "symbol": "FLOCK/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "SONIC": {
+    "base": "SONIC",
+    "symbol": "SONIC/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "LAVA": {
+    "base": "LAVA",
+    "symbol": "LAVA/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "AIXBT": {
+    "base": "AIXBT",
+    "symbol": "AIXBT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "S": {
+    "base": "S",
+    "symbol": "S/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "BMT": {
+    "base": "BMT",
+    "symbol": "BMT/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "TOSHI": {
+    "base": "TOSHI",
+    "symbol": "TOSHI/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "GPS": {
+    "base": "GPS",
+    "symbol": "GPS/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "SOLV": {
+    "base": "SOLV",
+    "symbol": "SOLV/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "SOSO": {
+    "base": "SOSO",
+    "symbol": "SOSO/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx"
+    ]
+  },
+  "TRUMP": {
+    "base": "TRUMP",
+    "symbol": "TRUMP/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "PLUME": {
+    "base": "PLUME",
+    "symbol": "PLUME/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "ANIME": {
+    "base": "ANIME",
+    "symbol": "ANIME/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "LAYER": {
+    "base": "LAYER",
+    "symbol": "LAYER/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "BERA": {
+    "base": "BERA",
+    "symbol": "BERA/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "AVL": {
+    "base": "AVL",
+    "symbol": "AVL/USDT",
+    "exchanges": [
+      "bybit"
+    ]
+  },
+  "B3": {
+    "base": "B3",
+    "symbol": "B3/USDT",
+    "exchanges": [
+      "bybit"
+    ]
+  },
+  "USDTB": {
+    "base": "USDTB",
+    "symbol": "USDTB/USDT",
+    "exchanges": [
+      "bybit"
+    ]
+  },
+  "ROAM": {
+    "base": "ROAM",
+    "symbol": "ROAM/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "RED": {
+    "base": "RED",
+    "symbol": "RED/USDT",
+    "exchanges": [
+      "bybit"
+    ]
+  },
+  "BR": {
+    "base": "BR",
+    "symbol": "BR/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "VVV": {
+    "base": "VVV",
+    "symbol": "VVV/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "WAL": {
+    "base": "WAL",
+    "symbol": "WAL/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "PARTI": {
+    "base": "PARTI",
+    "symbol": "PARTI/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "CORN": {
+    "base": "CORN",
+    "symbol": "CORN/USDT",
+    "exchanges": [
+      "bybit"
+    ]
+  },
+  "FHE": {
+    "base": "FHE",
+    "symbol": "FHE/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx"
+    ]
+  },
+  "BABY1": {
+    "base": "BABY1",
+    "symbol": "BABY1/USDT",
+    "exchanges": [
+      "bybit"
+    ]
+  },
+  "XAUT": {
+    "base": "XAUT",
+    "symbol": "XAUT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "VET": {
+    "base": "VET",
+    "symbol": "VET/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "VTHO": {
+    "base": "VTHO",
+    "symbol": "VTHO/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "WCT": {
+    "base": "WCT",
+    "symbol": "WCT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "DOLO": {
+    "base": "DOLO",
+    "symbol": "DOLO/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx"
+    ]
+  },
+  "HYPER": {
+    "base": "HYPER",
+    "symbol": "HYPER/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "ZORA": {
+    "base": "ZORA",
+    "symbol": "ZORA/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "INIT": {
+    "base": "INIT",
+    "symbol": "INIT/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "SIGN": {
+    "base": "SIGN",
+    "symbol": "SIGN/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "HAEDAL": {
+    "base": "HAEDAL",
+    "symbol": "HAEDAL/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "SXT": {
+    "base": "SXT",
+    "symbol": "SXT/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "DOOD": {
+    "base": "DOOD",
+    "symbol": "DOOD/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "NXPC": {
+    "base": "NXPC",
+    "symbol": "NXPC/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "HUMA": {
+    "base": "HUMA",
+    "symbol": "HUMA/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "A": {
+    "base": "A",
+    "symbol": "A/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "LA": {
+    "base": "LA",
+    "symbol": "LA/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "RESOLV": {
+    "base": "RESOLV",
+    "symbol": "RESOLV/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "HOME": {
+    "base": "HOME",
+    "symbol": "HOME/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "SPK": {
+    "base": "SPK",
+    "symbol": "SPK/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "H": {
+    "base": "H",
+    "symbol": "H/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "NEWT": {
+    "base": "NEWT",
+    "symbol": "NEWT/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "SAHARA": {
+    "base": "SAHARA",
+    "symbol": "SAHARA/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ICNT": {
+    "base": "ICNT",
+    "symbol": "ICNT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "NVDAX": {
+    "base": "NVDAX",
+    "symbol": "NVDAX/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "COINX": {
+    "base": "COINX",
+    "symbol": "COINX/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "AAPLX": {
+    "base": "AAPLX",
+    "symbol": "AAPLX/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "CRCLX": {
+    "base": "CRCLX",
+    "symbol": "CRCLX/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "METAX": {
+    "base": "METAX",
+    "symbol": "METAX/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "HOODX": {
+    "base": "HOODX",
+    "symbol": "HOODX/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "AMZNX": {
+    "base": "AMZNX",
+    "symbol": "AMZNX/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "GOOGLX": {
+    "base": "GOOGLX",
+    "symbol": "GOOGLX/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx"
+    ]
+  },
+  "USD1": {
+    "base": "USD1",
+    "symbol": "USD1/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "MCDX": {
+    "base": "MCDX",
+    "symbol": "MCDX/USDT",
+    "exchanges": [
+      "bybit"
+    ]
+  },
+  "TSLAX": {
+    "base": "TSLAX",
+    "symbol": "TSLAX/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "HYPE": {
+    "base": "HYPE",
+    "symbol": "HYPE/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "PUMP": {
+    "base": "PUMP",
+    "symbol": "PUMP/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ERA": {
+    "base": "ERA",
+    "symbol": "ERA/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "TA": {
+    "base": "TA",
+    "symbol": "TA/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "CAT": {
+    "base": "CAT",
+    "symbol": "CAT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "TREE": {
+    "base": "TREE",
+    "symbol": "TREE/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "TOWNS": {
+    "base": "TOWNS",
+    "symbol": "TOWNS/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "PROVE": {
+    "base": "PROVE",
+    "symbol": "PROVE/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "CFG": {
+    "base": "CFG",
+    "symbol": "CFG/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "WLFI": {
+    "base": "WLFI",
+    "symbol": "WLFI/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "SOMI": {
+    "base": "SOMI",
+    "symbol": "SOMI/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "SKY": {
+    "base": "SKY",
+    "symbol": "SKY/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "AVNT": {
+    "base": "AVNT",
+    "symbol": "AVNT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "LINEA": {
+    "base": "LINEA",
+    "symbol": "LINEA/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "XUSD": {
+    "base": "XUSD",
+    "symbol": "XUSD/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx"
+    ]
+  },
+  "HOLO": {
+    "base": "HOLO",
+    "symbol": "HOLO/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "ZKC": {
+    "base": "ZKC",
+    "symbol": "ZKC/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "BARD": {
+    "base": "BARD",
+    "symbol": "BARD/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ASTER": {
+    "base": "ASTER",
+    "symbol": "ASTER/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "XPL": {
+    "base": "XPL",
+    "symbol": "XPL/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "0G": {
+    "base": "0G",
+    "symbol": "0G/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "XAN": {
+    "base": "XAN",
+    "symbol": "XAN/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "RLUSD": {
+    "base": "RLUSD",
+    "symbol": "RLUSD/USDT",
+    "exchanges": [
+      "bybit",
+      "okx"
+    ]
+  },
+  "FF": {
+    "base": "FF",
+    "symbol": "FF/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "2Z": {
+    "base": "2Z",
+    "symbol": "2Z/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "NOM": {
+    "base": "NOM",
+    "symbol": "NOM/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "ENSO": {
+    "base": "ENSO",
+    "symbol": "ENSO/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "YB": {
+    "base": "YB",
+    "symbol": "YB/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "RECALL": {
+    "base": "RECALL",
+    "symbol": "RECALL/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "ZBT": {
+    "base": "ZBT",
+    "symbol": "ZBT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "MET": {
+    "base": "MET",
+    "symbol": "MET/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "GAIB": {
+    "base": "GAIB",
+    "symbol": "GAIB/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "MMT": {
+    "base": "MMT",
+    "symbol": "MMT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "CC": {
+    "base": "CC",
+    "symbol": "CC/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "PIEVERSE": {
+    "base": "PIEVERSE",
+    "symbol": "PIEVERSE/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "MON": {
+    "base": "MON",
+    "symbol": "MON/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "STABLE": {
+    "base": "STABLE",
+    "symbol": "STABLE/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "WET": {
+    "base": "WET",
+    "symbol": "WET/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "NIGHT": {
+    "base": "NIGHT",
+    "symbol": "NIGHT/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ZKP": {
+    "base": "ZKP",
+    "symbol": "ZKP/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "VOOI": {
+    "base": "VOOI",
+    "symbol": "VOOI/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "LIT": {
+    "base": "LIT",
+    "symbol": "LIT/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "BREV": {
+    "base": "BREV",
+    "symbol": "BREV/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "FRAX": {
+    "base": "FRAX",
+    "symbol": "FRAX/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "FOGO": {
+    "base": "FOGO",
+    "symbol": "FOGO/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ELSA": {
+    "base": "ELSA",
+    "symbol": "ELSA/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "SKR": {
+    "base": "SKR",
+    "symbol": "SKR/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "FIGHT": {
+    "base": "FIGHT",
+    "symbol": "FIGHT/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "SENT": {
+    "base": "SENT",
+    "symbol": "SENT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "USAT": {
+    "base": "USAT",
+    "symbol": "USAT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "okx"
+    ]
+  },
+  "PYBOBO": {
+    "base": "PYBOBO",
+    "symbol": "PYBOBO/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "BIRB": {
+    "base": "BIRB",
+    "symbol": "BIRB/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "ZAMA": {
+    "base": "ZAMA",
+    "symbol": "ZAMA/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "AEDZ": {
+    "base": "AEDZ",
+    "symbol": "AEDZ/USDT",
+    "exchanges": [
+      "bybit"
+    ]
+  },
+  "TRIA": {
+    "base": "TRIA",
+    "symbol": "TRIA/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "AZTEC": {
+    "base": "AZTEC",
+    "symbol": "AZTEC/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "ROBO": {
+    "base": "ROBO",
+    "symbol": "ROBO/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "BSB": {
+    "base": "BSB",
+    "symbol": "BSB/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx"
+    ]
+  },
+  "MANTRA": {
+    "base": "MANTRA",
+    "symbol": "MANTRA/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "OPN": {
+    "base": "OPN",
+    "symbol": "OPN/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx"
+    ]
+  },
+  "BASED": {
+    "base": "BASED",
+    "symbol": "BASED/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "EDGE": {
+    "base": "EDGE",
+    "symbol": "EDGE/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "OPG": {
+    "base": "OPG",
+    "symbol": "OPG/USDT",
+    "exchanges": [
+      "bybit"
+    ]
+  },
+  "CHIP": {
+    "base": "CHIP",
+    "symbol": "CHIP/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "BLEND": {
+    "base": "BLEND",
+    "symbol": "BLEND/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "USDS": {
+    "base": "USDS",
+    "symbol": "USDS/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "MEGA": {
+    "base": "MEGA",
+    "symbol": "MEGA/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "BILL": {
+    "base": "BILL",
+    "symbol": "BILL/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "SPCXX": {
+    "base": "SPCXX",
+    "symbol": "SPCXX/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "SLX": {
+    "base": "SLX",
+    "symbol": "SLX/USDT",
+    "exchanges": [
+      "bybit",
+      "okx"
+    ]
+  },
+  "ARX": {
+    "base": "ARX",
+    "symbol": "ARX/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "VERONA": {
+    "base": "VERONA",
+    "symbol": "VERONA/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "CAP": {
+    "base": "CAP",
+    "symbol": "CAP/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "GROVE": {
+    "base": "GROVE",
+    "symbol": "GROVE/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "DATA": {
+    "base": "DATA",
+    "symbol": "DATA/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "GRVT": {
+    "base": "GRVT",
+    "symbol": "GRVT/USDT",
+    "exchanges": [
+      "bybit",
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "KII": {
+    "base": "KII",
+    "symbol": "KII/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "PONS": {
+    "base": "PONS",
+    "symbol": "PONS/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "KOR": {
+    "base": "KOR",
+    "symbol": "KOR/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "CLEAR": {
+    "base": "CLEAR",
+    "symbol": "CLEAR/USDT",
+    "exchanges": [
+      "bybit",
+      "kucoin"
+    ]
+  },
+  "SUPER": {
+    "base": "SUPER",
+    "symbol": "SUPER/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "SLVON": {
+    "base": "SLVON",
+    "symbol": "SLVON/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "HOT": {
+    "base": "HOT",
+    "symbol": "HOT/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "NEXA": {
+    "base": "NEXA",
+    "symbol": "NEXA/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "FOG": {
+    "base": "FOG",
+    "symbol": "FOG/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "TPTU": {
+    "base": "TPTU",
+    "symbol": "TPTU/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "DAG": {
+    "base": "DAG",
+    "symbol": "DAG/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "BIGTIME": {
+    "base": "BIGTIME",
+    "symbol": "BIGTIME/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "MORI": {
+    "base": "MORI",
+    "symbol": "MORI/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "ANTX": {
+    "base": "ANTX",
+    "symbol": "ANTX/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "QQQON": {
+    "base": "QQQON",
+    "symbol": "QQQON/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "METIS": {
+    "base": "METIS",
+    "symbol": "METIS/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "TURBO": {
+    "base": "TURBO",
+    "symbol": "TURBO/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "MSTRX": {
+    "base": "MSTRX",
+    "symbol": "MSTRX/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "CLANKER": {
+    "base": "CLANKER",
+    "symbol": "CLANKER/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "RTF": {
+    "base": "RTF",
+    "symbol": "RTF/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "COW": {
+    "base": "COW",
+    "symbol": "COW/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "KAT": {
+    "base": "KAT",
+    "symbol": "KAT/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "SIREN": {
+    "base": "SIREN",
+    "symbol": "SIREN/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "XCH": {
+    "base": "XCH",
+    "symbol": "XCH/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "BABAON": {
+    "base": "BABAON",
+    "symbol": "BABAON/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "XP": {
+    "base": "XP",
+    "symbol": "XP/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "OGN": {
+    "base": "OGN",
+    "symbol": "OGN/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "SPYX": {
+    "base": "SPYX",
+    "symbol": "SPYX/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "NAORIS": {
+    "base": "NAORIS",
+    "symbol": "NAORIS/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "CRYPGPT": {
+    "base": "CRYPGPT",
+    "symbol": "CRYPGPT/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "AUDIO": {
+    "base": "AUDIO",
+    "symbol": "AUDIO/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "GOMINING": {
+    "base": "GOMINING",
+    "symbol": "GOMINING/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "HMND": {
+    "base": "HMND",
+    "symbol": "HMND/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "LAB": {
+    "base": "LAB",
+    "symbol": "LAB/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "TOWER": {
+    "base": "TOWER",
+    "symbol": "TOWER/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "TSLAON": {
+    "base": "TSLAON",
+    "symbol": "TSLAON/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "M87": {
+    "base": "M87",
+    "symbol": "M87/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "HIGH": {
+    "base": "HIGH",
+    "symbol": "HIGH/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "JELLYJELLY": {
+    "base": "JELLYJELLY",
+    "symbol": "JELLYJELLY/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "TSLAB": {
+    "base": "TSLAB",
+    "symbol": "TSLAB/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "RAD": {
+    "base": "RAD",
+    "symbol": "RAD/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "MELANIA": {
+    "base": "MELANIA",
+    "symbol": "MELANIA/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "ACT": {
+    "base": "ACT",
+    "symbol": "ACT/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ML": {
+    "base": "ML",
+    "symbol": "ML/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "MARSCOIN": {
+    "base": "MARSCOIN",
+    "symbol": "MARSCOIN/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "SFP": {
+    "base": "SFP",
+    "symbol": "SFP/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "MITO": {
+    "base": "MITO",
+    "symbol": "MITO/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "CYS": {
+    "base": "CYS",
+    "symbol": "CYS/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "APR": {
+    "base": "APR",
+    "symbol": "APR/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "SHOPINX": {
+    "base": "SHOPINX",
+    "symbol": "SHOPINX/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "AZUR": {
+    "base": "AZUR",
+    "symbol": "AZUR/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "DEFISSI": {
+    "base": "DEFISSI",
+    "symbol": "DEFISSI/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "WIN": {
+    "base": "WIN",
+    "symbol": "WIN/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "SAI": {
+    "base": "SAI",
+    "symbol": "SAI/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "OPENEDEN": {
+    "base": "OPENEDEN",
+    "symbol": "OPENEDEN/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "NOMO": {
+    "base": "NOMO",
+    "symbol": "NOMO/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "FARTCOIN": {
+    "base": "FARTCOIN",
+    "symbol": "FARTCOIN/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "KORUB": {
+    "base": "KORUB",
+    "symbol": "KORUB/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "AGT": {
+    "base": "AGT",
+    "symbol": "AGT/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "SPYON": {
+    "base": "SPYON",
+    "symbol": "SPYON/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "BEAT": {
+    "base": "BEAT",
+    "symbol": "BEAT/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "IOTX": {
+    "base": "IOTX",
+    "symbol": "IOTX/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "CRCLON": {
+    "base": "CRCLON",
+    "symbol": "CRCLON/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "CT": {
+    "base": "CT",
+    "symbol": "CT/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "CELR": {
+    "base": "CELR",
+    "symbol": "CELR/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "CRO": {
+    "base": "CRO",
+    "symbol": "CRO/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "XEC": {
+    "base": "XEC",
+    "symbol": "XEC/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "TLM": {
+    "base": "TLM",
+    "symbol": "TLM/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "SPCXB": {
+    "base": "SPCXB",
+    "symbol": "SPCXB/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "MCADE": {
+    "base": "MCADE",
+    "symbol": "MCADE/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "POWER": {
+    "base": "POWER",
+    "symbol": "POWER/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "APTM": {
+    "base": "APTM",
+    "symbol": "APTM/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "MRVLB": {
+    "base": "MRVLB",
+    "symbol": "MRVLB/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "LOFI": {
+    "base": "LOFI",
+    "symbol": "LOFI/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "HUMANITY": {
+    "base": "HUMANITY",
+    "symbol": "HUMANITY/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "SKHYB": {
+    "base": "SKHYB",
+    "symbol": "SKHYB/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "BBT": {
+    "base": "BBT",
+    "symbol": "BBT/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "FWT": {
+    "base": "FWT",
+    "symbol": "FWT/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "JOE": {
+    "base": "JOE",
+    "symbol": "JOE/USDT",
+    "exchanges": [
+      "bingx",
+      "okx"
+    ]
+  },
+  "CHO": {
+    "base": "CHO",
+    "symbol": "CHO/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "MEY": {
+    "base": "MEY",
+    "symbol": "MEY/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "BIO": {
+    "base": "BIO",
+    "symbol": "BIO/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ZYLO": {
+    "base": "ZYLO",
+    "symbol": "ZYLO/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "UAI": {
+    "base": "UAI",
+    "symbol": "UAI/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "RAP": {
+    "base": "RAP",
+    "symbol": "RAP/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "PYR": {
+    "base": "PYR",
+    "symbol": "PYR/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "USUAL": {
+    "base": "USUAL",
+    "symbol": "USUAL/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "PROPS": {
+    "base": "PROPS",
+    "symbol": "PROPS/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "SPORTFUN": {
+    "base": "SPORTFUN",
+    "symbol": "SPORTFUN/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "ALU": {
+    "base": "ALU",
+    "symbol": "ALU/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "UCN": {
+    "base": "UCN",
+    "symbol": "UCN/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "CLORE": {
+    "base": "CLORE",
+    "symbol": "CLORE/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "CTM": {
+    "base": "CTM",
+    "symbol": "CTM/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "CKB": {
+    "base": "CKB",
+    "symbol": "CKB/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "APEPE": {
+    "base": "APEPE",
+    "symbol": "APEPE/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "MUSEBOOK": {
+    "base": "MUSEBOOK",
+    "symbol": "MUSEBOOK/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "EVA": {
+    "base": "EVA",
+    "symbol": "EVA/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "PROMPT": {
+    "base": "PROMPT",
+    "symbol": "PROMPT/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "SKEY": {
+    "base": "SKEY",
+    "symbol": "SKEY/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "HINT": {
+    "base": "HINT",
+    "symbol": "HINT/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "ZEUS": {
+    "base": "ZEUS",
+    "symbol": "ZEUS/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "FLUX": {
+    "base": "FLUX",
+    "symbol": "FLUX/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "MSHA": {
+    "base": "MSHA",
+    "symbol": "MSHA/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "DMTR": {
+    "base": "DMTR",
+    "symbol": "DMTR/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "GRAMTON": {
+    "base": "GRAMTON",
+    "symbol": "GRAMTON/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "SHELL": {
+    "base": "SHELL",
+    "symbol": "SHELL/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "CP": {
+    "base": "CP",
+    "symbol": "CP/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "USELESS": {
+    "base": "USELESS",
+    "symbol": "USELESS/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "CETUS": {
+    "base": "CETUS",
+    "symbol": "CETUS/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "SMART": {
+    "base": "SMART",
+    "symbol": "SMART/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "MBSR": {
+    "base": "MBSR",
+    "symbol": "MBSR/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "4EVER": {
+    "base": "4EVER",
+    "symbol": "4EVER/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "TOTT": {
+    "base": "TOTT",
+    "symbol": "TOTT/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "VTAI": {
+    "base": "VTAI",
+    "symbol": "VTAI/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "ZAI": {
+    "base": "ZAI",
+    "symbol": "ZAI/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "GRANT": {
+    "base": "GRANT",
+    "symbol": "GRANT/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "CTSI": {
+    "base": "CTSI",
+    "symbol": "CTSI/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "BOUNTY": {
+    "base": "BOUNTY",
+    "symbol": "BOUNTY/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "AIO": {
+    "base": "AIO",
+    "symbol": "AIO/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "QQQB": {
+    "base": "QQQB",
+    "symbol": "QQQB/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "U2U": {
+    "base": "U2U",
+    "symbol": "U2U/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "CLO": {
+    "base": "CLO",
+    "symbol": "CLO/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "REZ": {
+    "base": "REZ",
+    "symbol": "REZ/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "CHECK": {
+    "base": "CHECK",
+    "symbol": "CHECK/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "MAG7SSI": {
+    "base": "MAG7SSI",
+    "symbol": "MAG7SSI/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "HFT": {
+    "base": "HFT",
+    "symbol": "HFT/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "AAPLON": {
+    "base": "AAPLON",
+    "symbol": "AAPLON/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "CREO": {
+    "base": "CREO",
+    "symbol": "CREO/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "GIGGLE": {
+    "base": "GIGGLE",
+    "symbol": "GIGGLE/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "MONAD": {
+    "base": "MONAD",
+    "symbol": "MONAD/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "HVLO": {
+    "base": "HVLO",
+    "symbol": "HVLO/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "DATANETWORK": {
+    "base": "DATANETWORK",
+    "symbol": "DATANETWORK/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "AMP": {
+    "base": "AMP",
+    "symbol": "AMP/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "CASHCAT": {
+    "base": "CASHCAT",
+    "symbol": "CASHCAT/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "NMR": {
+    "base": "NMR",
+    "symbol": "NMR/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "PROM": {
+    "base": "PROM",
+    "symbol": "PROM/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "FLT": {
+    "base": "FLT",
+    "symbol": "FLT/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "ATS": {
+    "base": "ATS",
+    "symbol": "ATS/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "LPT": {
+    "base": "LPT",
+    "symbol": "LPT/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ELON": {
+    "base": "ELON",
+    "symbol": "ELON/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "COTI": {
+    "base": "COTI",
+    "symbol": "COTI/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "DAR": {
+    "base": "DAR",
+    "symbol": "DAR/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "COLS": {
+    "base": "COLS",
+    "symbol": "COLS/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "RAY": {
+    "base": "RAY",
+    "symbol": "RAY/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "TAO": {
+    "base": "TAO",
+    "symbol": "TAO/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "VERT": {
+    "base": "VERT",
+    "symbol": "VERT/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "GMEE": {
+    "base": "GMEE",
+    "symbol": "GMEE/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "OG": {
+    "base": "OG",
+    "symbol": "OG/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "UNHON": {
+    "base": "UNHON",
+    "symbol": "UNHON/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "LYN": {
+    "base": "LYN",
+    "symbol": "LYN/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "ZBCN": {
+    "base": "ZBCN",
+    "symbol": "ZBCN/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "AEONBSC": {
+    "base": "AEONBSC",
+    "symbol": "AEONBSC/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "MSTRON": {
+    "base": "MSTRON",
+    "symbol": "MSTRON/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "API3": {
+    "base": "API3",
+    "symbol": "API3/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "VELVET": {
+    "base": "VELVET",
+    "symbol": "VELVET/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "STBL": {
+    "base": "STBL",
+    "symbol": "STBL/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "SOXLB": {
+    "base": "SOXLB",
+    "symbol": "SOXLB/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "ORCA": {
+    "base": "ORCA",
+    "symbol": "ORCA/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "LQR": {
+    "base": "LQR",
+    "symbol": "LQR/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "SKL": {
+    "base": "SKL",
+    "symbol": "SKL/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ZEC": {
+    "base": "ZEC",
+    "symbol": "ZEC/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "BROCCOLI": {
+    "base": "BROCCOLI",
+    "symbol": "BROCCOLI/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "AUTONOMI": {
+    "base": "AUTONOMI",
+    "symbol": "AUTONOMI/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "CROSS": {
+    "base": "CROSS",
+    "symbol": "CROSS/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "WFI": {
+    "base": "WFI",
+    "symbol": "WFI/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "ALICE": {
+    "base": "ALICE",
+    "symbol": "ALICE/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "ASM": {
+    "base": "ASM",
+    "symbol": "ASM/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "PAXG": {
+    "base": "PAXG",
+    "symbol": "PAXG/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ULTIMA": {
+    "base": "ULTIMA",
+    "symbol": "ULTIMA/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "ARPA": {
+    "base": "ARPA",
+    "symbol": "ARPA/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "OMI": {
+    "base": "OMI",
+    "symbol": "OMI/USDT",
+    "exchanges": [
+      "bingx",
+      "okx"
+    ]
+  },
+  "ONE": {
+    "base": "ONE",
+    "symbol": "ONE/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "RVV": {
+    "base": "RVV",
+    "symbol": "RVV/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "DIA": {
+    "base": "DIA",
+    "symbol": "DIA/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "GRIFFAIN": {
+    "base": "GRIFFAIN",
+    "symbol": "GRIFFAIN/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "SAPIEN": {
+    "base": "SAPIEN",
+    "symbol": "SAPIEN/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "KIP": {
+    "base": "KIP",
+    "symbol": "KIP/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "ASP": {
+    "base": "ASP",
+    "symbol": "ASP/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "OPENLEDGER": {
+    "base": "OPENLEDGER",
+    "symbol": "OPENLEDGER/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "MYX": {
+    "base": "MYX",
+    "symbol": "MYX/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "NBISB": {
+    "base": "NBISB",
+    "symbol": "NBISB/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "MNSRY": {
+    "base": "MNSRY",
+    "symbol": "MNSRY/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "USST": {
+    "base": "USST",
+    "symbol": "USST/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "COAI": {
+    "base": "COAI",
+    "symbol": "COAI/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "MUB": {
+    "base": "MUB",
+    "symbol": "MUB/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "GEMS": {
+    "base": "GEMS",
+    "symbol": "GEMS/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "CNPY": {
+    "base": "CNPY",
+    "symbol": "CNPY/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "ACX": {
+    "base": "ACX",
+    "symbol": "ACX/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "IRYS": {
+    "base": "IRYS",
+    "symbol": "IRYS/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "AB": {
+    "base": "AB",
+    "symbol": "AB/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "TROLLSOL": {
+    "base": "TROLLSOL",
+    "symbol": "TROLLSOL/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "ACN": {
+    "base": "ACN",
+    "symbol": "ACN/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "AXTIB": {
+    "base": "AXTIB",
+    "symbol": "AXTIB/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "GWEI": {
+    "base": "GWEI",
+    "symbol": "GWEI/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "MIRANETWORK": {
+    "base": "MIRANETWORK",
+    "symbol": "MIRANETWORK/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "USECORN": {
+    "base": "USECORN",
+    "symbol": "USECORN/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "EVAA": {
+    "base": "EVAA",
+    "symbol": "EVAA/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "FAR": {
+    "base": "FAR",
+    "symbol": "FAR/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "USDD": {
+    "base": "USDD",
+    "symbol": "USDD/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "STORM": {
+    "base": "STORM",
+    "symbol": "STORM/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "DOS": {
+    "base": "DOS",
+    "symbol": "DOS/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "TRB": {
+    "base": "TRB",
+    "symbol": "TRB/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "MCOIN": {
+    "base": "MCOIN",
+    "symbol": "MCOIN/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "NOMINA": {
+    "base": "NOMINA",
+    "symbol": "NOMINA/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "VOL": {
+    "base": "VOL",
+    "symbol": "VOL/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "JCT": {
+    "base": "JCT",
+    "symbol": "JCT/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "ANP": {
+    "base": "ANP",
+    "symbol": "ANP/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "LIGHTER": {
+    "base": "LIGHTER",
+    "symbol": "LIGHTER/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "US": {
+    "base": "US",
+    "symbol": "US/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "KAN": {
+    "base": "KAN",
+    "symbol": "KAN/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "NEO": {
+    "base": "NEO",
+    "symbol": "NEO/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "REAL": {
+    "base": "REAL",
+    "symbol": "REAL/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "C": {
+    "base": "C",
+    "symbol": "C/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "CVX": {
+    "base": "CVX",
+    "symbol": "CVX/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "GLM": {
+    "base": "GLM",
+    "symbol": "GLM/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ALLO": {
+    "base": "ALLO",
+    "symbol": "ALLO/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "PRL": {
+    "base": "PRL",
+    "symbol": "PRL/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "TUSD": {
+    "base": "TUSD",
+    "symbol": "TUSD/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "OKB": {
+    "base": "OKB",
+    "symbol": "OKB/USDT",
+    "exchanges": [
+      "bingx",
+      "okx"
+    ]
+  },
+  "PUSS": {
+    "base": "PUSS",
+    "symbol": "PUSS/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "AEM": {
+    "base": "AEM",
+    "symbol": "AEM/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "AVGOON": {
+    "base": "AVGOON",
+    "symbol": "AVGOON/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "BABY": {
+    "base": "BABY",
+    "symbol": "BABY/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "TRUTH": {
+    "base": "TRUTH",
+    "symbol": "TRUTH/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "DRV": {
+    "base": "DRV",
+    "symbol": "DRV/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "TST": {
+    "base": "TST",
+    "symbol": "TST/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "MTL": {
+    "base": "MTL",
+    "symbol": "MTL/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "Q": {
+    "base": "Q",
+    "symbol": "Q/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "LLYON": {
+    "base": "LLYON",
+    "symbol": "LLYON/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "VERITY": {
+    "base": "VERITY",
+    "symbol": "VERITY/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "MOODENGSOL": {
+    "base": "MOODENGSOL",
+    "symbol": "MOODENGSOL/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "GOOGLON": {
+    "base": "GOOGLON",
+    "symbol": "GOOGLON/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "HEI": {
+    "base": "HEI",
+    "symbol": "HEI/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "RAVE": {
+    "base": "RAVE",
+    "symbol": "RAVE/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "BELDEX": {
+    "base": "BELDEX",
+    "symbol": "BELDEX/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "IOTA": {
+    "base": "IOTA",
+    "symbol": "IOTA/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "DRAMB": {
+    "base": "DRAMB",
+    "symbol": "DRAMB/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "METEORA": {
+    "base": "METEORA",
+    "symbol": "METEORA/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "FDUSD": {
+    "base": "FDUSD",
+    "symbol": "FDUSD/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "BLESS": {
+    "base": "BLESS",
+    "symbol": "BLESS/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "OZO": {
+    "base": "OZO",
+    "symbol": "OZO/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "BUBI": {
+    "base": "BUBI",
+    "symbol": "BUBI/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "FORM": {
+    "base": "FORM",
+    "symbol": "FORM/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "COINDEPO": {
+    "base": "COINDEPO",
+    "symbol": "COINDEPO/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "DOG": {
+    "base": "DOG",
+    "symbol": "DOG/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "BNC": {
+    "base": "BNC",
+    "symbol": "BNC/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "O": {
+    "base": "O",
+    "symbol": "O/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "GOHOME": {
+    "base": "GOHOME",
+    "symbol": "GOHOME/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "ON": {
+    "base": "ON",
+    "symbol": "ON/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "DODO": {
+    "base": "DODO",
+    "symbol": "DODO/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "WTIC": {
+    "base": "WTIC",
+    "symbol": "WTIC/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "ANTB": {
+    "base": "ANTB",
+    "symbol": "ANTB/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "PIXEL": {
+    "base": "PIXEL",
+    "symbol": "PIXEL/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "SYN": {
+    "base": "SYN",
+    "symbol": "SYN/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "AUCTION": {
+    "base": "AUCTION",
+    "symbol": "AUCTION/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "MUBARAK": {
+    "base": "MUBARAK",
+    "symbol": "MUBARAK/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "XVG": {
+    "base": "XVG",
+    "symbol": "XVG/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "ONTACT": {
+    "base": "ONTACT",
+    "symbol": "ONTACT/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "KITE": {
+    "base": "KITE",
+    "symbol": "KITE/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "RIVER": {
+    "base": "RIVER",
+    "symbol": "RIVER/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "COINON": {
+    "base": "COINON",
+    "symbol": "COINON/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "XCN": {
+    "base": "XCN",
+    "symbol": "XCN/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "OWL": {
+    "base": "OWL",
+    "symbol": "OWL/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "9BIT": {
+    "base": "9BIT",
+    "symbol": "9BIT/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "AMZNON": {
+    "base": "AMZNON",
+    "symbol": "AMZNON/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "AGI": {
+    "base": "AGI",
+    "symbol": "AGI/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "DAO": {
+    "base": "DAO",
+    "symbol": "DAO/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "VANRY": {
+    "base": "VANRY",
+    "symbol": "VANRY/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "MNTX": {
+    "base": "MNTX",
+    "symbol": "MNTX/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "GTAI": {
+    "base": "GTAI",
+    "symbol": "GTAI/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "BLUAI": {
+    "base": "BLUAI",
+    "symbol": "BLUAI/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "LSK": {
+    "base": "LSK",
+    "symbol": "LSK/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "CAPVERSE": {
+    "base": "CAPVERSE",
+    "symbol": "CAPVERSE/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "RSR": {
+    "base": "RSR",
+    "symbol": "RSR/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "RON": {
+    "base": "RON",
+    "symbol": "RON/USDT",
+    "exchanges": [
+      "bingx",
+      "okx"
+    ]
+  },
+  "STORJ": {
+    "base": "STORJ",
+    "symbol": "STORJ/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "CFX": {
+    "base": "CFX",
+    "symbol": "CFX/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "XDP": {
+    "base": "XDP",
+    "symbol": "XDP/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "EPIC": {
+    "base": "EPIC",
+    "symbol": "EPIC/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "VSN": {
+    "base": "VSN",
+    "symbol": "VSN/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "SYRUP": {
+    "base": "SYRUP",
+    "symbol": "SYRUP/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "SISC": {
+    "base": "SISC",
+    "symbol": "SISC/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "SWCH": {
+    "base": "SWCH",
+    "symbol": "SWCH/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "TLOS": {
+    "base": "TLOS",
+    "symbol": "TLOS/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "TRADOOR": {
+    "base": "TRADOOR",
+    "symbol": "TRADOOR/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "T": {
+    "base": "T",
+    "symbol": "T/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "CALO": {
+    "base": "CALO",
+    "symbol": "CALO/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "SUT": {
+    "base": "SUT",
+    "symbol": "SUT/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "BANANA": {
+    "base": "BANANA",
+    "symbol": "BANANA/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "KERNEL": {
+    "base": "KERNEL",
+    "symbol": "KERNEL/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "ARTX": {
+    "base": "ARTX",
+    "symbol": "ARTX/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "DEOD": {
+    "base": "DEOD",
+    "symbol": "DEOD/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "LIME": {
+    "base": "LIME",
+    "symbol": "LIME/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "DGB": {
+    "base": "DGB",
+    "symbol": "DGB/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "IOST": {
+    "base": "IOST",
+    "symbol": "IOST/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "DNA": {
+    "base": "DNA",
+    "symbol": "DNA/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "WOLF": {
+    "base": "WOLF",
+    "symbol": "WOLF/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "AKT": {
+    "base": "AKT",
+    "symbol": "AKT/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "MSFTON": {
+    "base": "MSFTON",
+    "symbol": "MSFTON/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "RAINPROTOCOL": {
+    "base": "RAINPROTOCOL",
+    "symbol": "RAINPROTOCOL/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "ESP": {
+    "base": "ESP",
+    "symbol": "ESP/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "RIO": {
+    "base": "RIO",
+    "symbol": "RIO/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "RICE": {
+    "base": "RICE",
+    "symbol": "RICE/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "YGG": {
+    "base": "YGG",
+    "symbol": "YGG/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "UB": {
+    "base": "UB",
+    "symbol": "UB/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "WAXL": {
+    "base": "WAXL",
+    "symbol": "WAXL/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "SIS": {
+    "base": "SIS",
+    "symbol": "SIS/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "NVDAON": {
+    "base": "NVDAON",
+    "symbol": "NVDAON/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "BULL": {
+    "base": "BULL",
+    "symbol": "BULL/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "NST": {
+    "base": "NST",
+    "symbol": "NST/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "PLTRON": {
+    "base": "PLTRON",
+    "symbol": "PLTRON/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "THQ": {
+    "base": "THQ",
+    "symbol": "THQ/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "SNDKB": {
+    "base": "SNDKB",
+    "symbol": "SNDKB/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "MBG": {
+    "base": "MBG",
+    "symbol": "MBG/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "ALI": {
+    "base": "ALI",
+    "symbol": "ALI/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "BANANAS31": {
+    "base": "BANANAS31",
+    "symbol": "BANANAS31/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "ACU": {
+    "base": "ACU",
+    "symbol": "ACU/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin"
+    ]
+  },
+  "QIE": {
+    "base": "QIE",
+    "symbol": "QIE/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "INTCB": {
+    "base": "INTCB",
+    "symbol": "INTCB/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "VINE": {
+    "base": "VINE",
+    "symbol": "VINE/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ILV": {
+    "base": "ILV",
+    "symbol": "ILV/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "LNQ": {
+    "base": "LNQ",
+    "symbol": "LNQ/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "4": {
+    "base": "4",
+    "symbol": "4/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "ACE": {
+    "base": "ACE",
+    "symbol": "ACE/USDT",
+    "exchanges": [
+      "bingx",
+      "kucoin",
+      "okx"
+    ]
+  },
+  "EURI": {
+    "base": "EURI",
+    "symbol": "EURI/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "CELL": {
+    "base": "CELL",
+    "symbol": "CELL/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "GEC": {
+    "base": "GEC",
+    "symbol": "GEC/USDT",
+    "exchanges": [
+      "bingx"
+    ]
+  },
+  "MTV": {
+    "base": "MTV",
+    "symbol": "MTV/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "TT": {
+    "base": "TT",
+    "symbol": "TT/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "XMR": {
+    "base": "XMR",
+    "symbol": "XMR/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ETN": {
+    "base": "ETN",
+    "symbol": "ETN/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "WAN": {
+    "base": "WAN",
+    "symbol": "WAN/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "VSYS": {
+    "base": "VSYS",
+    "symbol": "VSYS/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "CHR": {
+    "base": "CHR",
+    "symbol": "CHR/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "KPOL": {
+    "base": "KPOL",
+    "symbol": "KPOL/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "DASH": {
+    "base": "DASH",
+    "symbol": "DASH/USDT",
+    "exchanges": [
+      "kucoin",
+      "okx"
+    ]
+  },
+  "SENSO": {
+    "base": "SENSO",
+    "symbol": "SENSO/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "XDB": {
+    "base": "XDB",
+    "symbol": "XDB/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "MLK": {
+    "base": "MLK",
+    "symbol": "MLK/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "SUKU": {
+    "base": "SUKU",
+    "symbol": "SUKU/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "EWT": {
+    "base": "EWT",
+    "symbol": "EWT/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ALEPH": {
+    "base": "ALEPH",
+    "symbol": "ALEPH/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "UOS": {
+    "base": "UOS",
+    "symbol": "UOS/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "NIM": {
+    "base": "NIM",
+    "symbol": "NIM/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "BSV": {
+    "base": "BSV",
+    "symbol": "BSV/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ONT": {
+    "base": "ONT",
+    "symbol": "ONT/USDT",
+    "exchanges": [
+      "kucoin",
+      "okx"
+    ]
+  },
+  "SHR": {
+    "base": "SHR",
+    "symbol": "SHR/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "HTR": {
+    "base": "HTR",
+    "symbol": "HTR/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "KLV": {
+    "base": "KLV",
+    "symbol": "KLV/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ORAI": {
+    "base": "ORAI",
+    "symbol": "ORAI/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "PHA": {
+    "base": "PHA",
+    "symbol": "PHA/USDT",
+    "exchanges": [
+      "kucoin",
+      "okx"
+    ]
+  },
+  "GAS": {
+    "base": "GAS",
+    "symbol": "GAS/USDT",
+    "exchanges": [
+      "kucoin",
+      "okx"
+    ]
+  },
+  "KRL": {
+    "base": "KRL",
+    "symbol": "KRL/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ORBS": {
+    "base": "ORBS",
+    "symbol": "ORBS/USDT",
+    "exchanges": [
+      "kucoin",
+      "okx"
+    ]
+  },
+  "BOSON": {
+    "base": "BOSON",
+    "symbol": "BOSON/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "PUNDIX": {
+    "base": "PUNDIX",
+    "symbol": "PUNDIX/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "HAI": {
+    "base": "HAI",
+    "symbol": "HAI/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "GHX": {
+    "base": "GHX",
+    "symbol": "GHX/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ELA": {
+    "base": "ELA",
+    "symbol": "ELA/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "POLS": {
+    "base": "POLS",
+    "symbol": "POLS/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "XAVA": {
+    "base": "XAVA",
+    "symbol": "XAVA/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "SOUL": {
+    "base": "SOUL",
+    "symbol": "SOUL/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ERG": {
+    "base": "ERG",
+    "symbol": "ERG/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "SLP": {
+    "base": "SLP",
+    "symbol": "SLP/USDT",
+    "exchanges": [
+      "kucoin",
+      "okx"
+    ]
+  },
+  "REQ": {
+    "base": "REQ",
+    "symbol": "REQ/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "QI": {
+    "base": "QI",
+    "symbol": "QI/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "XPR": {
+    "base": "XPR",
+    "symbol": "XPR/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "WILD": {
+    "base": "WILD",
+    "symbol": "WILD/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "XYO": {
+    "base": "XYO",
+    "symbol": "XYO/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "GTC": {
+    "base": "GTC",
+    "symbol": "GTC/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "RLC": {
+    "base": "RLC",
+    "symbol": "RLC/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "XPRT": {
+    "base": "XPRT",
+    "symbol": "XPRT/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "BAND": {
+    "base": "BAND",
+    "symbol": "BAND/USDT",
+    "exchanges": [
+      "kucoin",
+      "okx"
+    ]
+  },
+  "P2P": {
+    "base": "P2P",
+    "symbol": "P2P/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "DEXE": {
+    "base": "DEXE",
+    "symbol": "DEXE/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "NAKA": {
+    "base": "NAKA",
+    "symbol": "NAKA/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "CERE": {
+    "base": "CERE",
+    "symbol": "CERE/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ADX": {
+    "base": "ADX",
+    "symbol": "ADX/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "NUM": {
+    "base": "NUM",
+    "symbol": "NUM/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "TRADE": {
+    "base": "TRADE",
+    "symbol": "TRADE/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "GODS": {
+    "base": "GODS",
+    "symbol": "GODS/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "POND": {
+    "base": "POND",
+    "symbol": "POND/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "VR": {
+    "base": "VR",
+    "symbol": "VR/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "CREDI": {
+    "base": "CREDI",
+    "symbol": "CREDI/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "TRVL": {
+    "base": "TRVL",
+    "symbol": "TRVL/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "HEART": {
+    "base": "HEART",
+    "symbol": "HEART/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "CWEB": {
+    "base": "CWEB",
+    "symbol": "CWEB/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "REVU": {
+    "base": "REVU",
+    "symbol": "REVU/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ASTR": {
+    "base": "ASTR",
+    "symbol": "ASTR/USDT",
+    "exchanges": [
+      "kucoin",
+      "okx"
+    ]
+  },
+  "XNO": {
+    "base": "XNO",
+    "symbol": "XNO/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "TFUEL": {
+    "base": "TFUEL",
+    "symbol": "TFUEL/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "BNCOLD": {
+    "base": "BNCOLD",
+    "symbol": "BNCOLD/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ALPINE": {
+    "base": "ALPINE",
+    "symbol": "ALPINE/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "SPA": {
+    "base": "SPA",
+    "symbol": "SPA/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "SWFTC": {
+    "base": "SWFTC",
+    "symbol": "SWFTC/USDT",
+    "exchanges": [
+      "kucoin",
+      "okx"
+    ]
+  },
+  "KNC": {
+    "base": "KNC",
+    "symbol": "KNC/USDT",
+    "exchanges": [
+      "kucoin",
+      "okx"
+    ]
+  },
+  "OVR": {
+    "base": "OVR",
+    "symbol": "OVR/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "BRISE": {
+    "base": "BRISE",
+    "symbol": "BRISE/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "MBL": {
+    "base": "MBL",
+    "symbol": "MBL/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "DUSK": {
+    "base": "DUSK",
+    "symbol": "DUSK/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "CCD": {
+    "base": "CCD",
+    "symbol": "CCD/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "WELL": {
+    "base": "WELL",
+    "symbol": "WELL/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "POKT": {
+    "base": "POKT",
+    "symbol": "POKT/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "EUL": {
+    "base": "EUL",
+    "symbol": "EUL/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "AZERO": {
+    "base": "AZERO",
+    "symbol": "AZERO/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "NAVI": {
+    "base": "NAVI",
+    "symbol": "NAVI/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "BDX": {
+    "base": "BDX",
+    "symbol": "BDX/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "OSMO": {
+    "base": "OSMO",
+    "symbol": "OSMO/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "TRAC": {
+    "base": "TRAC",
+    "symbol": "TRAC/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "BLZ": {
+    "base": "BLZ",
+    "symbol": "BLZ/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "XRD": {
+    "base": "XRD",
+    "symbol": "XRD/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "LQTY": {
+    "base": "LQTY",
+    "symbol": "LQTY/USDT",
+    "exchanges": [
+      "kucoin",
+      "okx"
+    ]
+  },
+  "STRAX": {
+    "base": "STRAX",
+    "symbol": "STRAX/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "OTK": {
+    "base": "OTK",
+    "symbol": "OTK/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "PZP": {
+    "base": "PZP",
+    "symbol": "PZP/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "LOCUS": {
+    "base": "LOCUS",
+    "symbol": "LOCUS/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ZPAY": {
+    "base": "ZPAY",
+    "symbol": "ZPAY/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "TURBOS": {
+    "base": "TURBOS",
+    "symbol": "TURBOS/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "OBI": {
+    "base": "OBI",
+    "symbol": "OBI/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "EDU": {
+    "base": "EDU",
+    "symbol": "EDU/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "MAV": {
+    "base": "MAV",
+    "symbol": "MAV/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "LYX": {
+    "base": "LYX",
+    "symbol": "LYX/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "TOKEN": {
+    "base": "TOKEN",
+    "symbol": "TOKEN/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "DCR": {
+    "base": "DCR",
+    "symbol": "DCR/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "FLIP": {
+    "base": "FLIP",
+    "symbol": "FLIP/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "UQC": {
+    "base": "UQC",
+    "symbol": "UQC/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "DENT": {
+    "base": "DENT",
+    "symbol": "DENT/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "COQ": {
+    "base": "COQ",
+    "symbol": "COQ/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "POLYX": {
+    "base": "POLYX",
+    "symbol": "POLYX/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "MYRO": {
+    "base": "MYRO",
+    "symbol": "MYRO/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ALEX": {
+    "base": "ALEX",
+    "symbol": "ALEX/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "NEON": {
+    "base": "NEON",
+    "symbol": "NEON/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "APTOSLAUNCHTOKEN": {
+    "base": "APTOSLAUNCHTOKEN",
+    "symbol": "APTOSLAUNCHTOKEN/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "DEFI": {
+    "base": "DEFI",
+    "symbol": "DEFI/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "QORPO": {
+    "base": "QORPO",
+    "symbol": "QORPO/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "NIBI": {
+    "base": "NIBI",
+    "symbol": "NIBI/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "MPC": {
+    "base": "MPC",
+    "symbol": "MPC/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "TRUF": {
+    "base": "TRUF",
+    "symbol": "TRUF/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "SQR": {
+    "base": "SQR",
+    "symbol": "SQR/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "PRCL": {
+    "base": "PRCL",
+    "symbol": "PRCL/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "MAPO": {
+    "base": "MAPO",
+    "symbol": "MAPO/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "VINU": {
+    "base": "VINU",
+    "symbol": "VINU/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "LL": {
+    "base": "LL",
+    "symbol": "LL/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ARTFI": {
+    "base": "ARTFI",
+    "symbol": "ARTFI/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "OORT": {
+    "base": "OORT",
+    "symbol": "OORT/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "LISTA": {
+    "base": "LISTA",
+    "symbol": "LISTA/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "NATIX": {
+    "base": "NATIX",
+    "symbol": "NATIX/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "XR": {
+    "base": "XR",
+    "symbol": "XR/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ANYONE": {
+    "base": "ANYONE",
+    "symbol": "ANYONE/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "CXT": {
+    "base": "CXT",
+    "symbol": "CXT/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ROOBEE": {
+    "base": "ROOBEE",
+    "symbol": "ROOBEE/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "MOODENG": {
+    "base": "MOODENG",
+    "symbol": "MOODENG/USDT",
+    "exchanges": [
+      "kucoin",
+      "okx"
+    ]
+  },
+  "PONKE": {
+    "base": "PONKE",
+    "symbol": "PONKE/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "CVC": {
+    "base": "CVC",
+    "symbol": "CVC/USDT",
+    "exchanges": [
+      "kucoin",
+      "okx"
+    ]
+  },
+  "PEAQ": {
+    "base": "PEAQ",
+    "symbol": "PEAQ/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "NS": {
+    "base": "NS",
+    "symbol": "NS/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "HSK": {
+    "base": "HSK",
+    "symbol": "HSK/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "NPC": {
+    "base": "NPC",
+    "symbol": "NPC/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "RWA": {
+    "base": "RWA",
+    "symbol": "RWA/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "WOD": {
+    "base": "WOD",
+    "symbol": "WOD/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "READY": {
+    "base": "READY",
+    "symbol": "READY/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "LUMIA": {
+    "base": "LUMIA",
+    "symbol": "LUMIA/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "AVAAI": {
+    "base": "AVAAI",
+    "symbol": "AVAAI/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "GIGA": {
+    "base": "GIGA",
+    "symbol": "GIGA/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "BLUE": {
+    "base": "BLUE",
+    "symbol": "BLUE/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "CHEQ": {
+    "base": "CHEQ",
+    "symbol": "CHEQ/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "HOLD": {
+    "base": "HOLD",
+    "symbol": "HOLD/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "LINGO": {
+    "base": "LINGO",
+    "symbol": "LINGO/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "KOMA": {
+    "base": "KOMA",
+    "symbol": "KOMA/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ISLAND": {
+    "base": "ISLAND",
+    "symbol": "ISLAND/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "STREAM": {
+    "base": "STREAM",
+    "symbol": "STREAM/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "FUEL": {
+    "base": "FUEL",
+    "symbol": "FUEL/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ITHACA": {
+    "base": "ITHACA",
+    "symbol": "ITHACA/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "FB": {
+    "base": "FB",
+    "symbol": "FB/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "MILADYCULT": {
+    "base": "MILADYCULT",
+    "symbol": "MILADYCULT/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "REKT": {
+    "base": "REKT",
+    "symbol": "REKT/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ARC": {
+    "base": "ARC",
+    "symbol": "ARC/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "SWARMS": {
+    "base": "SWARMS",
+    "symbol": "SWARMS/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "PAAL": {
+    "base": "PAAL",
+    "symbol": "PAAL/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "NC": {
+    "base": "NC",
+    "symbol": "NC/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "OBT": {
+    "base": "OBT",
+    "symbol": "OBT/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "CHIRP": {
+    "base": "CHIRP",
+    "symbol": "CHIRP/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "SLC": {
+    "base": "SLC",
+    "symbol": "SLC/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "DIN": {
+    "base": "DIN",
+    "symbol": "DIN/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "RIZ": {
+    "base": "RIZ",
+    "symbol": "RIZ/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "RONIN": {
+    "base": "RONIN",
+    "symbol": "RONIN/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "KAITO": {
+    "base": "KAITO",
+    "symbol": "KAITO/USDT",
+    "exchanges": [
+      "kucoin",
+      "okx"
+    ]
+  },
+  "REACT": {
+    "base": "REACT",
+    "symbol": "REACT/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "REDSTONE": {
+    "base": "REDSTONE",
+    "symbol": "REDSTONE/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "TUT": {
+    "base": "TUT",
+    "symbol": "TUT/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "NIL": {
+    "base": "NIL",
+    "symbol": "NIL/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "GUN": {
+    "base": "GUN",
+    "symbol": "GUN/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "STO": {
+    "base": "STO",
+    "symbol": "STO/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "TAI": {
+    "base": "TAI",
+    "symbol": "TAI/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "TROLL": {
+    "base": "TROLL",
+    "symbol": "TROLL/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "B2": {
+    "base": "B2",
+    "symbol": "B2/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "SHM": {
+    "base": "SHM",
+    "symbol": "SHM/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "PRAI": {
+    "base": "PRAI",
+    "symbol": "PRAI/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "AWE": {
+    "base": "AWE",
+    "symbol": "AWE/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "SOON": {
+    "base": "SOON",
+    "symbol": "SOON/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "SOPH": {
+    "base": "SOPH",
+    "symbol": "SOPH/USDT",
+    "exchanges": [
+      "kucoin",
+      "okx"
+    ]
+  },
+  "LAT": {
+    "base": "LAT",
+    "symbol": "LAT/USDT",
+    "exchanges": [
+      "kucoin",
+      "okx"
+    ]
+  },
+  "PRO": {
+    "base": "PRO",
+    "symbol": "PRO/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "MAT": {
+    "base": "MAT",
+    "symbol": "MAT/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "MGO": {
+    "base": "MGO",
+    "symbol": "MGO/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "DMC": {
+    "base": "DMC",
+    "symbol": "DMC/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "LOT": {
+    "base": "LOT",
+    "symbol": "LOT/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "NODE": {
+    "base": "NODE",
+    "symbol": "NODE/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "AIN": {
+    "base": "AIN",
+    "symbol": "AIN/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "RION": {
+    "base": "RION",
+    "symbol": "RION/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "MANYU": {
+    "base": "MANYU",
+    "symbol": "MANYU/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "XNY": {
+    "base": "XNY",
+    "symbol": "XNY/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "XU3O8": {
+    "base": "XU3O8",
+    "symbol": "XU3O8/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ELP": {
+    "base": "ELP",
+    "symbol": "ELP/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "IKA": {
+    "base": "IKA",
+    "symbol": "IKA/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "IN": {
+    "base": "IN",
+    "symbol": "IN/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "DSYNC": {
+    "base": "DSYNC",
+    "symbol": "DSYNC/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "SNEK": {
+    "base": "SNEK",
+    "symbol": "SNEK/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "PUBLIC": {
+    "base": "PUBLIC",
+    "symbol": "PUBLIC/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "EGL1": {
+    "base": "EGL1",
+    "symbol": "EGL1/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ALKIMI": {
+    "base": "ALKIMI",
+    "symbol": "ALKIMI/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "AKE": {
+    "base": "AKE",
+    "symbol": "AKE/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ARIA": {
+    "base": "ARIA",
+    "symbol": "ARIA/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "BAS": {
+    "base": "BAS",
+    "symbol": "BAS/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "XPIN": {
+    "base": "XPIN",
+    "symbol": "XPIN/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "BERT": {
+    "base": "BERT",
+    "symbol": "BERT/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "BTR": {
+    "base": "BTR",
+    "symbol": "BTR/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "CAMP": {
+    "base": "CAMP",
+    "symbol": "CAMP/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "PTB": {
+    "base": "PTB",
+    "symbol": "PTB/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "UNION": {
+    "base": "UNION",
+    "symbol": "UNION/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "RARI": {
+    "base": "RARI",
+    "symbol": "RARI/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ART": {
+    "base": "ART",
+    "symbol": "ART/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "OPEN": {
+    "base": "OPEN",
+    "symbol": "OPEN/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "POP": {
+    "base": "POP",
+    "symbol": "POP/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "XL1": {
+    "base": "XL1",
+    "symbol": "XL1/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "NUMI": {
+    "base": "NUMI",
+    "symbol": "NUMI/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "PIN": {
+    "base": "PIN",
+    "symbol": "PIN/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "HANA": {
+    "base": "HANA",
+    "symbol": "HANA/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "MIRA": {
+    "base": "MIRA",
+    "symbol": "MIRA/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "LIGHT": {
+    "base": "LIGHT",
+    "symbol": "LIGHT/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "VFY": {
+    "base": "VFY",
+    "symbol": "VFY/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "EDEN": {
+    "base": "EDEN",
+    "symbol": "EDEN/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "MF": {
+    "base": "MF",
+    "symbol": "MF/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "KGEN": {
+    "base": "KGEN",
+    "symbol": "KGEN/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "PIPE": {
+    "base": "PIPE",
+    "symbol": "PIPE/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "WBAI": {
+    "base": "WBAI",
+    "symbol": "WBAI/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "XMN": {
+    "base": "XMN",
+    "symbol": "XMN/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "TURTLE": {
+    "base": "TURTLE",
+    "symbol": "TURTLE/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "LMTS": {
+    "base": "LMTS",
+    "symbol": "LMTS/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "IAG": {
+    "base": "IAG",
+    "symbol": "IAG/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "EAT": {
+    "base": "EAT",
+    "symbol": "EAT/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "BOS": {
+    "base": "BOS",
+    "symbol": "BOS/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "PLAI": {
+    "base": "PLAI",
+    "symbol": "PLAI/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "TRUST": {
+    "base": "TRUST",
+    "symbol": "TRUST/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "FOLKS": {
+    "base": "FOLKS",
+    "symbol": "FOLKS/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ELIZAOS": {
+    "base": "ELIZAOS",
+    "symbol": "ELIZAOS/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "BOB": {
+    "base": "BOB",
+    "symbol": "BOB/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "PLAY": {
+    "base": "PLAY",
+    "symbol": "PLAY/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "USDG": {
+    "base": "USDG",
+    "symbol": "USDG/USDT",
+    "exchanges": [
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ADI": {
+    "base": "ADI",
+    "symbol": "ADI/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "KYO": {
+    "base": "KYO",
+    "symbol": "KYO/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "UDS": {
+    "base": "UDS",
+    "symbol": "UDS/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "IR": {
+    "base": "IR",
+    "symbol": "IR/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "MIN": {
+    "base": "MIN",
+    "symbol": "MIN/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ESIM": {
+    "base": "ESIM",
+    "symbol": "ESIM/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "RAIN": {
+    "base": "RAIN",
+    "symbol": "RAIN/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ZTC": {
+    "base": "ZTC",
+    "symbol": "ZTC/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "DN": {
+    "base": "DN",
+    "symbol": "DN/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "BNRENSHENG": {
+    "base": "BNRENSHENG",
+    "symbol": "BNRENSHENG/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "FUN": {
+    "base": "FUN",
+    "symbol": "FUN/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "IMU": {
+    "base": "IMU",
+    "symbol": "IMU/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "SPACE": {
+    "base": "SPACE",
+    "symbol": "SPACE/USDT",
+    "exchanges": [
+      "kucoin",
+      "okx"
+    ]
+  },
+  "INX": {
+    "base": "INX",
+    "symbol": "INX/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "WARD": {
+    "base": "WARD",
+    "symbol": "WARD/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "RNBW": {
+    "base": "RNBW",
+    "symbol": "RNBW/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "UP": {
+    "base": "UP",
+    "symbol": "UP/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "BNKR": {
+    "base": "BNKR",
+    "symbol": "BNKR/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "IDOS": {
+    "base": "IDOS",
+    "symbol": "IDOS/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "GF": {
+    "base": "GF",
+    "symbol": "GF/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "NEXI": {
+    "base": "NEXI",
+    "symbol": "NEXI/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "XAUM": {
+    "base": "XAUM",
+    "symbol": "XAUM/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "MEZO": {
+    "base": "MEZO",
+    "symbol": "MEZO/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "OFC": {
+    "base": "OFC",
+    "symbol": "OFC/USDT",
+    "exchanges": [
+      "kucoin",
+      "okx"
+    ]
+  },
+  "STAY": {
+    "base": "STAY",
+    "symbol": "STAY/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "PROS": {
+    "base": "PROS",
+    "symbol": "PROS/USDT",
+    "exchanges": [
+      "kucoin",
+      "okx"
+    ]
+  },
+  "AI": {
+    "base": "AI",
+    "symbol": "AI/USDT",
+    "exchanges": [
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ASSET": {
+    "base": "ASSET",
+    "symbol": "ASSET/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "GENIUS": {
+    "base": "GENIUS",
+    "symbol": "GENIUS/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "TAC": {
+    "base": "TAC",
+    "symbol": "TAC/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "METADAO": {
+    "base": "METADAO",
+    "symbol": "METADAO/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "KAIO": {
+    "base": "KAIO",
+    "symbol": "KAIO/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "SHARE": {
+    "base": "SHARE",
+    "symbol": "SHARE/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "NXT": {
+    "base": "NXT",
+    "symbol": "NXT/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "BABYSHARK": {
+    "base": "BABYSHARK",
+    "symbol": "BABYSHARK/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ATWO": {
+    "base": "ATWO",
+    "symbol": "ATWO/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ZEST": {
+    "base": "ZEST",
+    "symbol": "ZEST/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "AKITA": {
+    "base": "AKITA",
+    "symbol": "AKITA/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "NEX": {
+    "base": "NEX",
+    "symbol": "NEX/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "HPP": {
+    "base": "HPP",
+    "symbol": "HPP/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ESPORTS": {
+    "base": "ESPORTS",
+    "symbol": "ESPORTS/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "CTR": {
+    "base": "CTR",
+    "symbol": "CTR/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "DEUS": {
+    "base": "DEUS",
+    "symbol": "DEUS/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "STAR": {
+    "base": "STAR",
+    "symbol": "STAR/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "QAIT": {
+    "base": "QAIT",
+    "symbol": "QAIT/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "TEA": {
+    "base": "TEA",
+    "symbol": "TEA/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "YOM": {
+    "base": "YOM",
+    "symbol": "YOM/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "KONET": {
+    "base": "KONET",
+    "symbol": "KONET/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "U": {
+    "base": "U",
+    "symbol": "U/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ILY": {
+    "base": "ILY",
+    "symbol": "ILY/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "RE": {
+    "base": "RE",
+    "symbol": "RE/USDT",
+    "exchanges": [
+      "kucoin",
+      "okx"
+    ]
+  },
+  "UMXM": {
+    "base": "UMXM",
+    "symbol": "UMXM/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "NES": {
+    "base": "NES",
+    "symbol": "NES/USDT",
+    "exchanges": [
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ANTFUN": {
+    "base": "ANTFUN",
+    "symbol": "ANTFUN/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "CARDS": {
+    "base": "CARDS",
+    "symbol": "CARDS/USDT",
+    "exchanges": [
+      "kucoin",
+      "okx"
+    ]
+  },
+  "ANSEM": {
+    "base": "ANSEM",
+    "symbol": "ANSEM/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "BANK": {
+    "base": "BANK",
+    "symbol": "BANK/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "TAG": {
+    "base": "TAG",
+    "symbol": "TAG/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "AEON": {
+    "base": "AEON",
+    "symbol": "AEON/USDT",
+    "exchanges": [
+      "kucoin",
+      "okx"
+    ]
+  },
+  "2U2": {
+    "base": "2U2",
+    "symbol": "2U2/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "PIPEDOG": {
+    "base": "PIPEDOG",
+    "symbol": "PIPEDOG/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "AIR": {
+    "base": "AIR",
+    "symbol": "AIR/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "SWARM": {
+    "base": "SWARM",
+    "symbol": "SWARM/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "NIULAI": {
+    "base": "NIULAI",
+    "symbol": "NIULAI/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ALIGN": {
+    "base": "ALIGN",
+    "symbol": "ALIGN/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "DGAI": {
+    "base": "DGAI",
+    "symbol": "DGAI/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "TMX": {
+    "base": "TMX",
+    "symbol": "TMX/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "DEBIT": {
+    "base": "DEBIT",
+    "symbol": "DEBIT/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "DIAM": {
+    "base": "DIAM",
+    "symbol": "DIAM/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "LONGXIA": {
+    "base": "LONGXIA",
+    "symbol": "LONGXIA/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "4STOCK": {
+    "base": "4STOCK",
+    "symbol": "4STOCK/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "LAPTOP": {
+    "base": "LAPTOP",
+    "symbol": "LAPTOP/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "MCAT": {
+    "base": "MCAT",
+    "symbol": "MCAT/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "GNOT": {
+    "base": "GNOT",
+    "symbol": "GNOT/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "TINA": {
+    "base": "TINA",
+    "symbol": "TINA/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "MHA": {
+    "base": "MHA",
+    "symbol": "MHA/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "PNT": {
+    "base": "PNT",
+    "symbol": "PNT/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "CENT": {
+    "base": "CENT",
+    "symbol": "CENT/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "AXIS": {
+    "base": "AXIS",
+    "symbol": "AXIS/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "RITUAL": {
+    "base": "RITUAL",
+    "symbol": "RITUAL/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "SKYAI": {
+    "base": "SKYAI",
+    "symbol": "SKYAI/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "INTCX": {
+    "base": "INTCX",
+    "symbol": "INTCX/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "IDOL": {
+    "base": "IDOL",
+    "symbol": "IDOL/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "MTX": {
+    "base": "MTX",
+    "symbol": "MTX/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "INFI": {
+    "base": "INFI",
+    "symbol": "INFI/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "METAON": {
+    "base": "METAON",
+    "symbol": "METAON/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "MUON": {
+    "base": "MUON",
+    "symbol": "MUON/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "KNTQ": {
+    "base": "KNTQ",
+    "symbol": "KNTQ/USDT",
+    "exchanges": [
+      "kucoin"
+    ]
+  },
+  "ARG": {
+    "base": "ARG",
+    "symbol": "ARG/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "AUDM": {
+    "base": "AUDM",
+    "symbol": "AUDM/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "AUDF": {
+    "base": "AUDF",
+    "symbol": "AUDF/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "BETH": {
+    "base": "BETH",
+    "symbol": "BETH/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "BNT": {
+    "base": "BNT",
+    "symbol": "BNT/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "BRL1": {
+    "base": "BRL1",
+    "symbol": "BRL1/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "GALFT": {
+    "base": "GALFT",
+    "symbol": "GALFT/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "JITOSOL": {
+    "base": "JITOSOL",
+    "symbol": "JITOSOL/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "LEO": {
+    "base": "LEO",
+    "symbol": "LEO/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "MENGO": {
+    "base": "MENGO",
+    "symbol": "MENGO/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "NEIRO": {
+    "base": "NEIRO",
+    "symbol": "NEIRO/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "OKSOL": {
+    "base": "OKSOL",
+    "symbol": "OKSOL/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "OL": {
+    "base": "OL",
+    "symbol": "OL/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "PI": {
+    "base": "PI",
+    "symbol": "PI/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "POR": {
+    "base": "POR",
+    "symbol": "POR/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "SNT": {
+    "base": "SNT",
+    "symbol": "SNT/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "SPURS": {
+    "base": "SPURS",
+    "symbol": "SPURS/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "TRA": {
+    "base": "TRA",
+    "symbol": "TRA/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XAAPL": {
+    "base": "XAAPL",
+    "symbol": "XAAPL/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XAAOI": {
+    "base": "XAAOI",
+    "symbol": "XAAOI/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XABBV": {
+    "base": "XABBV",
+    "symbol": "XABBV/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XACN": {
+    "base": "XACN",
+    "symbol": "XACN/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XADBE": {
+    "base": "XADBE",
+    "symbol": "XADBE/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XADI": {
+    "base": "XADI",
+    "symbol": "XADI/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XAEHR": {
+    "base": "XAEHR",
+    "symbol": "XAEHR/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XALAB": {
+    "base": "XALAB",
+    "symbol": "XALAB/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XAMD": {
+    "base": "XAMD",
+    "symbol": "XAMD/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XAMZN": {
+    "base": "XAMZN",
+    "symbol": "XAMZN/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XAMAT": {
+    "base": "XAMAT",
+    "symbol": "XAMAT/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XAMC": {
+    "base": "XAMC",
+    "symbol": "XAMC/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XAMGN": {
+    "base": "XAMGN",
+    "symbol": "XAMGN/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XANT": {
+    "base": "XANT",
+    "symbol": "XANT/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XAPP": {
+    "base": "XAPP",
+    "symbol": "XAPP/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XAPLD": {
+    "base": "XAPLD",
+    "symbol": "XAPLD/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XARM": {
+    "base": "XARM",
+    "symbol": "XARM/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XASTS": {
+    "base": "XASTS",
+    "symbol": "XASTS/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XASML": {
+    "base": "XASML",
+    "symbol": "XASML/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XAVGO": {
+    "base": "XAVGO",
+    "symbol": "XAVGO/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XAXTI": {
+    "base": "XAXTI",
+    "symbol": "XAXTI/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XBAC": {
+    "base": "XBAC",
+    "symbol": "XBAC/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XBB": {
+    "base": "XBB",
+    "symbol": "XBB/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XBE": {
+    "base": "XBE",
+    "symbol": "XBE/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XBIDU": {
+    "base": "XBIDU",
+    "symbol": "XBIDU/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XBMNR": {
+    "base": "XBMNR",
+    "symbol": "XBMNR/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XBOT": {
+    "base": "XBOT",
+    "symbol": "XBOT/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XBRKB": {
+    "base": "XBRKB",
+    "symbol": "XBRKB/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XBSP": {
+    "base": "XBSP",
+    "symbol": "XBSP/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XBWET": {
+    "base": "XBWET",
+    "symbol": "XBWET/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XBX": {
+    "base": "XBX",
+    "symbol": "XBX/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XCBRS": {
+    "base": "XCBRS",
+    "symbol": "XCBRS/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XCEG": {
+    "base": "XCEG",
+    "symbol": "XCEG/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XCGNX": {
+    "base": "XCGNX",
+    "symbol": "XCGNX/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XCIEN": {
+    "base": "XCIEN",
+    "symbol": "XCIEN/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XCOIN": {
+    "base": "XCOIN",
+    "symbol": "XCOIN/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XCOHR": {
+    "base": "XCOHR",
+    "symbol": "XCOHR/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XCOST": {
+    "base": "XCOST",
+    "symbol": "XCOST/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XCRCL": {
+    "base": "XCRCL",
+    "symbol": "XCRCL/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XCRWD": {
+    "base": "XCRWD",
+    "symbol": "XCRWD/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XCRWV": {
+    "base": "XCRWV",
+    "symbol": "XCRWV/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XCRM": {
+    "base": "XCRM",
+    "symbol": "XCRM/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XCRDO": {
+    "base": "XCRDO",
+    "symbol": "XCRDO/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XCSCO": {
+    "base": "XCSCO",
+    "symbol": "XCSCO/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XCVNA": {
+    "base": "XCVNA",
+    "symbol": "XCVNA/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XCYPH": {
+    "base": "XCYPH",
+    "symbol": "XCYPH/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XDDOG": {
+    "base": "XDDOG",
+    "symbol": "XDDOG/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XDELL": {
+    "base": "XDELL",
+    "symbol": "XDELL/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XDKNG": {
+    "base": "XDKNG",
+    "symbol": "XDKNG/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XDRAM": {
+    "base": "XDRAM",
+    "symbol": "XDRAM/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XEWY": {
+    "base": "XEWY",
+    "symbol": "XEWY/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XEWJ": {
+    "base": "XEWJ",
+    "symbol": "XEWJ/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XEWT": {
+    "base": "XEWT",
+    "symbol": "XEWT/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XEWZ": {
+    "base": "XEWZ",
+    "symbol": "XEWZ/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XFLNC": {
+    "base": "XFLNC",
+    "symbol": "XFLNC/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XFLY": {
+    "base": "XFLY",
+    "symbol": "XFLY/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XFLEX": {
+    "base": "XFLEX",
+    "symbol": "XFLEX/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XFWDI": {
+    "base": "XFWDI",
+    "symbol": "XFWDI/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XGEV": {
+    "base": "XGEV",
+    "symbol": "XGEV/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XGE": {
+    "base": "XGE",
+    "symbol": "XGE/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XGILD": {
+    "base": "XGILD",
+    "symbol": "XGILD/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XGLW": {
+    "base": "XGLW",
+    "symbol": "XGLW/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XGME": {
+    "base": "XGME",
+    "symbol": "XGME/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XGOOGL": {
+    "base": "XGOOGL",
+    "symbol": "XGOOGL/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XGPRO": {
+    "base": "XGPRO",
+    "symbol": "XGPRO/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XGS": {
+    "base": "XGS",
+    "symbol": "XGS/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XGTLB": {
+    "base": "XGTLB",
+    "symbol": "XGTLB/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XHIMS": {
+    "base": "XHIMS",
+    "symbol": "XHIMS/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XHOOD": {
+    "base": "XHOOD",
+    "symbol": "XHOOD/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XHPE": {
+    "base": "XHPE",
+    "symbol": "XHPE/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XHUT": {
+    "base": "XHUT",
+    "symbol": "XHUT/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XIBM": {
+    "base": "XIBM",
+    "symbol": "XIBM/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XIBKR": {
+    "base": "XIBKR",
+    "symbol": "XIBKR/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XINTC": {
+    "base": "XINTC",
+    "symbol": "XINTC/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XINTW": {
+    "base": "XINTW",
+    "symbol": "XINTW/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XINFQ": {
+    "base": "XINFQ",
+    "symbol": "XINFQ/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XIONQ": {
+    "base": "XIONQ",
+    "symbol": "XIONQ/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XIREN": {
+    "base": "XIREN",
+    "symbol": "XIREN/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XISRG": {
+    "base": "XISRG",
+    "symbol": "XISRG/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XIWM": {
+    "base": "XIWM",
+    "symbol": "XIWM/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XJNJ": {
+    "base": "XJNJ",
+    "symbol": "XJNJ/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XJPM": {
+    "base": "XJPM",
+    "symbol": "XJPM/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XKLAC": {
+    "base": "XKLAC",
+    "symbol": "XKLAC/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XKO": {
+    "base": "XKO",
+    "symbol": "XKO/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XKORU": {
+    "base": "XKORU",
+    "symbol": "XKORU/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XKSTR": {
+    "base": "XKSTR",
+    "symbol": "XKSTR/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XLITE": {
+    "base": "XLITE",
+    "symbol": "XLITE/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XLLY": {
+    "base": "XLLY",
+    "symbol": "XLLY/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XLRCX": {
+    "base": "XLRCX",
+    "symbol": "XLRCX/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XLUNR": {
+    "base": "XLUNR",
+    "symbol": "XLUNR/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XLYTE": {
+    "base": "XLYTE",
+    "symbol": "XLYTE/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XMARA": {
+    "base": "XMARA",
+    "symbol": "XMARA/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XMCD": {
+    "base": "XMCD",
+    "symbol": "XMCD/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XMETA": {
+    "base": "XMETA",
+    "symbol": "XMETA/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XMINIMAX": {
+    "base": "XMINIMAX",
+    "symbol": "XMINIMAX/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XMP": {
+    "base": "XMP",
+    "symbol": "XMP/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XMPWR": {
+    "base": "XMPWR",
+    "symbol": "XMPWR/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XMRVL": {
+    "base": "XMRVL",
+    "symbol": "XMRVL/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XMRK": {
+    "base": "XMRK",
+    "symbol": "XMRK/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XMRNA": {
+    "base": "XMRNA",
+    "symbol": "XMRNA/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XMSFT": {
+    "base": "XMSFT",
+    "symbol": "XMSFT/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XMSTR": {
+    "base": "XMSTR",
+    "symbol": "XMSTR/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XMSTU": {
+    "base": "XMSTU",
+    "symbol": "XMSTU/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XMU": {
+    "base": "XMU",
+    "symbol": "XMU/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XMUU": {
+    "base": "XMUU",
+    "symbol": "XMUU/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XMVLL": {
+    "base": "XMVLL",
+    "symbol": "XMVLL/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XNBIS": {
+    "base": "XNBIS",
+    "symbol": "XNBIS/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XNET": {
+    "base": "XNET",
+    "symbol": "XNET/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XNFLX": {
+    "base": "XNFLX",
+    "symbol": "XNFLX/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XNKE": {
+    "base": "XNKE",
+    "symbol": "XNKE/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XNOW": {
+    "base": "XNOW",
+    "symbol": "XNOW/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XNVDA": {
+    "base": "XNVDA",
+    "symbol": "XNVDA/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XNVDL": {
+    "base": "XNVDL",
+    "symbol": "XNVDL/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XNVO": {
+    "base": "XNVO",
+    "symbol": "XNVO/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XOKTA": {
+    "base": "XOKTA",
+    "symbol": "XOKTA/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XOKLO": {
+    "base": "XOKLO",
+    "symbol": "XOKLO/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XONDS": {
+    "base": "XONDS",
+    "symbol": "XONDS/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XON": {
+    "base": "XON",
+    "symbol": "XON/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XORCL": {
+    "base": "XORCL",
+    "symbol": "XORCL/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XOSCR": {
+    "base": "XOSCR",
+    "symbol": "XOSCR/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XOUST": {
+    "base": "XOUST",
+    "symbol": "XOUST/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XPANW": {
+    "base": "XPANW",
+    "symbol": "XPANW/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XPDD": {
+    "base": "XPDD",
+    "symbol": "XPDD/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XPENG": {
+    "base": "XPENG",
+    "symbol": "XPENG/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XPEP": {
+    "base": "XPEP",
+    "symbol": "XPEP/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XPFE": {
+    "base": "XPFE",
+    "symbol": "XPFE/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XPLTR": {
+    "base": "XPLTR",
+    "symbol": "XPLTR/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XPOPMART": {
+    "base": "XPOPMART",
+    "symbol": "XPOPMART/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XPOET": {
+    "base": "XPOET",
+    "symbol": "XPOET/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XPURR": {
+    "base": "XPURR",
+    "symbol": "XPURR/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XPYPL": {
+    "base": "XPYPL",
+    "symbol": "XPYPL/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XQCOM": {
+    "base": "XQCOM",
+    "symbol": "XQCOM/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XQNT": {
+    "base": "XQNT",
+    "symbol": "XQNT/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XQQQ": {
+    "base": "XQQQ",
+    "symbol": "XQQQ/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XRAM": {
+    "base": "XRAM",
+    "symbol": "XRAM/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XRDDT": {
+    "base": "XRDDT",
+    "symbol": "XRDDT/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XRDW": {
+    "base": "XRDW",
+    "symbol": "XRDW/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XRIVN": {
+    "base": "XRIVN",
+    "symbol": "XRIVN/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XRIOT": {
+    "base": "XRIOT",
+    "symbol": "XRIOT/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XRKLB": {
+    "base": "XRKLB",
+    "symbol": "XRKLB/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XROK": {
+    "base": "XROK",
+    "symbol": "XROK/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XSECZ": {
+    "base": "XSECZ",
+    "symbol": "XSECZ/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XSHAZ": {
+    "base": "XSHAZ",
+    "symbol": "XSHAZ/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XSHEIN": {
+    "base": "XSHEIN",
+    "symbol": "XSHEIN/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XSHOP": {
+    "base": "XSHOP",
+    "symbol": "XSHOP/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XSHLD": {
+    "base": "XSHLD",
+    "symbol": "XSHLD/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XSIMO": {
+    "base": "XSIMO",
+    "symbol": "XSIMO/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XSKHY": {
+    "base": "XSKHY",
+    "symbol": "XSKHY/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XSKDD": {
+    "base": "XSKDD",
+    "symbol": "XSKDD/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XSKUU": {
+    "base": "XSKUU",
+    "symbol": "XSKUU/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XSMCI": {
+    "base": "XSMCI",
+    "symbol": "XSMCI/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XSMH": {
+    "base": "XSMH",
+    "symbol": "XSMH/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XSNDK": {
+    "base": "XSNDK",
+    "symbol": "XSNDK/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XSNOW": {
+    "base": "XSNOW",
+    "symbol": "XSNOW/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XSNXX": {
+    "base": "XSNXX",
+    "symbol": "XSNXX/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XSOXL": {
+    "base": "XSOXL",
+    "symbol": "XSOXL/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XSOXS": {
+    "base": "XSOXS",
+    "symbol": "XSOXS/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XSONY": {
+    "base": "XSONY",
+    "symbol": "XSONY/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XSOFI": {
+    "base": "XSOFI",
+    "symbol": "XSOFI/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XSPCX": {
+    "base": "XSPCX",
+    "symbol": "XSPCX/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XSPY": {
+    "base": "XSPY",
+    "symbol": "XSPY/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XSPCH": {
+    "base": "XSPCH",
+    "symbol": "XSPCH/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XSQQQ": {
+    "base": "XSQQQ",
+    "symbol": "XSQQQ/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XSTRC": {
+    "base": "XSTRC",
+    "symbol": "XSTRC/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XTER": {
+    "base": "XTER",
+    "symbol": "XTER/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XTEAM": {
+    "base": "XTEAM",
+    "symbol": "XTEAM/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XTEM": {
+    "base": "XTEM",
+    "symbol": "XTEM/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XTLT": {
+    "base": "XTLT",
+    "symbol": "XTLT/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XTMF": {
+    "base": "XTMF",
+    "symbol": "XTMF/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XTQQQ": {
+    "base": "XTQQQ",
+    "symbol": "XTQQQ/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XTSLA": {
+    "base": "XTSLA",
+    "symbol": "XTSLA/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XTSM": {
+    "base": "XTSM",
+    "symbol": "XTSM/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XTSEM": {
+    "base": "XTSEM",
+    "symbol": "XTSEM/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XTSLL": {
+    "base": "XTSLL",
+    "symbol": "XTSLL/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XTTWO": {
+    "base": "XTTWO",
+    "symbol": "XTTWO/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XTTMI": {
+    "base": "XTTMI",
+    "symbol": "XTTMI/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XTWLO": {
+    "base": "XTWLO",
+    "symbol": "XTWLO/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XTWST": {
+    "base": "XTWST",
+    "symbol": "XTWST/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XTXN": {
+    "base": "XTXN",
+    "symbol": "XTXN/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XUNH": {
+    "base": "XUNH",
+    "symbol": "XUNH/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XURNM": {
+    "base": "XURNM",
+    "symbol": "XURNM/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XUSAR": {
+    "base": "XUSAR",
+    "symbol": "XUSAR/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XUSO": {
+    "base": "XUSO",
+    "symbol": "XUSO/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XUVXY": {
+    "base": "XUVXY",
+    "symbol": "XUVXY/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XV": {
+    "base": "XV",
+    "symbol": "XV/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XVICR": {
+    "base": "XVICR",
+    "symbol": "XVICR/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XVRT": {
+    "base": "XVRT",
+    "symbol": "XVRT/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XWDC": {
+    "base": "XWDC",
+    "symbol": "XWDC/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XWEN": {
+    "base": "XWEN",
+    "symbol": "XWEN/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XWMT": {
+    "base": "XWMT",
+    "symbol": "XWMT/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XXBI": {
+    "base": "XXBI",
+    "symbol": "XXBI/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XXIAOMI": {
+    "base": "XXIAOMI",
+    "symbol": "XXIAOMI/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XXLE": {
+    "base": "XXLE",
+    "symbol": "XXLE/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XXOM": {
+    "base": "XXOM",
+    "symbol": "XXOM/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XZHONGJI": {
+    "base": "XZHONGJI",
+    "symbol": "XZHONGJI/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  },
+  "XZM": {
+    "base": "XZM",
+    "symbol": "XZM/USDT",
+    "exchanges": [
+      "okx"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+.venv/
+.git/
+data/
+__pycache__/
+*.py[cod]
+# Тяжёлые исходники исследования в образ не нужны: терминал читает только JSON.
+research/dd2_data/prices/
+research/dd2_data/dd_windows.csv

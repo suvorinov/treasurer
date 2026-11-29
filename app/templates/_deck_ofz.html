@@ -1,0 +1,42 @@
+<div class="deck" id="deck">
+  <div class="deck-top">
+    <span class="deck-title">Пульт управления · ОФЗ</span>
+    <div class="views" id="views"><span class="dim" style="font-size:11px">Виды:</span></div>
+  </div>
+  <div class="deck-grid">
+    <div class="ctl"><label>Горизонт <b id="l-hor">15 лет</b></label>
+      <div class="seg" id="seg-hor"><button data-v="7">7</button><button data-v="10">10</button><button data-v="15" class="on">15</button><button data-v="20">20</button></div></div>
+    <div class="ctl"><label>Метрика выбора</label>
+      <div class="seg" id="seg-metric"><button data-v="ytm" class="on">YTM</button><button data-v="discount">Дисконт</button><button data-v="score">Баланс</button></div></div>
+    <div class="ctl"><label>Бюджет <b id="l-bud">100 000 ₽</b></label>
+      <input type="range" id="r-bud" min="50000" max="1000000" step="50000" value="100000"></div>
+    <div class="ctl"><label>Тип счёта</label>
+      <div class="seg cy" id="seg-acc"><button data-v="iis" class="on">ИИС-3</button><button data-v="regular">Обычный</button></div></div>
+    <div class="ctl"><label>Ликвидность от <b id="l-turn">5 млн</b></label>
+      <input type="range" id="r-turn" min="0" max="200" step="5" value="5"></div>
+    <div class="ctl"><label>Порог спреда <b id="l-spr">0.01%</b></label>
+      <input type="range" id="r-spr" min="0" max="3" step="0.01" value="0.01"></div>
+    <div class="ctl"><label>Комиссия брокера <b id="l-com">0.05%</b></label>
+      <div class="stepper"><button data-step="-0.01">−</button><input type="number" id="n-com" value="0.05" step="0.01" min="0" max="1"><button data-step="0.01">+</button></div></div>
+    <div class="ctl"><label>Модель реинвеста</label>
+      <select id="s-mode"><option value="ytm">Под YTM (базовая)</option><option value="flat">По текущей цене</option><option value="par">По номиналу</option><option value="none">Без реинвеста</option></select></div>
+    <div class="ctl"><label>Ступеней лесенки</label>
+      <select id="s-rungs"><option value="0">Авто</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+    <div class="ctl"><label>Интервал опроса</label>
+      <select id="s-int"><option value="15">15 сек</option><option value="30" selected>30 сек</option><option value="60">60 сек</option><option value="300">5 мин</option></select></div>
+    <div class="ctl"><label>Поиск выпуска</label>
+      <div class="search"><input type="text" id="i-q" placeholder="26238 или ОФЗ…"></div></div>
+    <div class="ctl"><label>Сортировка</label>
+      <select id="s-sort"><option value="ytm">Доходность</option><option value="discount">Дисконт</option><option value="price">Цена</option><option value="years">Срок</option><option value="coupon">Купон</option><option value="turnover">Оборот</option><option value="name">Имя</option></select></div>
+  </div>
+  <div class="deck-actions">
+    <button class="btn" id="t-watch">★ Только наблюдаемые</button>
+    <button class="btn" id="t-dir">▼ По убыванию</button>
+    <button class="btn gh" id="b-save">＋ Сохранить вид</button>
+    <button class="btn gh" id="b-rand">⚄ Случайный сценарий</button>
+    <button class="btn gh dgr" id="b-reset">↺ Сброс</button>
+    <span style="flex:1"></span>
+    <a class="btn gh" id="b-csv" href="/export.csv">⭳ CSV</a>
+    <button class="btn gh" id="b-json">⭳ JSON</button>
+  </div>
+</div>

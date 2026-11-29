@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Казначей{% endblock %} · ОФЗ и крипта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/app.css">
+<script src="https://unpkg.com/htmx.org@1.9.12/dist/htmx.min.js" defer></script>
+</head>
+<body data-page="{{ page|default('') }}">
+<div class="bg"><div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div><div class="aur a4"></div><div class="grid"></div><div class="grain"></div></div>
+
+<nav class="nav">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="40" y2="40">
+        <stop offset="0" stop-color="#f5b544"/><stop offset=".5" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ff3d81"/>
+      </linearGradient></defs>
+      <rect x="2" y="2" width="36" height="36" rx="10" stroke="url(#lg)" stroke-width="2"/>
+      <path d="M9 27 L16 19 L22 24 L31 12" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="31" cy="12" r="3.2" fill="url(#lg)"/>
+      <path d="M9 31h22" stroke="#f5b544" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+    </svg>
+    <div><span>Казначей</span><span class="t2">ОФЗ · Крипта</span></div>
+  </div>
+  <div class="nav-links" id="navlinks">
+    <a href="/" data-nav="home">Обзор</a>
+    <a href="/ofz" data-nav="ofz">ОФЗ</a>
+    <a href="/crypto" data-nav="crypto">Крипта</a>
+    <a href="/docs" data-nav="docs">Документация</a>
+  </div>
+  <div class="nav-right">
+    <div class="status" id="status"><span class="dot"></span><span id="status-t">подключение…</span></div>
+    <span class="clock" id="clock">--:--:--</span>
+    <button class="icon-btn" id="sound" title="Звук оповещений">🔔</button>
+    <button class="icon-btn" id="theme" title="Тема">◐</button>
+    <button class="icon-btn" id="pause" title="Пауза опроса">⏸</button>
+    <button class="btn pri" id="refresh">Обновить</button>
+  </div>
+</nav>
+
+<div class="tape"><div class="tape-in" id="tape"></div></div>
+<div class="tape tape2"><span class="tape-label">Крипта</span><div class="tape-in" id="tape-crypto"></div></div>
+
+<div class="shell">
+  {% block content %}{% endblock %}
+  {% block side %}{% include "_side.html" %}{% endblock %}
+  <div class="foot">
+    <span>Казначей · терминал наблюдения. v.0.1.0 &copy; 2026 Oleg Suvorinov</span>
+    <span>Не является индивидуальной инвестиционной рекомендацией.</span>
+    <span id="foot-src">—</span>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dr-head"><div style="flex:1"><h3 id="dr-t">—</h3><div class="sub" id="dr-s">—</div></div>
+    <button class="icon-btn" id="dr-x">✕</button></div>
+  <div class="dr-body" id="dr-b"></div>
+  <div class="dr-foot">
+    <button class="btn pri" id="dr-watch">★ В наблюдение</button>
+    <button class="btn cy" id="dr-alert">＋ Оповещение по YTM</button>
+    <button class="btn gh" id="dr-calc">Пересчитать панель</button>
+  </div>
+</aside>
+
+<div class="tip" id="tip"></div>
+<div class="toasts" id="toasts"></div>
+
+<script src="/static/core.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

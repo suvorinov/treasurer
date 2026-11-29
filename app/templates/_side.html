@@ -1,0 +1,24 @@
+<section id="side" class="reveal">
+  <div class="side-grid">
+    <div class="panel">
+      <div class="p-head"><span class="mark"></span><h2>Наблюдение</h2><div class="sp"><span class="cnt">перетащите для порядка</span></div></div>
+      <div class="wl" id="wl"></div>
+    </div>
+    <div class="panel">
+      <div class="p-head"><span class="mark vi"></span><h2>Оповещения</h2></div>
+      <div class="al" id="al"></div>
+      <div class="form">
+        <select id="f-kind"><option value="ytm">YTM выпуска</option><option value="price">Цена выпуска</option><option value="spread">Спред пары</option></select>
+        <select id="f-target"></select>
+        <select id="f-op"><option value="gte">≥</option><option value="lte">≤</option></select>
+        <input type="number" id="f-val" value="17" step="0.1">
+        <input type="text" id="f-note" class="full" placeholder="Комментарий (необязательно)">
+        <button class="btn cy full" id="f-add">Создать оповещение</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="p-head"><span class="mark cy"></span><h2>Лента событий</h2></div>
+      <div class="ev" id="ev"></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ doc.title }}{% endblock %}
+{% block side %}{% endblock %}
+{% block content %}
+<div class="page-head reveal">
+  <div><h1>{{ doc.title }}</h1>
+    <p>{{ doc.subtitle or doc.category }} · {{ doc.category }}</p></div>
+</div>
+
+<div class="viewer-bar">
+  <a class="btn gh" href="/docs">← Каталог</a>
+  <a class="btn gh" href="/docs-files/{{ path|urlencode }}" target="_blank" rel="noopener">Открыть в новой вкладке ↗</a>
+  {% if doc.has_pdf %}<a class="btn gh" href="/docs-files/{{ doc.pdf_path|urlencode }}" target="_blank" rel="noopener">PDF ↗</a>{% endif %}
+</div>
+
+<iframe class="viewer-frame" src="/docs-files/{{ path|urlencode }}" title="{{ doc.title }}"></iframe>
+<div class="viewer-note">Оригинал документа показан с его собственными стилями — так сохраняется вёрстка для печати. Обновите каталог, чтобы увидеть добавленные файлы.</div>
+{% endblock %}

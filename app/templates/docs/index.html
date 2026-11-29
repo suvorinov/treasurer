@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Документация{% endblock %}
+{% block side %}{% endblock %}
+{% block content %}
+<div class="page-head reveal">
+  <div><h1>Документация</h1>
+    <p>Каталог материалов по ОФЗ и криптовалютам. Файлы подхватываются автоматически: добавьте HTML (при наличии PDF — рядом) в <code>docs/</code>, и он появится здесь без правки кода.</p></div>
+  <div class="nav-badges"><span class="badge" id="doc-count">{{ docs|length }} документов</span></div>
+</div>
+
+<div class="doc-tools">
+  <input type="text" id="doc-search" placeholder="Поиск по названию и категории…" autocomplete="off">
+  <button class="doc-chip on" data-cat="all">Все · {{ docs|length }}</button>
+  {% for c in cats %}<button class="doc-chip" data-cat="{{ c.id }}">{{ c.name }} · {{ c.count }}</button>{% endfor %}
+</div>
+
+<div class="doc-grid">
+  {% for d in docs %}
+  <article class="doc-card" data-cat="{{ d.category_id }}" data-search="{{ (d.title ~ ' ' ~ d.subtitle ~ ' ' ~ d.category ~ ' ' ~ d.path)|lower }}">
+    <div class="cat">{{ d.category }}</div>
+    <h3>{{ d.title }}</h3>
+    {% if d.subtitle %}<div class="sub">{{ d.subtitle }}</div>{% endif %}
+    <div class="acts">
+      <a href="/docs/view?path={{ d.path|urlencode }}">Читать →</a>
+      {% if d.has_pdf %}<a href="/docs-files/{{ d.pdf_path|urlencode }}" target="_blank" rel="noopener">PDF ↗</a>{% endif %}
+    </div>
+  </article>
+  {% else %}
+  <div class="doc-empty">Документы не найдены. Положите HTML-файл в каталог <code>docs/</code>.</div>
+  {% endfor %}
+</div>
+{% endblock %}

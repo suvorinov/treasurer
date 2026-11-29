@@ -1,0 +1,233 @@
+{
+  "walk_forward": {
+    "F1 test=2025H2": {
+      "chosen": "thr0.15 s0.10 t0.40 h15",
+      "cfg": {
+        "window": 150,
+        "fee": 0.001,
+        "funding": 0.0003,
+        "side": "short",
+        "signal": "breakdown",
+        "gate": "hot",
+        "hot_thr": 0.15,
+        "stop": 0.1,
+        "target": 0.4,
+        "hold": 15,
+        "trail": null,
+        "cooldown": 3,
+        "weight": 0.2,
+        "maxpos": 10,
+        "lev": 1.0,
+        "gov": true
+      },
+      "train": {
+        "runs": 100,
+        "dates": 81,
+        "span_days": 181,
+        "indep_windows": 1.21,
+        "mean": 1.425,
+        "median": 1.437,
+        "p_loss": 11.0,
+        "p_dd20": 26.0,
+        "p_dd30": 0.0,
+        "dd50": -18.3,
+        "dd90": -22.0,
+        "dd_worst": -24.8,
+        "e_trade": 7.783,
+        "pf": 2.55,
+        "trades": 41.8,
+        "expo": 28.9,
+        "cost": 2.96,
+        "by_year": {
+          "2024": {
+            "n": 81,
+            "mean": 1.424
+          },
+          "2025": {
+            "n": 19,
+            "mean": 1.432
+          }
+        }
+      },
+      "test": {
+        "runs": 200,
+        "dates": 122,
+        "span_days": 184,
+        "indep_windows": 1.23,
+        "mean": 1.039,
+        "median": 1.014,
+        "p_loss": 2.0,
+        "p_dd20": 1.0,
+        "p_dd30": 0.0,
+        "dd50": -0.9,
+        "dd90": -13.3,
+        "dd_worst": -20.9,
+        "e_trade": 6.598,
+        "pf": 2.475,
+        "trades": 3.7,
+        "expo": 3.7,
+        "cost": 0.3,
+        "by_year": {
+          "2025": {
+            "n": 200,
+            "mean": 1.039
+          }
+        }
+      }
+    },
+    "F2 test=2026": {
+      "chosen": "thr0.15 s0.12 t0.40 h15",
+      "cfg": {
+        "window": 150,
+        "fee": 0.001,
+        "funding": 0.0003,
+        "side": "short",
+        "signal": "breakdown",
+        "gate": "hot",
+        "hot_thr": 0.15,
+        "stop": 0.12,
+        "target": 0.4,
+        "hold": 15,
+        "trail": null,
+        "cooldown": 3,
+        "weight": 0.2,
+        "maxpos": 10,
+        "lev": 1.0,
+        "gov": true
+      },
+      "train": {
+        "runs": 100,
+        "dates": 94,
+        "span_days": 365,
+        "indep_windows": 2.43,
+        "mean": 1.297,
+        "median": 1.246,
+        "p_loss": 4.0,
+        "p_dd20": 13.0,
+        "p_dd30": 0.0,
+        "dd50": -14.1,
+        "dd90": -21.0,
+        "dd_worst": -27.6,
+        "e_trade": 7.714,
+        "pf": 2.627,
+        "trades": 27.1,
+        "expo": 24.3,
+        "cost": 2.18,
+        "by_year": {
+          "2024": {
+            "n": 37,
+            "mean": 1.411
+          },
+          "2025": {
+            "n": 63,
+            "mean": 1.23
+          }
+        }
+      },
+      "test": {
+        "runs": 200,
+        "dates": 122,
+        "span_days": 182,
+        "indep_windows": 1.21,
+        "mean": 1.063,
+        "median": 1.0,
+        "p_loss": 0.0,
+        "p_dd20": 0.0,
+        "p_dd30": 0.0,
+        "dd50": 0.0,
+        "dd90": -5.6,
+        "dd_worst": -6.3,
+        "e_trade": 8.671,
+        "pf": 5.821,
+        "trades": 3.7,
+        "expo": 4.8,
+        "cost": 0.39,
+        "by_year": {
+          "2026": {
+            "n": 200,
+            "mean": 1.063
+          }
+        }
+      }
+    },
+    "F3 test=2025H2+2026": {
+      "chosen": "thr0.15 s0.12 t0.20 h15",
+      "cfg": {
+        "window": 150,
+        "fee": 0.001,
+        "funding": 0.0003,
+        "side": "short",
+        "signal": "breakdown",
+        "gate": "hot",
+        "hot_thr": 0.15,
+        "stop": 0.12,
+        "target": 0.2,
+        "hold": 15,
+        "trail": null,
+        "cooldown": 3,
+        "weight": 0.2,
+        "maxpos": 10,
+        "lev": 1.0,
+        "gov": true
+      },
+      "train": {
+        "runs": 100,
+        "dates": 78,
+        "span_days": 151,
+        "indep_windows": 1.01,
+        "mean": 1.401,
+        "median": 1.362,
+        "p_loss": 3.0,
+        "p_dd20": 41.0,
+        "p_dd30": 0.0,
+        "dd50": -18.6,
+        "dd90": -24.1,
+        "dd_worst": -26.9,
+        "e_trade": 5.532,
+        "pf": 2.066,
+        "trades": 61.9,
+        "expo": 30.7,
+        "cost": 3.64,
+        "by_year": {
+          "2024": {
+            "n": 97,
+            "mean": 1.387
+          },
+          "2025": {
+            "n": 3,
+            "mean": 1.841
+          }
+        }
+      },
+      "test": {
+        "runs": 200,
+        "dates": 160,
+        "span_days": 396,
+        "indep_windows": 2.64,
+        "mean": 1.044,
+        "median": 1.0,
+        "p_loss": 4.0,
+        "p_dd20": 0.0,
+        "p_dd30": 0.0,
+        "dd50": -0.6,
+        "dd90": -13.4,
+        "dd_worst": -17.5,
+        "e_trade": 5.806,
+        "pf": 3.03,
+        "trades": 4.6,
+        "expo": 4.9,
+        "cost": 0.4,
+        "by_year": {
+          "2025": {
+            "n": 113,
+            "mean": 1.043
+          },
+          "2026": {
+            "n": 87,
+            "mean": 1.044
+          }
+        }
+      }
+    }
+  }
+}

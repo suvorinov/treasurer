@@ -1,0 +1,323 @@
+<section class="panel research" id="research">
+  <div class="p-head">
+    <span class="mark vi"></span>
+    <h2>Исследование H-1 · аналитический снимок</h2>
+    <div class="sp">
+      {% set fr = research.freshness.datasets if research.freshness and research.freshness.datasets else {} %}
+      {% set a = fr.get('actions', {}) %}
+      {% set st = a.get('status', 'unknown') %}
+      <span class="fresh {{ 'ok' if st=='ok' else ('stale' if st=='stale' else ('error' if st=='error' else '')) }}">
+        {{ 'актуально' if st=='ok' else ('устарело' if st=='stale' else ('ошибка обновления' if st=='error' else 'архив')) }}
+      </span>
+      {% if a.get('built_at') %}<span class="cnt">обновлено {{ a.get('built_at')[:16]|replace('T',' ') }}</span>{% endif %}
+    </div>
+  </div>
+  <div class="p-body">
+    {% if not research.available %}
+    <p class="res-note">Снимок <code>research/dd2_data</code> не найден. Порядок сборки описан в
+      <code>research/README.md</code>; живые спреды выше продолжают работать.</p>
+    {% else %}
+    <p class="res-note">Это аналитика по дневным/биржевым данным, а не сигнал терминала и не прогноз.
+      Свежесть показывается по published-снимку; при ошибке обновления используется последний успешный снимок.
+      Окна перекрываются, фильтры и governor подбирались на том же снимке — для выводов смотрите неперекрывающиеся окна и разбивку по годам.</p>
+    {% if research.freshness and research.freshness.available %}
+    <div class="res-meta">
+      {% for name, ds in research.freshness.datasets.items() %}
+      <span>{{ name }}: <b>{{ ds.status }}</b>{% if ds.as_of %} · as_of {{ ds.as_of }}{% endif %}{% if ds.age_sec is not none %} · {{ (ds.age_sec // 3600) }}ч назад{% endif %}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="res-meta">
+      <span>Окон <b>{{ research.meta.windows }}</b></span>
+      <span>Активов <b>{{ research.meta.assets }}</b></span>
+      <span>Окно <b>{{ research.meta.window_days }} дн.</b></span>
+      <span>Топ <b>{{ research.meta.top_n }}</b> по объёму</span>
+      <span>Даты <b>{{ research.meta.first_start }} … {{ research.meta.last_start }}</b></span>
+      <span>Цен <b>{{ research.meta.price_files }} файлов</b></span>
+      <span>Снимок <b>{{ research.meta.built_at[:10] }}</b></span>
+      <span>Контрольных сумм <b>{{ research.meta.hashes }}</b></span>
+    </div>
+
+    <h3 class="res-title">Базовые вероятности по режиму BTC</h3>
+    <div class="tbl-wrap short">
+      <table class="tbl" id="res-regimes">
+        <thead><tr><th>Режим</th><th class="num">Окон</th><th class="num">P(2x)</th>
+          <th class="num">P(3x)</th><th class="num">P(5x)</th>
+          <th class="num">Пробой −30%</th><th class="num">Мед. DD</th></tr></thead>
+        <tbody>
+          {% for row in research.regimes %}
+          <tr><td>{{ row.label }}</td><td class="num">{{ row.windows }}</td>
+            <td class="num">{{ "%.2f%%"|format(row.p2x) }}</td>
+            <td class="num">{{ "%.2f%%"|format(row.p3x) }}</td>
+            <td class="num">{{ "%.2f%%"|format(row.p5x) }}</td>
+            <td class="num">{{ "%.2f%%"|format(row.breach) }}</td>
+            <td class="num">{{ "%.1f%%"|format(row.med_dd) }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="res-sub">P(2x) — доля случайных окон, в которых цена выросла в 2 раза за 150 дней.</p>
+
+    <h3 class="res-title">Композитные фильтры: все окна vs неперекрывающиеся</h3>
+    <div class="tbl-wrap short">
+      <table class="tbl" id="res-filters">
+        <thead><tr><th>Фильтр</th><th class="num">Окон</th><th class="num">P(3x)</th>
+          <th class="num">Пробой</th><th class="num">Мед. DD</th>
+          <th class="num">Неперекр.</th><th class="num">P(3x)</th><th class="num">Пробой</th></tr></thead>
+        <tbody>
+          {% for row in research.filters %}
+          <tr><td>{{ row.name }}</td><td class="num">{{ row.n }}</td>
+            <td class="num">{{ "%.2f%%"|format(row.p3x) }}</td>
+            <td class="num">{{ "%.2f%%"|format(row.breach) }}</td>
+            <td class="num">{{ "%.1f%%"|format(row.med) }}</td>
+            <td class="num">{{ row.non_n }}</td>
+            <td class="num">{{ "%.2f%%"|format(row.non_p3x) }}</td>
+            <td class="num">{{ "%.2f%%"|format(row.non_breach) }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="res-title">Симулятор paths: сетка масштабирования</h3>
+    <div class="tbl-wrap short">
+      <table class="tbl" id="res-sims">
+        <thead><tr><th>Конфиг</th><th>Сторона / сигнал</th><th class="num">Прогонов</th>
+          <th class="num">Средн.</th><th class="num">Убыток</th><th class="num">DD95</th>
+          <th class="num">E/сделку</th><th class="num">PF</th></tr></thead>
+        <tbody>
+          {% for row in research.sims %}
+          <tr><td>{{ row.name }}</td>
+            <td>{{ row.side }} / {{ row.signal }}{% if row.lev > 1 %} ×{{ "%.0f"|format(row.lev) }}{% endif %}</td>
+            <td class="num">{{ row.runs }}</td>
+            <td class="num">{{ "%.3f"|format(row.mean) }}</td>
+            <td class="num">{{ "%.2f%%"|format(row.p_loss) }}</td>
+            <td class="num">{{ "%.1f%%"|format(row.dd95) }}</td>
+            <td class="num">{{ "%.3f%%"|format(row.e_trade) }}</td>
+            <td class="num">{{ "%.3f"|format(row.pf) }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="res-sub">E/сделку — доходность на маржу <b>до</b> комиссий и фандинга; сравнивайте её с
+      колонкой <code>cost</code> в исходном отчёте
+      ({% if research.path_sim %}{{ "%.2f%%"|format(research.path_sim.cost) }}{% else %}—{% endif %}).
+      Комиссия симулятора: {% if research.fees.sim is not none %}{{ "%.3f%%"|format(research.fees.sim * 100) }}{% else %}—{% endif %}
+      на сторону и {{ "%.3f%%"|format(research.fees.funding * 100) }} фандинг/день; демо-комиссия
+      терминала {{ "%.3f%%"|format(research.fees.terminal * 100) }} — режимы разные и намеренно не
+      выравниваются.</p>
+    {% if research.actions.available %}
+    <h3 class="res-title">Что сейчас выгодно купить</h3>
+    <p class="res-note">Кандидаты проходят фильтр модели: score≥60, confidence≥50, DD365&gt;-65%, объём≥$0.2M/д, slippage $10k≤60bps.
+      Это скрининг по снимку, не ИИР. Перед входом проверьте live-цену, стакан, funding/borrow, unlocks и новости.</p>
+    <div class="tbl-wrap short">
+      <table class="tbl" id="res-actions-buy">
+        <thead><tr>
+          <th title="Позиция в списке после фильтра модели">#</th>
+          <th title="Базовый актив (альткоин)">Альт</th>
+          <th title="Рекомендация скрининга: покупать/наблюдать">Действие</th>
+          <th class="num" title="Композитный рейтинг привлекательности 0–100">Score</th>
+          <th title="Буквенная оценка: A лучше, E хуже">Grade</th>
+          <th class="num" title="Покрытие данными 0–100%; низкое значение = мало подтверждённых факторов">Conf</th>
+          <th class="num" title="Доходность за 365 дней по дневным свечам">365д%</th>
+          <th class="num" title="Максимальная просадка за 365 дней; ближе к 0 лучше">DD365</th>
+          <th class="num" title="Годовая ставка funding на perp (best-effort); положительная удорожает лонг">Fund/yr</th>
+          <th class="num" title="Оценка проскальзывания покупки на $10k по стакану, bps">Slip$10k</th>
+          <th title="Краткая причина попадания в список">Почему</th>
+        </tr></thead>
+        <tbody>
+          {% for row in research.actions.buy %}
+          {% set best_buy = loop.index <= 3 %}
+          <tr class="{{ 'pick-buy' if best_buy else '' }}">
+            <td class="num">{{ loop.index }}</td>
+            <td><b>{{ row.base }}</b></td>
+            <td>{% if best_buy %}<span class="badge ok">Лучше покупать</span>{% else %}<span class="badge">Можно смотреть</span>{% endif %}</td>
+            <td class="num up">{{ "%.1f"|format(row.score) }}</td>
+            <td><span class="badge {{ 'ok' if row.grade in ['A','B'] else 'warn' }}">{{ row.grade }}</span></td>
+            <td class="num">{{ row.confidence }}%</td>
+            <td class="num {{ 'up' if row.ret365_pct and row.ret365_pct>0 else 'down' }}">{{ "%.1f%%"|format(row.ret365_pct) if row.ret365_pct is not none else "—" }}</td>
+            <td class="num down">{{ "%.1f%%"|format(row.dd365_pct) }}</td>
+            <td class="num {{ 'down' if row.funding_ann_pct and row.funding_ann_pct>20 else '' }}">{{ "%.1f%%"|format(row.funding_ann_pct) if row.funding_ann_pct is not none else "—" }}</td>
+            <td class="num">{{ "%.1f"|format(row.slippage_10k_bps) if row.slippage_10k_bps is not none else "—" }}</td>
+            <td>{{ row.reason }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="res-title">От чего стоит избавляться без потерь</h3>
+    <p class="res-note">Слабые/рискованные по модели: низкий score, глубокая DD365, плохой 365д тренд или слабая ликвидность.
+      «Без потерь» применимо только если у вас уже есть позиция и <b>цена входа ≤ текущей цены</b>; модель портфель не видит.
+      Если позиция в минусе — это не сигнал «продавать сейчас любой ценой», а повод пересмотреть тезис и риск.</p>
+    <div class="tbl-wrap short">
+      <table class="tbl" id="res-actions-exit">
+        <thead><tr>
+          <th title="Позиция в списке риска">#</th>
+          <th title="Базовый актив (альткоин)">Альт</th>
+          <th title="Рекомендация скрининга: продавать/избегать">Действие</th>
+          <th class="num" title="Композитный рейтинг привлекательности 0–100; низкий = слабый профиль">Score</th>
+          <th title="Буквенная оценка: A лучше, E хуже">Grade</th>
+          <th class="num" title="Покрытие данными 0–100%; низкое значение = вывод менее надёжен">Conf</th>
+          <th class="num" title="Доходность за 365 дней по дневным свечам">365д%</th>
+          <th class="num" title="Максимальная просадка за 365 дней; более отрицательная = выше риск">DD365</th>
+          <th class="num" title="Средний дневной объём в млн USDT за 30 дней">Объём $M</th>
+          <th title="Почему актив в списке и что учитывать перед действием">Почему / действие</th>
+        </tr></thead>
+        <tbody>
+          {% for row in research.actions.exit %}
+          {% set best_sell = loop.index <= 5 %}
+          <tr class="{{ 'pick-sell' if best_sell else '' }}">
+            <td class="num">{{ loop.index }}</td>
+            <td><b>{{ row.base }}</b></td>
+            <td>{% if best_sell %}<span class="badge danger">Лучше продавать</span>{% else %}<span class="badge warn">Избегать</span>{% endif %}</td>
+            <td class="num down">{{ "%.1f"|format(row.score) }}</td>
+            <td><span class="badge danger">{{ row.grade }}</span></td>
+            <td class="num">{{ row.confidence }}%</td>
+            <td class="num down">{{ "%.1f%%"|format(row.ret365_pct) if row.ret365_pct is not none else "—" }}</td>
+            <td class="num down">{{ "%.1f%%"|format(row.dd365_pct) }}</td>
+            <td class="num">{{ "%.2f"|format(row.qvol_m) }}</td>
+            <td>{{ row.reason }}. {{ row.exit_note }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    {% if research.attractiveness.available %}
+    <h3 class="res-title">Инвестиционная привлекательность альтов · факторный рейтинг</h3>
+    <p class="res-note">Композитный score 0–100: рынок (ликвидность/тренд/DD/vol/momentum/объём/стабильность/edge) +
+      токеномика/фундаментал/unlocks/регуляторика + исполнение (спред, проскальзывание, funding/borrow, биржевой риск).
+      Авто-данные берутся из дневных свечей, CoinGecko и биржевых стаканов/funding; фундаментал/unlocks/регуляторика
+      берутся из ручного снимка <code>research/dd2_data/dd_alts_manual.json</code>. Непокрытые ручные поля = нейтрально и снижают confidence.
+      Это не ИИР.</p>
+    <div class="res-meta">
+      <span>Дата <b>{{ research.attractiveness.meta.as_of }}</b></span>
+      <span>Оценено <b>{{ research.attractiveness.meta.assets_scored }}</b> / {{ research.attractiveness.meta.assets_loaded }}</span>
+    </div>
+    <div class="tbl-wrap short">
+      <table class="tbl" id="res-attractiveness">
+        <thead><tr><th>#</th><th>Альт</th><th class="num">Score</th><th>Grade</th><th class="num">Conf</th>
+          <th class="num">365д%</th><th class="num">DD365</th><th class="num">FDV/MC</th><th class="num">Circ%</th>
+          <th class="num">Spread</th><th class="num">Slip$10k</th><th class="num">Fund/yr</th>
+          <th class="num">Exec</th><th class="num">Tok</th><th class="num">Reg</th></tr></thead>
+        <tbody>
+          {% for row in research.attractiveness.top[:20] %}
+          {% set ex = row.execution %}
+          <tr title="{{ row.manual_note }}">
+            <td class="num">{{ loop.index }}</td>
+            <td><b>{{ row.base }}</b>{% if row.manual_covered %} <span class="badge ok">manual</span>{% endif %}</td>
+            <td class="num {{ 'up' if row.score>=60 else ('flat' if row.score>=45 else 'down') }}">{{ "%.1f"|format(row.score) }}</td>
+            <td><span class="badge {{ 'ok' if row.grade in ['A','B'] else ('warn' if row.grade=='C' else 'danger') }}">{{ row.grade }}</span></td>
+            <td class="num">{{ row.confidence }}%</td>
+            <td class="num {{ 'up' if row.ret365_pct and row.ret365_pct>0 else 'down' }}">{{ "%.1f%%"|format(row.ret365_pct) if row.ret365_pct is not none else "—" }}</td>
+            <td class="num down">{{ "%.1f%%"|format(row.dd365_pct) }}</td>
+            <td class="num">{{ "%.2f"|format(row.fdv_mcap) if row.fdv_mcap is not none else "—" }}</td>
+            <td class="num">{{ "%.0f%%"|format(row.circ_ratio_pct) if row.circ_ratio_pct is not none else "—" }}</td>
+            <td class="num">{{ "%.1f"|format(ex.spread_bps) if ex.spread_bps is not none else "—" }}</td>
+            <td class="num">{{ "%.1f"|format(ex.slippage_10k_bps) if ex.slippage_10k_bps is not none else "—" }}</td>
+            <td class="num {{ 'down' if ex.funding_ann_pct and ex.funding_ann_pct>20 else '' }}">{{ "%.1f%%"|format(ex.funding_ann_pct) if ex.funding_ann_pct is not none else "—" }}</td>
+            <td class="num">{{ "%.0f"|format(row.factors.execution) }}</td>
+            <td class="num">{{ "%.0f"|format(row.factors.tokenomics) }}</td>
+            <td class="num">{{ "%.0f"|format(row.factors.regulatory) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="res-sub">Spread/Slip в bps. Fund/yr — годовая ставка funding (best-effort, Binance perp). FDV/MC и Circ% — из CoinGecko.
+      Ручные факторы требуют проверки первоисточников (whitepaper/docs/unlock-календари/регуляторные документы/биржевые статус-страницы).</p>
+    {% endif %}
+
+    {% if research.alts_plan.available %}
+    <h3 class="res-title">План лонгов +5 дней · кандидаты на последней свече</h3>
+    <p class="res-note">Показаны альты, где на последней доступной дневной свече ({{ research.alts_plan.meta.as_of }})
+      сработал лонг-сетап из 3-летнего бэктеста. Уровни выхода рассчитаны от цены входа: <b>TP</b> — цель,
+      <b>SL</b> — ограничение убытка, <b>BE</b> — безубыток с учётом двух комиссий. Это не торговый сигнал:
+      проверяйте ликвидность, исполнение и новости перед сделкой.</p>
+    <div class="res-meta">
+      <span>Дата свечи <b>{{ research.alts_plan.meta.as_of }}</b></span>
+      <span>Горизонт <b>{{ research.alts_plan.meta.horizon_days }} дн.</b></span>
+      <span>Кандидатов <b>{{ research.alts_plan.meta.candidates }}</b></span>
+      <span>Комиссия <b>{{ "%.2f%%"|format(research.alts_plan.meta.fee_side * 100) }}</b> на сторону</span>
+    </div>
+    <div class="tbl-wrap short">
+      <table class="tbl" id="res-alts-plan">
+        <thead><tr><th>#</th><th>Альт</th><th>Сетап</th><th class="num">Вход</th>
+          <th class="num">TP / цель</th><th class="num">SL / стоп</th><th class="num">BE</th>
+          <th class="num">До TP</th><th class="num">До SL</th><th class="num">Hold до</th>
+          <th class="num">Win%</th><th class="num">PF</th></tr></thead>
+        <tbody>
+          {% for row in research.alts_plan.candidates %}
+          {% set st = row.stats %}
+          <tr>
+            <td class="num">{{ loop.index }}</td>
+            <td><b>{{ row.base }}</b><div class="res-sub" style="margin:0">${{ "%.1f"|format(row.qvol_m) }}M</div></td>
+            <td>{{ row.signal }}</td>
+            <td class="num">{{ "%.6g"|format(row.entry) }}</td>
+            <td class="num up">{{ "%.6g"|format(row.take_profit) }}</td>
+            <td class="num down">{{ "%.6g"|format(row.stop_loss) }}</td>
+            <td class="num">{{ "%.6g"|format(row.break_even) }}</td>
+            <td class="num up">{{ "%.2f%%"|format(row.net_at_target_pct) }}</td>
+            <td class="num down">{{ "%.2f%%"|format(row.net_at_stop_pct) }}</td>
+            <td class="num">{{ row.hold_until }}</td>
+            <td class="num">{{ "%.1f%%"|format(st.win) }}</td>
+            <td class="num {{ 'up' if st.pf >= 1 else 'down' }}">{{ "%.2f"|format(st.pf) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="res-sub">«До TP/SL» — чистый результат сделки после 0.1% на вход и 0.1% на выход, если сработал
+      соответствующий уровень. Если за {{ research.alts_plan.meta.horizon_days }} дней ни TP, ни SL не достигнуты,
+      бэктест закрывает позицию по цене закрытия дня (reason=time).</p>
+    {% endif %}
+
+    {% if research.alts.available %}
+    <h3 class="res-title">Альты для коротких сделок 1–5 дней (3 года, backtest)</h3>
+    <p class="res-note">Рейтинг по чистому результату после комиссий с проверкой устойчивости по годам.
+      Сетапы: dip/breakout/trend-dip для лонга и pump/breakdown/trend-pump для шорта, hold 3–5 дней.
+      Это не сигнал: прошлая эффективность не гарантирует будущую, дневные свечи скрывают внутридневной риск,
+      ликвидации, funding и проскальзывание могут отличаться от модели.</p>
+    <div class="res-meta">
+      <span>Период <b>{{ research.alts.meta.start }} … {{ research.alts.meta.end }}</b></span>
+      <span>Протестировано <b>{{ research.alts.meta.assets_tested }}</b> / {{ research.alts.meta.assets_loaded }}</span>
+      <span>Комиссия <b>{{ "%.2f%%"|format(research.alts.meta.fee_side * 100) }}</b> на сторону</span>
+      <span>Мин. объём <b>${{ "%.0f"|format(research.alts.meta.min_qvol / 1000) }}k</b>/день</span>
+    </div>
+    <div class="tbl-wrap short">
+      <table class="tbl" id="res-alts">
+        <thead><tr><th>#</th><th>Альт</th><th>Лучший сетап</th><th class="num">Сделок</th>
+          <th class="num">Win%</th><th class="num">Net%</th><th class="num">PF</th>
+          <th class="num">MaxDD%</th><th class="num">Годы+</th><th class="num">Long</th><th class="num">Short</th></tr></thead>
+        <tbody>
+          {% for row in research.alts.top %}
+          {% set b = row.best %}
+          <tr>
+            <td class="num">{{ loop.index }}</td>
+            <td><b>{{ row.base }}</b><div class="res-sub" style="margin:0">${{ "%.1f"|format(row.qvol_m) }}M</div></td>
+            <td>{{ "Лонг" if b.side == "long" else "Шорт" }} · {{ b.name }}</td>
+            <td class="num">{{ b.trades }}</td>
+            <td class="num">{{ "%.1f%%"|format(b.win) }}</td>
+            <td class="num {{ 'up' if b.net_pct > 0 else 'down' }}">{{ "%.2f%%"|format(b.net_pct) }}</td>
+            <td class="num">{{ "%.2f"|format(b.pf) }}</td>
+            <td class="num">{{ "%.2f%%"|format(b.maxdd_pct) }}</td>
+            <td class="num">{{ b.pos_years }}/{{ b.years }}</td>
+            <td class="num {{ 'up' if row.long_net and row.long_net > 0 else ('down' if row.long_net is not none else '') }}">{{ "%.1f%%"|format(row.long_net) if row.long_net is not none else "—" }}</td>
+            <td class="num {{ 'up' if row.short_net and row.short_net > 0 else ('down' if row.short_net is not none else '') }}">{{ "%.1f%%"|format(row.short_net) if row.short_net is not none else "—" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="res-sub">Net% — сумма доходностей сделок после комиссии 0.1% на вход и 0.1% на выход.
+      «Годы+» — сколько лет из проверенных дали положительный net. Колонки Long/Short показывают лучший
+      результат в каждой стороне; рейтинг отсортирован по score = net × устойчивость по годам × PF − штраф за DD.</p>
+    {% endif %}
+
+    <p class="res-sub">Исходные отчёты и порядок пересчёта: <code>research/dd2_data/</code>,
+      <code>research/README.md</code>. Не является инвестиционной рекомендацией.</p>
+    {% endif %}
+  </div>
+</section>

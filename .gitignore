@@ -16,3 +16,7 @@ scripts/data/
 .idea/
 .vscode/
 .DS_Store
+
+# Research bulk data
+research/dd2_data/prices/
+research/dd2_data/dd_windows*.csv
