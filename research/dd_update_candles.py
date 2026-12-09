@@ -85,7 +85,12 @@ async def fetch_daily(eid: str, symbol: str, since_ms: int, proxy: str | None) -
     cursor = since_ms
     try:
         while True:
-            batch = await ex.fetch_ohlcv(symbol, timeframe="1d", since=cursor, limit=1000)
+            try:
+                batch = await asyncio.wait_for(
+                    ex.fetch_ohlcv(symbol, timeframe="1d", since=cursor, limit=1000),
+                    timeout=30)
+            except Exception:
+                break
             if not batch:
                 break
             rows.extend(batch)
@@ -93,10 +98,11 @@ async def fetch_daily(eid: str, symbol: str, since_ms: int, proxy: str | None) -
             if len(batch) < 2 or last <= cursor or len(batch) < 1000:
                 break
             cursor = last + 86_400_000
-    except Exception:
-        pass
     finally:
-        await ex.close()
+        try:
+            await asyncio.wait_for(ex.close(), timeout=10)
+        except Exception:
+            pass
     return rows
 
 

@@ -1,4 +1,4 @@
-"""Фоновые пересчёты research v3 по запросу пользователя.
+"""Фоновые пересчёты research v3 и живого paper-сигнала по запросу пользователя.
 
 Модуль не импортирует research-скрипты: он только запускает существующий
 `scripts/refresh_research.py` отдельным процессом и хранит статус задачи в
@@ -36,8 +36,10 @@ def _validate(body: dict) -> tuple[str, float, float, int]:
     if not isinstance(body, dict):
         raise ValueError("ожидается JSON-объект")
     mode = str(body.get("mode", "today"))
-    if mode not in ("today", "full"):
-        raise ValueError("mode должен быть today или full")
+    if mode not in ("today", "full", "signal"):
+        raise ValueError("mode должен быть today, full или signal")
+    if mode == "signal":
+        return mode, 2.0, 1_000_000, 150
 
     def number(key: str, default, cast, lo, hi):
         try:
@@ -54,9 +56,19 @@ def _validate(body: dict) -> tuple[str, float, float, int]:
     return mode, goal, amount, horizon
 
 
-def _summary() -> dict:
+def _summary(mode: str) -> dict:
     """Компактный результат для панели после успешного пересчёта."""
-    from .research import snapshot
+    from .research import signal_snapshot, snapshot
+
+    if mode == "signal":
+        sig = signal_snapshot()
+        return {
+            "mode": "signal",
+            "as_of": sig.get("as_of", ""),
+            "signals": len(sig.get("signals") or []),
+            "candidates": len(sig.get("candidates") or []),
+            "freshness": (sig.get("freshness") or {}).get("status", ""),
+        }
 
     snap = snapshot()
     v3 = snap.get("v3", {})
@@ -75,7 +87,7 @@ def _summary() -> dict:
     }
 
 
-def _worker(job_id: str, cmd: list[str]) -> None:
+def _worker(job_id: str, cmd: list[str], mode: str) -> None:
     try:
         proc = subprocess.run(cmd, cwd=str(PROJECT_ROOT), capture_output=True,
                               text=True, timeout=_TIMEOUT_SEC)
@@ -86,7 +98,7 @@ def _worker(job_id: str, cmd: list[str]) -> None:
                 return
             job["log"] = out[-4000:]
             if proc.returncode == 0:
-                job["result"] = _summary()
+                job["result"] = _summary(mode)
                 job["status"] = "done"
             else:
                 job["status"] = "error"
@@ -127,10 +139,14 @@ def start(body: dict) -> str:
             oldest = min(JOBS, key=lambda k: JOBS[k]["started"])
             JOBS.pop(oldest, None)
 
-    cmd = [str(PY), str(SCRIPT), "--skip-candles", "--skip-micro",
-           "--skip-enrich", "--skip-core", "--v3-mode", mode,
-           "--goal", str(goal), "--amount", str(amount), "--horizon", str(horizon)]
-    thread = threading.Thread(target=_worker, args=(job_id, cmd),
+    if mode == "signal":
+        cmd = [str(PY), str(SCRIPT), "--signal-only", "--signal-update"]
+    else:
+        cmd = [str(PY), str(SCRIPT), "--skip-candles", "--skip-micro",
+               "--skip-enrich", "--skip-core", "--skip-alt-stats", "--skip-signal",
+               "--v3-mode", mode, "--goal", str(goal), "--amount", str(amount),
+               "--horizon", str(horizon)]
+    thread = threading.Thread(target=_worker, args=(job_id, cmd, mode),
                               daemon=True, name=f"research-{job_id}")
     thread.start()
     return job_id

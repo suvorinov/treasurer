@@ -1,0 +1,10 @@
+[Unit]
+Description=Treasurer research refresh check (hourly at :06 Europe/Moscow)
+
+[Timer]
+OnCalendar=*-*-* *:06:00 Europe/Moscow
+Persistent=true
+Unit=treasurer-daily.service
+
+[Install]
+WantedBy=timers.target

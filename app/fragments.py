@@ -12,6 +12,7 @@ from .config import CRYPTO_EXCHANGES, FEE_RATE, IIS_CAP, NDFL
 from .db import q
 from .market import spreads
 from .params import money, params, view_bonds, view_corp
+from .research import CRYPTO_LIVE_TAGS, crypto_live_snapshot
 from .seed import seed_bonds, seed_corp
 from .state import ST
 
@@ -84,6 +85,7 @@ async def render_corp(r: Request) -> str:
         return ('<div class="empty"><b>Ничего не найдено</b>'
                 '<span>Ослабьте фильтр ликвидности или увеличьте горизонт.</span></div>')
     body = []
+    high_yield = sum(1 for b in rows if b.ytm >= 50)
     for b in rows:
         d = b.discount
         tone = "t-gold" if d >= 25 else "t-amber" if d >= 12 else "t-cyan" if d >= 5 else "t-slate"
@@ -91,6 +93,9 @@ async def render_corp(r: Request) -> str:
         crown = '<span class="crown" title="Лидер по выбранной метрике">◆</span>' if b.secid == lead_id else ""
         soon = b.days_to_coupon <= 7
         kind = (b.bond_type or "Корп. облигация").replace("Облигация с ", "")
+        risk = (' title="Высокая доходность: distressed или амортизация; '
+                'ISS YTM может отличаться от простой формулы — проверьте график платежей"'
+                if b.ytm >= 50 else "")
         body.append(f"""
         <tr class="row" data-secid="{b.secid}" tabindex="0">
           <td class="c-chk"><input type="checkbox" class="chk" data-secid="{b.secid}" aria-label="Выбрать {escape(b.name)}"></td>
@@ -99,7 +104,7 @@ async def render_corp(r: Request) -> str:
             <div class="sub">{b.secid} · {escape(kind)}</div></td>
           <td class="num">{b.price:.2f}<span class="unit">%</span></td>
           <td class="num"><span class="pill {tone}">{'-' if d >= 0 else '+'}{abs(d):.1f}%</span></td>
-          <td class="num strong">{b.ytm:.2f}<span class="unit">%</span></td>
+          <td class="num strong"{risk}>{b.ytm:.2f}<span class="unit">%</span></td>
           <td class="num">{b.coupon_pct:.2f}<span class="unit">%</span></td>
           <td class="num {'soon' if soon else ''}">{b.days_to_coupon}<span class="unit">дн</span></td>
           <td class="num">{b.years:.1f}</td>
@@ -125,7 +130,8 @@ async def render_corp(r: Request) -> str:
       </table>
     </div>
     <div class="tbl-foot"><span>Показано <b>{len(rows)}</b> выпусков · горизонт {p['horizon']:g} лет · метрика <b>{p['metric']}</b></span>
-    <span class="src">{'Мосбиржа ISS · TQCB' if not ST.corp_error else 'Посевные данные (сеть недоступна)'}</span></div>"""
+    <span class="src">{'Мосбиржа ISS · TQCB' if not ST.corp_error else 'Посевные данные (сеть недоступна)'}</span>
+    {f'<span class="warn">YTM ≥ 50%: {high_yield} distressed/амортиз. — проверьте cash-flow</span>' if high_yield else ''}</div>"""
 
 
 @router.get("/frag/crypto", response_class=HTMLResponse)
@@ -180,6 +186,218 @@ async def render_crypto(r: Request) -> str:
     </div>
     <div class="tbl-foot"><span>Комиссия учтена дважды: {FEE_RATE*100:.2f}% × 2 · порог <b>{p['spread']:.2f}%</b></span>
     <span class="src">{'ccxt · ' + ', '.join(CRYPTO_EXCHANGES) if not ST.crypto_error else 'Посевные данные (биржи недоступны)'}</span></div>"""
+
+
+def _crl_cls(value) -> str:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return "flat"
+    return "up" if number > 0 else ("down" if number < 0 else "flat")
+
+
+def _crl_age(sec) -> str:
+    if sec is None:
+        return "—"
+    try:
+        sec = int(sec)
+    except (TypeError, ValueError):
+        return "—"
+    if sec >= 3600:
+        return f"{sec // 3600} ч {sec % 3600 // 60} мин"
+    if sec >= 60:
+        return f"{sec // 60} мин"
+    return f"{sec} сек"
+
+
+def crypto_live_fragment(snap: dict) -> str:
+    """HTML-содержимое live-радара; без побочных эффектов и сетевых вызовов."""
+    fresh = snap.get("freshness") or {}
+    status = str(fresh.get("status") or "missing")
+    fcls = {"ok": "ok", "stale": "stale", "error": "error"}.get(status, "")
+    warn = ""
+    if status != "ok":
+        error = str(fresh.get("error") or "")
+        built = str(snap.get("built_at") or "")
+        if status == "missing":
+            title = "Снимок live-радара ещё не опубликован."
+            hint = ("Запустите <code>scripts/crypto_live.py</code> или подключите "
+                    "cron-цикл <code>scripts/crypto_cron.sh</code>.")
+        elif status == "stale":
+            title = "Снимок live-радара устарел."
+            hint = (f"Последняя публикация {built[:16].replace('T', ' ') if built else '—'} UTC"
+                    f" · {_crl_age(fresh.get('age_sec'))} назад. Проверьте коллектор; "
+                    "показан последний успешный срез.")
+        elif status == "error":
+            title = "Ошибка обновления live-радара."
+            hint = "Показан последний успешный срез. Проверьте лог коллектора."
+        else:
+            title = "Статус свежести live-радара неизвестен."
+            hint = "В снимке нет корректного времени публикации."
+        error_html = f' <span class="dim">{escape(error)}</span>' if error else ""
+        warn = (f'<div class="fresh-warn{" error" if status == "error" else ""}">'
+                f'<b>{title}</b> {hint}{error_html}</div>')
+
+    summary = snap.get("summary") or {}
+    meta = snap.get("meta") or {}
+    filters = snap.get("filters") or {}
+    tag = str(filters.get("tag") or "")
+    total = int(snap.get("total") or 0)
+    shown = int(snap.get("shown") or 0)
+    as_of = str(snap.get("as_of") or "")
+    mode_label = str(snap.get("mode_label") or "—")
+    breadth = summary.get("breadth_s", "—")
+    median_1h = summary.get("median_1h_s", "—")
+    btc_1h = summary.get("btc_1h_s", "—")
+    best = summary.get("best_15m") if isinstance(summary.get("best_15m"), dict) else {}
+    worst = summary.get("worst_15m") if isinstance(summary.get("worst_15m"), dict) else {}
+
+    chips = [f'<button type="button" class="crl-chip {"on" if not tag else ""}" '
+             f'data-crl-tag="">Все <b>{total}</b></button>']
+    for key in snap.get("tag_order") or []:
+        label, cls, title = CRYPTO_LIVE_TAGS.get(key, (key, "t-slate", key))
+        count = int((snap.get("tag_counts") or {}).get(key, 0))
+        chips.append(
+            f'<button type="button" class="crl-chip {"on" if tag == key else ""}" '
+            f'data-crl-tag="{escape(key)}" title="{escape(title)}">'
+            f'{escape(label)} <b>{count}</b></button>')
+
+    sort = str(filters.get("sort") or "qvol_24h_m")
+    order = str(filters.get("order") or "desc")
+
+    def th(key: str, label: str, numeric: bool = True) -> str:
+        active = sort == key
+        arrow = ("▼" if order == "desc" else "▲") if active else ""
+        cls = " ".join(part for part in ("num" if numeric else "", "act" if active else "") if part)
+        return (f'<th class="{cls}" data-crl-sort="{key}" '
+                f'title="Сортировать: {escape(label)}">{escape(label)}'
+                f'{f"<i>{arrow}</i>" if arrow else ""}</th>')
+
+    body = []
+    for row in snap.get("rows") or []:
+        tags_html = "".join(
+            f'<span class="crl-tag {escape(str(tag_meta.get("cls") or "t-slate"))}" '
+            f'title="{escape(str(tag_meta.get("title") or ""))}">'
+            f'{escape(str(tag_meta.get("label") or ""))}</span>'
+            for tag_meta in (row.get("tags_meta") or []) if isinstance(tag_meta, dict))
+        body.append(f"""
+        <tr class="crl-row">
+          <td class="dim">{int(row.get('rank') or 0)}</td>
+          <td class="c-name"><div class="nm">{escape(str(row.get('base') or '—'))}</div>
+            <div class="sub">{escape(str(row.get('symbol') or ''))}</div></td>
+          <td class="num strong">{row.get('price_s', '—')}</td>
+          <td class="num {row.get('change_24h_cls', 'flat')}">{row.get('change_24h_s', '—')}</td>
+          <td class="num {row.get('ret_1m_cls', 'flat')}">{row.get('ret_1m_s', '—')}</td>
+          <td class="num {row.get('ret_5m_cls', 'flat')}">{row.get('ret_5m_s', '—')}</td>
+          <td class="num {row.get('ret_15m_cls', 'flat')}">{row.get('ret_15m_s', '—')}</td>
+          <td class="num {row.get('ret_1h_cls', 'flat')}">{row.get('ret_1h_s', '—')}</td>
+          <td class="num {row.get('rs_cls', 'flat')}">{row.get('rs_s', '—')}</td>
+          <td class="num">{row.get('qvol_s', '—')}</td>
+          <td class="num {row.get('vol_z_cls', 'flat')}">{row.get('vol_z_s', '—')}</td>
+          <td class="num dim">{row.get('vol_1h_s', '—')}</td>
+          <td class="num {row.get('spread_cls', 'flat')}">{row.get('spread_s', '—')}</td>
+          <td class="num {row.get('x_spread_cls', 'flat')}">{row.get('x_spread_s', '—')}</td>
+          <td class="num {row.get('funding_cls', 'flat')}">{row.get('funding_s', '—')}</td>
+          <td class="num {row.get('oi_cls', 'flat')}">{row.get('oi_s', '—')}</td>
+          <td><div class="crl-tags">{tags_html or '<span class="dim">—</span>'}</div></td>
+        </tr>""")
+
+    errors = meta.get("errors") if isinstance(meta.get("errors"), list) else []
+    err_note = ""
+    if errors:
+        head = "; ".join(escape(str(item)) for item in errors[:3])
+        more = f" · ещё {len(errors) - 3}" if len(errors) > 3 else ""
+        err_note = f'<div class="note warn">Часть запросов не удалась: {head}{more}</div>'
+    caveats = "".join(f"<li>{escape(item)}</li>" for item in (snap.get("caveats") or []))
+    secondary = str(snap.get("secondary") or "")
+    primary = str(snap.get("primary") or "")
+    source = " + ".join(part for part in (primary, secondary) if part) or "ccxt"
+    mode_cls = "up" if snap.get("mode") == "live" else "flat"
+    age_title = (f"Возраст снимка: {_crl_age(fresh.get('age_sec'))}"
+                 f" · TTL {fresh.get('ttl_sec', '—')} c")
+
+    return f"""
+    {warn}
+    <div class="crl-status" id="crl-status" data-shown="{shown}" data-total="{total}">
+      <span class="fresh {fcls}" id="crl-fresh" data-status="{status}" title="{escape(age_title)}">{escape(str(fresh.get('label') or status))}</span>
+      <span class="cnt">срез {escape(as_of[:19].replace('T', ' ') if as_of else '—')} UTC</span>
+      <span class="dim">режим <b class="{mode_cls}">{escape(mode_label)}</b> · {escape(source)}</span>
+      <span class="dim">бары: {int(meta.get('with_bars') or 0)}/{int(meta.get('selected') or total)} · деривативы: {int(meta.get('with_derivatives') or 0)}</span>
+    </div>
+
+    <div class="crl-chips">{''.join(chips)}</div>
+
+    <div class="crl-stats">
+      <div class="crl-stat"><span>Широта 24h</span>
+        <b class="{_crl_cls(summary.get('breadth_pct'))}">{escape(str(breadth))}</b>
+        <small>{int(summary.get('advancers') or 0)} ↑ / {int(summary.get('decliners') or 0)} ↓</small></div>
+      <div class="crl-stat"><span>Медиана 1h</span>
+        <b class="{_crl_cls(summary.get('median_1h_pct'))}">{escape(str(median_1h))}</b>
+        <small>BTC {escape(str(btc_1h))}</small></div>
+      <div class="crl-stat"><span>Объёмные всплески</span>
+        <b class="up">{int(summary.get('volume_spikes') or 0)}</b>
+        <small>BRK {int(summary.get('breakouts') or 0)} · DUMP {int(summary.get('dumps') or 0)}</small></div>
+      <div class="crl-stat"><span>Funding ≥ 30%</span>
+        <b class="flat">{int(summary.get('high_funding') or 0)}</b>
+        <small>OI-всплески {int(summary.get('oi_spikes') or 0)}</small></div>
+      <div class="crl-stat"><span>Лучший 15m</span>
+        <b class="up">{escape(str(best.get('base') or '—'))} {escape(str(best.get('value_s') or '—'))}</b>
+        <small>худший {escape(str(worst.get('base') or '—'))} {escape(str(worst.get('value_s') or '—'))}</small></div>
+    </div>
+
+    <div class="tbl-wrap crl-table-wrap">
+      <table class="tbl crl-table">
+        <thead><tr>
+          {th('rank', '#')}
+          <th>Монета</th>
+          {th('price', 'Цена')}
+          {th('change_24h_pct', '24h')}
+          {th('ret_1m_pct', '1m')}
+          {th('ret_5m_pct', '5m')}
+          {th('ret_15m_pct', '15m')}
+          {th('ret_1h_pct', '1h')}
+          {th('rs_btc_1h_pct', 'RS BTC')}
+          {th('qvol_24h_m', 'Оборот $M')}
+          {th('vol_z', 'Vol z')}
+          {th('vol_1h_pct', 'Vol 1h')}
+          {th('spread_bps', 'Спред bps')}
+          {th('x_spread_bps', 'X-spr bps')}
+          {th('funding_ann_pct', 'Funding ann')}
+          {th('oi_change_1h_pct', 'OI 1h')}
+          <th>Теги</th>
+        </tr></thead>
+        <tbody>{''.join(body) or f'<tr><td colspan="17" class="dim">Нет пар по текущему фильтру. Очистите поиск или тег.</td></tr>'}</tbody>
+      </table>
+    </div>
+    <div class="tbl-foot">
+      <span>Показано <b>{shown}</b> из <b>{total}</b> · сортировка <b>{escape(sort)}</b> {escape(order)} · TTL {int(fresh.get('ttl_sec') or 0)} c</span>
+      <span class="src">{escape(source)} · публичные данные · без ключей и ордеров</span>
+    </div>
+    {err_note}
+    <details class="crl-caveats">
+      <summary>Ограничения и методика</summary>
+      <ul>{caveats}</ul>
+    </details>"""
+
+
+def render_crypto_live(r: Request) -> str:
+    """Фрагмент live-радара: query-параметры фильтруют только опубликованный снимок."""
+    qp = r.query_params
+    snap = crypto_live_snapshot(
+        q=qp.get("q", ""),
+        sort=qp.get("sort", "qvol_24h_m"),
+        order=qp.get("order", "desc"),
+        tag=qp.get("tag", ""),
+        min_qvol=qp.get("min_qvol", 0.0),
+        limit=qp.get("limit", 60),
+    )
+    return crypto_live_fragment(snap)
+
+
+@router.get("/frag/crypto_live", response_class=HTMLResponse)
+async def render_crypto_live_frag(r: Request) -> str:
+    """HTML-фрагмент live-радара для polling с /crypto."""
+    return render_crypto_live(r)
 
 
 def _calc_html(r: Request, bonds: list, fallback: list) -> str:

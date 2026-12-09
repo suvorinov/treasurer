@@ -40,14 +40,19 @@ def make_exchange(eid: str, proxy: Optional[str]):
 
 
 async def fetch_ohlcv(eid: str, symbol: str, since_ms: int, proxy: Optional[str]) -> list:
-    """Дневные свечи с пагинацией."""
+    """Дневные свечи с пагинацией и жёстким таймаутом на запрос/закрытие."""
     ex = make_exchange(eid, proxy)
     if ex is None:
         return []
     rows, cursor = [], since_ms
     try:
         while True:
-            batch = await ex.fetch_ohlcv(symbol, timeframe="1d", since=cursor, limit=1000)
+            try:
+                batch = await asyncio.wait_for(
+                    ex.fetch_ohlcv(symbol, timeframe="1d", since=cursor, limit=1000),
+                    timeout=30)
+            except Exception:
+                break
             if not batch:
                 break
             rows.extend(batch)
@@ -57,10 +62,11 @@ async def fetch_ohlcv(eid: str, symbol: str, since_ms: int, proxy: Optional[str]
             cursor = last + 86_400_000
             if len(batch) < 1000:
                 break
-    except Exception:
-        pass
     finally:
-        await ex.close()
+        try:
+            await asyncio.wait_for(ex.close(), timeout=10)
+        except Exception:
+            pass
     return rows
 
 
@@ -94,11 +100,68 @@ async def cmd_symbols(args) -> dict:
     return out
 
 
+def _load_json(name: str) -> dict:
+    path = BASE / name
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _liquidity(rec: dict, days: int = 30) -> float:
+    """Средний qvol за последние дни по уже сохранённому ряду."""
+    path = PRICE_DIR / f"{rec.get('base')}.json"
+    if not path.is_file():
+        return 0.0
+    try:
+        series = json.loads(path.read_text(encoding="utf-8")).get("series", {})
+        keys = sorted(series)[-days:]
+        if not keys:
+            return 0.0
+        return sum(float(series[k].get("qvol", 0) or 0) for k in keys) / len(keys)
+    except Exception:
+        return 0.0
+
+
+def _update_universe(items: list[dict], symbols: dict, top: int) -> list[dict]:
+    """Топ по ликвидности + текущие кандидаты/план, чтобы не тянуть все 1200 монет."""
+    selected: list[dict] = []
+    seen: set[str] = set()
+
+    def add(rec: dict | None) -> None:
+        base = str((rec or {}).get("base") or "")
+        if base and base not in seen:
+            seen.add(base)
+            selected.append(rec)
+
+    for name, keys in (("dd_today.json", ("candidates", "watch")),
+                       ("dd_alts_actions.json", ("buy", "exit")),
+                       ("dd_alts_plan.json", ("candidates",))):
+        data = _load_json(name)
+        for key in keys:
+            rows = data.get(key)
+            if not isinstance(rows, list):
+                continue
+            for row in rows:
+                if isinstance(row, dict):
+                    add(symbols.get(str(row.get("base"))))
+
+    ranked = sorted(items, key=_liquidity, reverse=True)
+    for rec in ranked[:max(50, top * 2)]:
+        add(rec)
+    return selected
+
+
 async def cmd_prices(args, symbols: dict) -> None:
     """Загружает или докачивает дневные свечи."""
     items = list(symbols.values())
     if args.limit:
         items = items[:args.limit]
+    elif args.update and args.top:
+        items = _update_universe(items, symbols, args.top)
     default_since = int(datetime.fromisoformat(args.start).replace(tzinfo=timezone.utc).timestamp() * 1000)
     print(f"Активов к обработке: {len(items)} | режим {'докачка' if args.update else 'полная'}")
     ok = 0

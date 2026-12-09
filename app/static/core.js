@@ -5,6 +5,7 @@ const DEF={horizon:15,metric:'ytm',budget:100000,account:'iis',minturn:5,spread:
            mode:'ytm',rungs:0,interval:30,q:'',sort:'ytm',dir:'desc',watch:false};
 const IS_CORP=document.body.dataset.page==='corp';
 const IS_CRYPTO=document.body.dataset.page==='crypto';
+const IS_SIGNAL=document.body.dataset.page==='signal';
 const SETTINGS_KEY=IS_CORP?'kz.settings.corp':'kz.settings';
 function pageDef(){return Object.assign({},DEF,{horizon:IS_CORP?3:15});}
 let S=Object.assign({},pageDef(),JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}'));
@@ -49,10 +50,16 @@ function curveSource(){
 }
 function plausibleCurve(p){return p&&p.y>0&&p.y<=100&&p.x>0;}
 function autoCurveIds(){
+  const corp=curvePage()==='corp';
   const map=new Map(curveSource().filter(plausibleCurve).map(p=>[p.secid,p]));
-  const rows=$$(`${curveTable()} tbody tr.row[data-secid]`).filter(r=>map.has(r.dataset.secid));
+  // Для корпоратов авто-кривая не должна состоять из distressed-выпусков
+  // с YTM 50%+: они остаются в таблице и добавляются в кривую вручную.
+  const ok=p=>p&&(!corp||p.y<50);
+  const rows=$$(`${curveTable()} tbody tr.row[data-secid]`).filter(r=>ok(map.get(r.dataset.secid)));
   if(rows.length)return rows.slice(0,CURVE_TOP).map(r=>r.dataset.secid);
-  return [...map.values()].sort((a,b)=>b.y-a.y).slice(0,CURVE_TOP).map(p=>p.secid);
+  const pool=[...map.values()].filter(ok);
+  const fallback=pool.length?pool:[...map.values()];
+  return fallback.sort((a,b)=>b.y-a.y).slice(0,CURVE_TOP).map(p=>p.secid);
 }
 function activeCurveIds(){const c=cfgCurve();return c.custom?c.ids.slice():autoCurveIds();}
 function setCurveIds(ids,custom=true){const c=cfgCurve();c.ids=ids.map(String);c.custom=custom;saveCurve();}
@@ -92,15 +99,22 @@ function paintCorpTape(){
   setHtml('#tape-corp',(items.join('')+items.join(''))||'<span class="dim">загрузка котировок…</span>');
 }
 function applyCurveView(){
-  const src=curveSource();if(!src.length)return;
+  const src=curveSource(),isCorp=curvePage()==='corp';
+  if(!src.length){
+    // Кривая может быть пуста (например, до начала торгов), но список пар
+    // для spread-оповещений на /crypto должен заполняться всегда.
+    fillTargets(isCorp?{symbols:[]}:(LAST.ofz||{symbols:[]}),[]);
+    return;
+  }
   decorateCurveTable();
   const ids=activeCurveIds(),map=new Map(src.map(p=>[p.secid,p]));
   const pts=ids.map(id=>map.get(id)).filter(Boolean).sort((a,b)=>a.x-b.x);
   syncCurveTable(pts.map(p=>p.secid));
   paintCorpTape();
-  const c=cfgCurve(),isCorp=curvePage()==='corp';
+  const c=cfgCurve();
   drawCurve(pts,curveBox(),isCorp?'corp':'ofz');
-  setTxt(curveCount(),c.custom?`${pts.length} в кривой`:`топ-${pts.length}`);
+  setTxt(curveCount(),c.custom?`${pts.length} в кривой`
+    :`топ-${pts.length}${isCorp?' · YTM < 50%':''}`);
   const rb=$(isCorp?'#corp-curve-reset':'#curve-reset');if(rb)rb.classList.toggle('pri',c.custom);
   fillTargets(isCorp?{symbols:[]}:(LAST.ofz||{symbols:[]}),pts);
 }
@@ -203,7 +217,12 @@ function paint(st,corpSt){
       setTxt('#kpi-coupon-n',near.name); setTxt('#kpi-coupon-a',near.coupon.toFixed(2)+' ₽/шт'); }
   }
   let watch,names,alerts,feedEvents;
-  if(IS_CRYPTO){
+  if(IS_SIGNAL){
+    // Paper-сигнал: боковые панели строятся только по опубликованному сигнальному
+    // срезу. События /api/state здесь не показываем, чтобы не подмешивать ОФЗ.
+    renderSignalSide();
+    feedEvents=[];
+  }else if(IS_CRYPTO){
     // На странице крипты боковые панели не должны показывать выпуски ОФЗ:
     // список Observations строим по парам, для которых созданы spread-алерты.
     watch=cryptoWatch(st);
@@ -222,8 +241,16 @@ function paint(st,corpSt){
       return e.kind!=='alert'||/ОФЗ|SU\d/.test(m);});
     renderWatch(watch);
   }
-  renderAlerts(alerts,names); renderEvents(feedEvents);
+  if(!IS_SIGNAL){ renderAlerts(alerts,names); renderEvents(feedEvents); }
   /* лента */
+  if(IS_SIGNAL){
+    const sd=SIG.data||{};
+    const items=(sd.signals||[]).concat(sd.history||[]).slice(0,14).map(r=>{
+      const t=(r.validation&&r.validation.test)||{};
+      return `<span><i>${esc(r.base)} ${esc(r.tf)}</i><b class="${r.side==='long'?'up':'down'}">${esc(r.side)}</b> `+
+             `<span class="dim">${sigPct(t.exp_pct,1)} · ${esc(r.kind)}</span></span>`;});
+    setHtml('#tape',(items.join('')+items.join(''))||'<span class="dim">сигналов пока нет — смотрите кандидатов на /signal</span>');
+  }else{
   const B=st.best_spread;
   const items=st.curve.slice(0,14).map(c=>{
     const cls=c.y>=16.5?'up':c.y>=15.5?'flat':'down';
@@ -245,6 +272,7 @@ function paint(st,corpSt){
   /* новые события → звук/тост */
   const top=feedEvents[0];
   if(top&&top.id>lastEvent){ if(lastEvent){ toast(top.msg,top.level==='ok'?'ok':top.level==='warn'?'warn':'info'); chime(top.level);} lastEvent=top.id; }
+  }
 }
 function drawCurve(pts,boxId='#curve-box',scale='ofz'){
   const box=$(boxId); if(!box)return;
@@ -621,6 +649,530 @@ function bindForecast(){
     views.forEach(v=>{v.hidden=v.dataset.forecastView!==String(h);});
   };});
 }
+/* ================= альты: аналитика за 3 года ================= */
+const ALT={rows:[],total:0,limit:120,offset:0,view:'e',base:'',series:null,cache:{},geom:null};
+const ALT_KEY='kz.alt3y';
+function altPrefs(){try{return JSON.parse(localStorage.getItem(ALT_KEY)||'{}')||{};}catch(e){return{};}}
+function saveAltPrefs(p){localStorage.setItem(ALT_KEY,JSON.stringify(p));}
+function altNum(v,d=1){return v==null||v===''?'—':Number(v).toFixed(d);}
+function altPct(v,d=1){return v==null||v===''?'—':(Number(v)>0?'+':'')+Number(v).toFixed(d)+'%';}
+function altCls(v){return Number(v)>0?'up':(Number(v)<0?'down':'flat');}
+function altParams(extra){
+  const q=new URLSearchParams();
+  q.set('q',($('#as-q')||{}).value?$('#as-q').value.trim():'');
+  q.set('min_qvol',($('#as-minq')||{}).value||'0');
+  q.set('positive_only',!!($('#as-positive')&&$('#as-positive').checked));
+  q.set('liquid_only',!!($('#as-liquid')&&$('#as-liquid').checked));
+  q.set('sort',($('#as-sort')||{}).value||'qvol_avg_m');
+  const ob=$('#as-order'); q.set('order',ob?ob.dataset.order:'desc');
+  Object.entries(extra||{}).forEach(([k,v])=>q.set(k,String(v)));
+  return q.toString();
+}
+function altRow(r,i){
+  const cell=(v,d=1)=>`<td class="num ${altCls(v)}">${altPct(v,d)}</td>`;
+  const plain=v=>`<td class="num">${altNum(v,1)}</td>`;
+  return `<tr data-as-base="${esc(r.base)}" data-as-index="${i}" class="${r.base===ALT.base?'as-sel':''}">
+    <td><b>${esc(r.base)}</b>${r.enriched?' <span class="badge ok" title="Есть рыночные данные">◆</span>':''}</td>
+    ${cell(r.total_pct)} ${cell(r.cagr_pct)} ${cell(r.max_dd_pct)} ${cell(r.dd95_pct)}
+    ${plain(r.vol_ann_pct)} ${plain(r.vol30_pct)} ${plain(r.sharpe,2)} ${plain(r.calmar,2)}
+    ${cell(r.ret30_pct)} ${cell(r.ret90_pct)} ${cell(r.ret365_pct)}
+    ${plain(r.qvol_avg_m,2)} ${plain(r.qvol_last_m,2)} ${cell(r.qvol_trend_pct,0)}
+    ${plain(r.corr_btc,2)} ${plain(r.beta_btc,2)}
+    ${cell(r.ret_risk_on_pct,0)} ${cell(r.ret_risk_off_pct,0)} ${cell(r.from_hi_pct)}
+    ${plain(r.underwater_pct,0)}
+    <td class="num"><span class="${altCls(r.best_day_pct)}">${altPct(r.best_day_pct,0)}</span> /
+      <span class="${altCls(r.worst_day_pct)}">${altPct(r.worst_day_pct,0)}</span></td>
+    ${plain(r.pos_days_pct,0)}
+    <td><button type="button" class="btn xs gh" data-as-detail title="Рыночные данные и заметки">⋯</button></td>
+  </tr>`;
+}
+function altDetail(r){
+  const items=[
+    ['Биржа',r.exchange],['Дней в окне',r.days],['Цена',r.close],
+    ['Макс / мин 3 г.',altNum(r.hi3y,6)+' / '+altNum(r.lo3y,6)],
+    ['К SMA50',altPct(r.sma50_dev_pct)],
+    ['Рынок $M',altNum(r.mcap_m)+' / FDV '+altNum(r.fdv_m)],
+    ['FDV / mcap',altNum(r.fdv_mcap,2)],['В обращении',altPct(r.circ_ratio_pct,0)],
+    ['От ATH',altPct(r.ath_change_pct,0)],['Спред',altNum(r.spread_bps,2)+' bps'],
+    ['Слиппейдж $10k',altNum(r.slip10k_bps,2)+' bps'],
+    ['Funding',altPct(r.funding_ann_pct,2)+(r.funding_symbol?' · '+r.funding_symbol:'')],
+  ].map(([k,v])=>`<span>${esc(k)} <b>${esc(v==null?'—':v)}</b></span>`).join('');
+  const notes=Object.entries(r.manual||{}).map(([k,v])=>
+    `<span class="as-note"><b>${esc(k)}:</b> ${esc(v)}</span>`).join('');
+  return `<tr class="as-detail"><td colspan="24"><div class="as-detail-grid">${items}${notes}</div></td></tr>`;
+}
+async function altLoad(reset){
+  const body=$('#as-tbody'); if(!body)return;
+  if(reset){ALT.offset=0;body.innerHTML='';}
+  try{
+    const res=await fetch('/api/alt-stats?'+altParams({limit:ALT.limit,offset:ALT.offset}));
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const d=await res.json();
+    ALT.total=d.total||0;
+    const start=reset?0:ALT.rows.length;
+    ALT.rows=reset?(d.rows||[]):ALT.rows.concat(d.rows||[]);
+    body.insertAdjacentHTML('beforeend',(d.rows||[]).map((r,i)=>altRow(r,start+i)).join('')
+      ||'<tr><td colspan="24" style="padding:16px;color:var(--muted)">Ничего не найдено</td></tr>');
+    setTxt('#as-count',`Показано ${ALT.rows.length} из ${ALT.total} · срез ${d.as_of||'—'} · ${d.start||''}`);
+    const more=$('#as-more'); if(more)more.hidden=ALT.rows.length>=ALT.total;
+    const csv=$('#as-csv'); if(csv)csv.href='/api/alt-stats.csv?'+altParams({});
+    $$('#as-tbody tr[data-as-base]').forEach(tr=>tr.classList.toggle('as-sel',tr.dataset.asBase===ALT.base));
+  }catch(e){
+    setTxt('#as-count','Ошибка загрузки: '+e.message);
+  }
+}
+function altDraw(){
+  const box=$('#as-chart-svg'); if(!box)return;
+  const pts=(ALT.series&&ALT.series.points)||[];
+  if(!pts.length){box.innerHTML='<text x="480" y="150" text-anchor="middle" font-size="13" fill="currentColor">Нет недельных рядов</text>';return;}
+  const key={e:'e',dd:'dd',v:'v'}[ALT.view]||'e';
+  const W=960,H=300,pl=62,pr=16,pt=18,pb=36;
+  const vals=pts.map(p=>Number(p[key])||0);
+  let lo=Math.min(...vals),hi=Math.max(...vals);
+  if(key==='e'){lo=Math.min(lo,100);hi=Math.max(hi,100);}
+  if(key==='dd'){hi=Math.max(hi,0);}
+  if(key==='v'){lo=Math.min(lo,0);}
+  const pad=(hi-lo)*.08||1; lo-=pad; hi+=pad;
+  const X=i=>pl+(W-pl-pr)*(pts.length===1?0:i/(pts.length-1));
+  const Y=v=>pt+(H-pt-pb)*(1-(v-lo)/(hi-lo));
+  let grid='';
+  for(let t=0;t<=4;t++){
+    const v=lo+(hi-lo)*t/4, y=Y(v);
+    grid+=`<line x1="${pl}" y1="${y.toFixed(1)}" x2="${W-pr}" y2="${y.toFixed(1)}" stroke="currentColor" opacity=".09"/>`+
+      `<text x="${pl-9}" y="${(y+4).toFixed(1)}" text-anchor="end" font-size="11" fill="currentColor" opacity=".65" font-family="monospace">${v.toFixed(0)}%</text>`;
+  }
+  for(let t=0;t<=4;t++){
+    const i=Math.round((pts.length-1)*t/4), x=X(i);
+    grid+=`<line x1="${x.toFixed(1)}" y1="${pt}" x2="${x.toFixed(1)}" y2="${H-pb}" stroke="currentColor" opacity=".05"/>`+
+      `<text x="${x.toFixed(1)}" y="${H-pb+21}" text-anchor="middle" font-size="10.5" fill="currentColor" opacity=".6" font-family="monospace">${esc(pts[i].d.slice(0,7))}</text>`;
+  }
+  const d=pts.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(Number(p[key])||0).toFixed(1)}`).join(' ');
+  const baseY=key==='dd'?Y(0):H-pb;
+  const area=`${d} L${X(pts.length-1).toFixed(1)},${baseY.toFixed(1)} L${X(0).toFixed(1)},${baseY.toFixed(1)} Z`;
+  const color=key==='e'?'var(--cyan)':(key==='dd'?'var(--magenta)':'var(--gold)');
+  box.innerHTML=`<g style="color:var(--text)">${grid}</g>`+
+    `<path d="${area}" fill="${color}" opacity=".13"/>`+
+    `<path d="${d}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>`+
+    `<line id="as-cross" y1="${pt}" y2="${H-pb}" stroke="${color}" opacity="0"/>`+
+    `<circle id="as-dot" r="4" fill="${color}" stroke="var(--ink-800)" stroke-width="2" opacity="0"/>`;
+  ALT.geom={pts,key,X,Y,W,H,pl,pr};
+  const skel=$('#as-chart-skel'); if(skel)skel.hidden=true;
+  setTxt('#as-chart-cap',(ALT.series.base||'—')+' · '+(ALT.series.start||'')+' … '+(ALT.series.as_of||'')+
+    ' · '+pts.length+' точек');
+}
+function altHover(ev){
+  const g=ALT.geom,box=$('#as-chart-svg'),tip=$('#as-hover');
+  if(!g||!box||!tip)return;
+  const rect=box.getBoundingClientRect();
+  if(!rect.width)return;
+  const x=(ev.clientX-rect.left)/rect.width*g.W;
+  if(x<g.pl||x>g.W-g.pr){tip.hidden=true;return;}
+  const i=Math.max(0,Math.min(g.pts.length-1,Math.round((x-g.pl)/(g.W-g.pl-g.pr)*(g.pts.length-1))));
+  const p=g.pts[i],px=g.X(i),py=g.Y(Number(p[g.key])||0);
+  const cross=$('#as-cross'),dot=$('#as-dot');
+  if(cross){cross.setAttribute('x1',px);cross.setAttribute('x2',px);cross.setAttribute('opacity','.45');}
+  if(dot){dot.setAttribute('cx',px);dot.setAttribute('cy',py);dot.setAttribute('opacity','1');}
+  const labels={e:'К старту',dd:'Просадка',v:'Vol30'};
+  tip.innerHTML=`<b>${esc(p.d)}</b> · ${labels[g.key]||''} <b>${altPct(p[g.key])}</b>`;
+  tip.hidden=false;
+  const host=$('#as-chart').getBoundingClientRect();
+  tip.style.left=Math.min(host.width-190,Math.max(4,ev.clientX-host.left+12))+'px';
+  tip.style.top=Math.max(4,ev.clientY-host.top-42)+'px';
+}
+async function altSelect(base){
+  base=String(base||'').trim().toUpperCase(); if(!base)return;
+  ALT.base=base; setVal('#as-base',base);
+  $$('#as-quick button').forEach(b=>b.classList.toggle('on',b.dataset.asBase===base));
+  $$('#as-tbody tr[data-as-base]').forEach(tr=>tr.classList.toggle('as-sel',tr.dataset.asBase===base));
+  const p=altPrefs();p.base=base;saveAltPrefs(p);
+  setTxt('#as-chart-cap',base+' · загрузка…');
+  try{
+    if(!ALT.cache[base]){
+      const res=await fetch('/api/alt-stats/series/'+encodeURIComponent(base));
+      if(!res.ok)throw new Error('нет данных');
+      ALT.cache[base]=await res.json();
+    }
+    ALT.series=ALT.cache[base];
+    altDraw();
+  }catch(e){
+    ALT.series=null;ALT.geom=null;
+    const box=$('#as-chart-svg');
+    if(box)box.innerHTML='<text x="480" y="150" text-anchor="middle" font-size="13" fill="currentColor">Нет недельных рядов для '+esc(base)+'</text>';
+    setTxt('#as-chart-cap',base+' · нет данных');
+  }
+}
+function altSetView(view){
+  ALT.view=view;
+  $$('#as-chart-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.asView===view));
+  const p=altPrefs();p.view=view;saveAltPrefs(p);
+  altDraw();
+}
+function bindAltStats(){
+  if(!$('#as-table'))return;
+  const prefs=altPrefs();
+  if(prefs.view&&['e','dd','v'].includes(prefs.view))ALT.view=prefs.view;
+  $$('#as-chart-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.asView===ALT.view));
+  let deb=null;
+  const reload=()=>{clearTimeout(deb);deb=setTimeout(()=>altLoad(true),220);};
+  on('#as-q','input',reload);
+  on('#as-minq','change',reload);
+  on('#as-positive','change',reload);
+  on('#as-liquid','change',reload);
+  on('#as-sort','change',()=>altLoad(true));
+  on('#as-order','click',()=>{
+    const b=$('#as-order'),next=b.dataset.order==='desc'?'asc':'desc';
+    b.dataset.order=next;b.textContent=next==='desc'?'↓ убыв.':'↑ возр.';
+    altLoad(true);
+  });
+  on('#as-apply','click',()=>altLoad(true));
+  on('#as-more','click',()=>{ALT.offset+=ALT.limit;altLoad(false);});
+  $$('#as-table thead th[data-as-sort]').forEach(th=>th.addEventListener('click',()=>{
+    setVal('#as-sort',th.dataset.asSort);altLoad(true);
+  }));
+  const body=$('#as-tbody');
+  body.addEventListener('click',e=>{
+    const det=e.target.closest('[data-as-detail]');
+    if(det){
+      e.stopPropagation();
+      const tr=det.closest('tr'),next=tr.nextElementSibling;
+      if(next&&next.classList.contains('as-detail')){next.remove();return;}
+      const r=ALT.rows[Number(tr.dataset.asIndex)];
+      if(r)tr.insertAdjacentHTML('afterend',altDetail(r));
+      return;
+    }
+    const tr=e.target.closest('tr[data-as-base]');
+    if(tr)altSelect(tr.dataset.asBase);
+  });
+  on('#as-base','change',e=>altSelect(e.target.value));
+  $$('#as-quick button').forEach(b=>b.addEventListener('click',()=>altSelect(b.dataset.asBase)));
+  $$('#as-chart-tabs button').forEach(b=>b.addEventListener('click',()=>altSetView(b.dataset.asView)));
+  $('#as-chart-svg').addEventListener('mousemove',altHover);
+  $('#as-chart-svg').addEventListener('mouseleave',()=>{
+    const tip=$('#as-hover');if(tip)tip.hidden=true;
+    const c=$('#as-cross'),d=$('#as-dot');if(c)c.setAttribute('opacity','0');if(d)d.setAttribute('opacity','0');
+  });
+  altLoad(true);
+  altSelect($('#as-base').value||prefs.base||'AAVE');
+}
+/* ================= живой paper-сигнал ================= */
+const SIG={data:null,job:null};
+const SIG_SEEN='kz.signal.seen';
+function sigPrice(v){const n=Number(v)||0;return n>=100?n.toFixed(2):n>=1?n.toFixed(4):n.toPrecision(4);}
+function sigPct(v,d=2){return v==null?'—':(Number(v)>0?'+':'')+Number(v).toFixed(d)+'%';}
+function sigTest(r){return (r.validation&&r.validation.test)||{};}
+function sigTime(value){
+  const s=String(value||'');
+  return s?s.slice(5,16).replace('T',' '):'—';
+}
+function sigSideLabel(side){return side==='long'?'LONG':'SHORT';}
+/* Боковые панели /signal: только опубликованный paper-срез, без ОФЗ и формы алертов. */
+function renderSignalSide(error){
+  const wl=$('#wl'),al=$('#al'),ev=$('#ev');
+  if(!wl&&!al&&!ev)return;
+  const d=SIG.data;
+  if(!d){
+    const title=error?'Сигнальный срез не загружен':'Загрузка сигнала…';
+    const sub=error?esc(error):'Читаю опубликованный paper-срез.';
+    if(wl)wl.innerHTML=`<div class="empty"><b>${title}</b><span>${sub}</span></div>`;
+    if(al)al.innerHTML='<div class="empty"><b>Оповещений пока нет</b><span>Журнал появится после загрузки среза.</span></div>';
+    if(ev)ev.innerHTML='<div class="empty"><b>Лента пуста</b><span>Проверка гипотез ещё не загружена.</span></div>';
+    return;
+  }
+  const signals=(d.signals||[]).filter(r=>r&&typeof r==='object');
+  const candidates=(d.candidates||[]).filter(r=>r&&typeof r==='object');
+  const history=(d.history||[]).filter(r=>r&&typeof r==='object');
+  const stats=d.stats||{};
+  if(wl){
+    wl.innerHTML=signals.length?signals.slice(0,10).map(r=>{
+      const t=sigTest(r);
+      return `<div class="wl-item side-sig">
+        <span class="grip ${r.side==='long'?'up':'down'}">${r.side==='long'?'▲':'▼'}</span>
+        <div><div class="wl-n">${esc(r.base)} <span class="${r.side==='long'?'up':'down'}">${esc(r.side)}</span></div>
+          <div class="wl-m">${esc(r.tf)} · ${esc(r.kind)} · держим ${esc(r.hold_minutes||'—')} мин</div></div>
+        <div style="text-align:right"><div class="wl-v ${altCls(t.exp_pct)}">${sigPct(t.exp_pct,2)}</div>
+          <div class="wl-m">тест · ${esc(t.trades||0)} сделок</div></div>
+      </div>`;}).join('')
+      : '<div class="empty"><b>Активных сигналов нет</b><span>Триггеры не прошли train/test, placebo или паузу после прошлого сигнала.</span></div>';
+  }
+  if(al){
+    const rows=history.slice(0,10).map(r=>{
+      const t=sigTest(r);
+      return `<div class="al-item side-alert">
+        <span class="k ${r.side==='long'?'long':'short'}">${sigSideLabel(r.side)}</span>
+        <span class="txt" title="${esc(r.base)} ${esc(r.tf)} ${esc(r.kind)}"><b>${esc(r.base)}</b> ${esc(r.tf)} · ${esc(r.kind)} · ${sigPct(t.exp_pct,2)}</span>
+        <span class="ev-t">${esc(sigTime(r.bar_at))}</span></div>`;}).join('');
+    const summary=history.length
+      ?`<div class="al-item side-alert-sum"><span class="k">paper</span><span class="txt">${esc(stats.signals||0)} активн. · ${esc(stats.candidates||0)} кандидатов · срез ${esc(sigTime(d.as_of))}</span></div>`
+      :'';
+    al.innerHTML=summary+(rows||'<div class="empty"><b>Оповещений пока нет</b><span>Они появятся после первого подтверждённого сигнала.</span></div>');
+  }
+  if(ev){
+    const events=[];
+    signals.forEach(r=>events.push({...r,_event:'signal'}));
+    candidates.forEach(r=>events.push({...r,_event:'candidate'}));
+    events.sort((a,b)=>String(b.bar_at||'').localeCompare(String(a.bar_at||'')));
+    const rows=events.slice(0,16).map(r=>r._event==='signal'
+      ?`<div class="ev-item ok"><span class="ev-t">${esc(sigTime(r.bar_at))}</span>
+        <span class="ev-m"><b>${esc(r.base)}</b> ${esc(r.tf)} · сигнал ${esc(r.side)} ${esc(r.kind)} · тест ${sigPct(sigTest(r).exp_pct,2)}</span></div>`
+      :`<div class="ev-item info"><span class="ev-t">${esc(sigTime(r.bar_at))}</span>
+        <span class="ev-m"><b>${esc(r.base)}</b> ${esc(r.tf)} · кандидат ${esc(r.side)} ${esc(r.kind)} — ${esc(r.reject||'не прошёл проверку')}</span></div>`).join('');
+    const head=`<div class="ev-item info"><span class="ev-t">${esc(sigTime(d.built_at))}</span>
+      <span class="ev-m">срез проверен: ${esc(stats.checked||0)} гипотез · ${esc(stats.signals||0)} сигналов · ${esc(stats.candidates||0)} кандидатов</span></div>`;
+    ev.innerHTML=head+(rows||'<div class="empty"><b>Кандидатов нет</b><span>В этом срезе триггеры не сработали.</span></div>');
+  }
+}
+function sigPass(row){
+  const tf=$('#sig-tf'),kind=$('#sig-kind'),side=$('#sig-side'),only=$('#sig-only-passed');
+  if(tf&&tf.value&&row.tf!==tf.value)return false;
+  if(kind&&kind.value&&row.kind!==kind.value)return false;
+  if(side&&side.value&&row.side!==side.value)return false;
+  if(only&&only.checked&&!(row.validation&&row.validation.passed))return false;
+  return true;
+}
+function sigRender(){
+  const d=SIG.data;if(!d)return;
+  const fr=d.freshness||{};
+  const st=fr.status||'unknown';
+  const badge=$('#sig-fresh');
+  if(badge){badge.className='fresh '+(st==='ok'?'ok':st==='stale'?'stale':st==='error'?'error':'');
+    badge.dataset.status=st;
+    badge.title=fr.error||(fr.age_sec!=null?'Возраст среза: '+Math.round(fr.age_sec/60)+' мин':'Статус свежести paper-сигнала');
+    badge.textContent=st==='ok'?'актуально':st==='stale'?'устарело':st==='error'?'ошибка обновления':'нет среза';}
+  const warn=$('#sig-fresh-warn');
+  if(warn)warn.hidden=(st==='ok');
+  setTxt('#sig-asof','срез '+(d.as_of||'—'));
+  setTxt('#sig-kpi-signals',(d.stats||{}).signals||0);
+  setTxt('#sig-kpi-candidates',(d.stats||{}).candidates||0);
+  setTxt('#sig-kpi-checked',(d.stats||{}).checked||0);
+  const cost=((d.params||{}).cost_rt_pct||{})['15m'];
+  setTxt('#sig-kpi-cost',cost==null?'—':Number(cost).toFixed(3)+'%');
+
+  const cur=(d.signals||[]).filter(sigPass).map(r=>{
+    const t=sigTest(r),v=r.validation||{};
+    return `<tr><td><b>${esc(r.base)}</b><span class="dim"> · ${esc(r.symbol||'')}</span></td>`+
+      `<td>${esc(r.tf)}</td><td>${esc(r.kind)}</td>`+
+      `<td class="${r.side==='long'?'up':'down'}">${esc(r.side)}</td>`+
+      `<td class="num">${sigPrice(r.entry)}</td><td class="num">${esc(r.hold_minutes)} мин</td>`+
+      `<td class="num">${Number(r.cost_pct||0).toFixed(3)}%</td>`+
+      `<td class="num ${altCls(t.exp_pct)}">${sigPct(t.exp_pct)}</td>`+
+      `<td class="num dim">${sigPct(v.placebo_p95_pct)}</td>`+
+      `<td class="num ${altCls((v.train||{}).exp_pct)}">${sigPct((v.train||{}).exp_pct)}</td>`+
+      `<td class="num">${t.trades||0}</td><td class="dim">${esc(r.bar_at||'')}</td>`+
+      `<td><span class="badge ok">${esc(r.status||'paper')}</span></td></tr>`;
+  }).join('');
+  setHtml('#sig-current-body',cur||'<tr><td colspan="13" class="dim">Активных сигналов нет: триггеры не сработали или не прошли проверку</td></tr>');
+
+  const cand=(d.candidates||[]).filter(r=>{
+    const tf=$('#sig-tf'),kind=$('#sig-kind'),side=$('#sig-side');
+    if(tf&&tf.value&&r.tf!==tf.value)return false;
+    if(kind&&kind.value&&r.kind!==kind.value)return false;
+    if(side&&side.value&&r.side!==side.value)return false;
+    return true;
+  }).map(r=>`<tr><td><b>${esc(r.base)}</b></td><td>${esc(r.tf)}</td><td>${esc(r.kind)}</td>`+
+    `<td class="${r.side==='long'?'up':'down'}">${esc(r.side)}</td>`+
+    `<td class="num">${sigPrice(r.entry)}</td>`+
+    `<td class="num ${altCls(sigTest(r).exp_pct)}">${sigPct(sigTest(r).exp_pct)}</td>`+
+    `<td>${esc(r.reject||'—')}</td><td class="dim">${esc(r.bar_at||'')}</td></tr>`).join('');
+  setHtml('#sig-candidates-body',cand||'<tr><td colspan="8" class="dim">Кандидатов нет</td></tr>');
+
+  const hist=(d.history||[]).map(r=>`<tr><td><b>${esc(r.base)}</b></td><td>${esc(r.tf)}</td>`+
+    `<td>${esc(r.kind)}</td><td class="${r.side==='long'?'up':'down'}">${esc(r.side)}</td>`+
+    `<td class="num">${sigPrice(r.entry)}</td>`+
+    `<td class="num ${altCls(sigTest(r).exp_pct)}">${sigPct(sigTest(r).exp_pct)}</td>`+
+    `<td class="dim">${esc(r.bar_at||'')}</td><td>${esc(r.status||'paper')}</td></tr>`).join('');
+  setHtml('#sig-history-body',hist||'<tr><td colspan="8" class="dim">История пуста — дождитесь первого Signals-среза</td></tr>');
+  sigLedger(d);
+}
+function sigLedger(d){
+  const lg=d.ledger||{},s=lg.summary||{},w=lg.windows||{},p=lg.placebo||{};
+  const avail=!!lg.available;
+  const w7=w['7d']||{},w30=w['30d']||{},all=w.all||{};
+  const kpi=(id,v)=>{const el=$(id);if(el){el.textContent=avail?sigPct(v,2):'—';el.className='k-v '+(avail?altCls(v):'flat');}};
+  kpi('#sig-lg-7d',w7.sum_net_pct);kpi('#sig-lg-30d',w30.sum_net_pct);
+  kpi('#sig-lg-hit',null);kpi('#sig-lg-avg',all.avg_net_pct);
+  const hit=$('#sig-lg-hit');
+  if(hit){hit.textContent=avail?Number(all.hit_pct||0).toFixed(1)+'%':'—';hit.className='k-v '+(avail?altCls(all.hit_pct):'flat');}
+  setTxt('#sig-lg-7d-n',(w7.trades||0)+' сделок');
+  setTxt('#sig-lg-30d-n',(w30.trades||0)+' сделок');
+  setTxt('#sig-lg-winloss',(all.wins||0)+' / '+(all.losses||0));
+  setTxt('#sig-lg-counts',(s.closed||0)+' закрыто · '+(s.open||0)+' открыто');
+  const pf=v=>v==null?'—':Number(v).toFixed(2);
+  const win=[['7d','7 дней'],['30d','30 дней'],['all','Всё время']].map(([k,label])=>{
+    const x=w[k]||{};
+    return `<tr><td>${label}</td><td class="num">${x.trades||0}</td>`+
+      `<td class="num">${Number(x.hit_pct||0).toFixed(1)}%</td>`+
+      `<td class="num ${altCls(x.avg_net_pct)}">${sigPct(x.avg_net_pct)}</td>`+
+      `<td class="num ${altCls(x.sum_net_pct)}">${sigPct(x.sum_net_pct)}</td>`+
+      `<td class="num">${pf(x.profit_factor)}</td></tr>`;
+  }).join('');
+  setHtml('#sig-ledger-windows-body',win);
+  const rows=[...(lg.closed||[]),...(lg.open||[])];
+  const body=rows.map(r=>{
+    const closed=r.status==='closed';
+    const exitCell=closed?(r.exit==null?'—':sigPrice(r.exit))
+      :(r.mark_price==null?'—':`<span class="dim" title="текущая цена до горизонта">${sigPrice(r.mark_price)}</span>`);
+    const netVal=closed?r.net_pct:r.mark_net_pct;
+    const netCell=closed?sigPct(r.net_pct)
+      :(r.mark_net_pct==null?'—':`<span class="dim" title="mark-to-market, не реализовано">${sigPct(r.mark_net_pct)}</span>`);
+    return `<tr><td><b>${esc(r.base||'—')}</b></td><td>${esc(r.tf||'—')}</td>`+
+      `<td>${esc(r.kind||'—')}</td><td class="${r.side==='long'?'up':'down'}">${esc(r.side||'—')}</td>`+
+      `<td class="num">${sigPrice(r.entry)}</td>`+
+      `<td class="num">${exitCell}</td>`+
+      `<td class="num ${altCls(r.gross_pct)}">${sigPct(r.gross_pct)}</td>`+
+      `<td class="num ${altCls(netVal)}">${netCell}</td>`+
+      `<td class="num ${altCls(r.mfe_pct)}">${sigPct(r.mfe_pct)}</td>`+
+      `<td class="num ${altCls(r.mae_pct)}">${sigPct(r.mae_pct)}</td>`+
+      `<td class="num">${r.bars_held||0}</td>`+
+      `<td>${closed?`<span class="badge ${Number(r.net_pct)>0?'ok':'danger'}">closed</span>`
+        :`<span class="badge">open · осталось ${r.remaining_bars||0}</span>`}</td>`+
+      `<td class="dim">${esc((r.exit_at||'—').slice(5,16).replace('T',' '))}</td></tr>`;
+  }).join('');
+  setHtml('#sig-ledger-body',body||'<tr><td colspan="13" class="dim">Ledger ещё не собран: обновите сигнал, чтобы рассчитать исходы после горизонта.</td></tr>');
+  let note;
+  if(!avail)note='Ledger ещё не собран: обновите сигнал.';
+  else if(p.p95_pct==null)note=`Placebo: ${p.note||'мало закрытых сделок для сравнения'}. Equity ${Number(s.equity_end==null?100:s.equity_end).toFixed(2)} · max DD ${Number(s.max_dd_pct||0).toFixed(2)}% · средний MFE ${sigPct(s.avg_mfe_pct)} · средний MAE ${sigPct(s.avg_mae_pct)}.`;
+  else note=`Placebo (${p.draws||0} прогонов, случайные знаки на тех же движениях): p95 ${sigPct(p.p95_pct)} · факт ${sigPct(p.actual_pct)} · перцентиль ${p.percentile==null?'—':p.percentile}. Equity ${Number(s.equity_end==null?100:s.equity_end).toFixed(2)} · max DD ${Number(s.max_dd_pct||0).toFixed(2)}% · средний MFE ${sigPct(s.avg_mfe_pct)} · средний MAE ${sigPct(s.avg_mae_pct)}.`;
+  setTxt('#sig-ledger-placebo',note);
+}
+function sigNotify(signals){
+  let seen=null;
+  try{seen=JSON.parse(localStorage.getItem(SIG_SEEN)||'null');}catch(e){}
+  const first=!Array.isArray(seen);
+  seen=first?[]:seen;
+  const fresh=(signals||[]).filter(r=>!seen.includes(r.id));
+  if(!first&&fresh.length){
+    fresh.slice(0,4).forEach(r=>toast(`СИГНАЛ ${r.base} ${String(r.side).toUpperCase()} · ${r.tf} · ${r.kind}`,'ok'));
+    chime('warn');
+  }
+  localStorage.setItem(SIG_SEEN,JSON.stringify((signals||[]).map(r=>r.id).concat(seen).slice(0,120)));
+}
+async function sigLoad(){
+  try{
+    const res=await fetch('/api/signal');
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    SIG.data=await res.json();
+    sigRender();
+    renderSignalSide();
+    sigNotify(SIG.data.signals||[]);
+  }catch(e){
+    const job=$('#sig-job');if(job){job.className='sig-job err';job.textContent='Ошибка загрузки: '+e.message;}
+    renderSignalSide(e.message);
+  }
+}
+function sigPollJob(){
+  const id=SIG.job;if(!id)return;
+  const iv=setInterval(async()=>{
+    try{
+      const d=await (await fetch('/api/research/job/'+encodeURIComponent(id))).json();
+      if(d.status==='running')return;
+      clearInterval(iv);SIG.job=null;
+      const b=$('#sig-run');if(b)b.disabled=false;
+      const job=$('#sig-job');
+      if(d.status==='done'){
+        if(job){job.className='sig-job ok';job.textContent='обновлено · '+((d.result||{}).as_of||'');}
+        sigLoad();
+      }else if(job){job.className='sig-job err';job.textContent='ошибка: '+(d.error||'пересчёт');}
+    }catch(e){
+      clearInterval(iv);SIG.job=null;
+      const b=$('#sig-run');if(b)b.disabled=false;
+      setTxt('#sig-job','Ошибка опроса задачи: '+e.message);
+    }
+  },2000);
+}
+async function sigRun(){
+  const b=$('#sig-run');if(b)b.disabled=true;
+  const job=$('#sig-job');if(job){job.className='sig-job running';job.textContent='пересчёт сигнала…';}
+  try{
+    const res=await fetch('/api/signal/run',{method:'POST'});
+    const d=await res.json();
+    if(!res.ok)throw new Error(d.error||'HTTP '+res.status);
+    SIG.job=d.job;sigPollJob();
+  }catch(e){
+    if(b)b.disabled=false;
+    if(job){job.className='sig-job err';job.textContent='Ошибка: '+e.message;}
+  }
+}
+function bindSignal(){
+  if(!$('#sig-current'))return;
+  on('#sig-tf','change',sigRender);
+  on('#sig-kind','change',sigRender);
+  on('#sig-side','change',sigRender);
+  on('#sig-only-passed','change',sigRender);
+  on('#sig-run','click',sigRun);
+  sigLoad();
+  setInterval(sigLoad,60000);
+}
+/* ================= live-радар альтов ================= */
+const CRL={root:null,q:'',tag:'',sort:'qvol_24h_m',order:'desc',min:0,limit:60,
+           timer:null,busy:false,lastError:''};
+function crlInitState(){
+  const root=$('#crypto-live'); if(!root)return false;
+  CRL.q=root.dataset.q||'';
+  CRL.tag=root.dataset.tag||'';
+  CRL.sort=root.dataset.sort||'qvol_24h_m';
+  CRL.order=root.dataset.order||'desc';
+  CRL.min=Number(root.dataset.minQvol||0)||0;
+  CRL.limit=Number(root.dataset.limit||60)||60;
+  return true;
+}
+function crlUrl(){
+  const p=new URLSearchParams({q:CRL.q,tag:CRL.tag,sort:CRL.sort,order:CRL.order,
+    min_qvol:String(CRL.min),limit:String(CRL.limit)});
+  return '/frag/crypto_live?'+p.toString();
+}
+async function crlLoad(){
+  if(!CRL.root||CRL.busy||paused||document.hidden)return;
+  CRL.busy=true;
+  const box=$('#crypto-live-box');
+  const wrap=box?box.querySelector('.crl-table-wrap'):null;
+  const scrollTop=wrap?wrap.scrollTop:0, scrollLeft=wrap?wrap.scrollLeft:0;
+  try{
+    const r=await fetch(crlUrl(),{cache:'no-store'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    if(!box)return;
+    box.innerHTML=await r.text();
+    const nw=box.querySelector('.crl-table-wrap');
+    if(nw){nw.scrollTop=scrollTop;nw.scrollLeft=scrollLeft;}
+    const st=$('#crl-status');
+    if(st)setTxt('#crl-cnt',(st.dataset.shown||'0')+' / '+(st.dataset.total||'0')+' пар');
+    CRL.lastError='';
+  }catch(e){
+    // Не спамим тостом на каждом цикле: только при смене ошибки.
+    if(CRL.lastError!==e.message){CRL.lastError=e.message;toast('Радар: '+e.message,'err');}
+  }finally{CRL.busy=false;}
+}
+function bindCryptoLive(){
+  if(!crlInitState())return;
+  CRL.root=$('#crypto-live');
+  const q=$('#crl-q');
+  if(q){
+    let t=null;
+    q.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{CRL.q=q.value.trim();crlLoad();},260);});
+    q.addEventListener('keydown',e=>{if(e.key==='Escape'){q.value='';CRL.q='';crlLoad();}});
+  }
+  on('#crl-min','change',e=>{CRL.min=Number(e.target.value)||0;crlLoad();});
+  on('#crl-limit','change',e=>{CRL.limit=Number(e.target.value)||60;crlLoad();});
+  const box=$('#crypto-live-box');
+  if(box)box.addEventListener('click',e=>{
+    const chip=e.target.closest('[data-crl-tag]');
+    if(chip){
+      const tag=chip.dataset.crlTag||'';
+      CRL.tag=(tag&&tag!==CRL.tag)?tag:'';
+      crlLoad();return;
+    }
+    const th=e.target.closest('[data-crl-sort]');
+    if(th){
+      const key=th.dataset.crlSort;
+      if(CRL.sort===key)CRL.order=CRL.order==='desc'?'asc':'desc';
+      else{CRL.sort=key;CRL.order='desc';}
+      crlLoad();
+    }
+  });
+  crlLoad();
+  if(CRL.timer)clearInterval(CRL.timer);
+  CRL.timer=setInterval(()=>{if(!document.hidden)crlLoad();},12000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)crlLoad();});
+}
 /* ================= документация ================= */
 function bindDocs(){
   const input=$('#doc-search'); if(!input)return;
@@ -651,6 +1203,6 @@ document.documentElement.dataset.theme=localStorage.getItem('kz.theme')||'dark';
 setTxt('#sound',sound?'🔔':'🔕'); toggle('#sound','off',!sound);
 if(IS_CORP){const sp=$('#f-kind option[value="spread"]');if(sp)sp.remove();setVal('#f-kind','ytm');}
 if(IS_CRYPTO){setVal('#f-kind','spread');setVal('#f-val',S.spread);}
-syncLabels(); renderViews(); bindDocs(); bindResearchRun(); bindForecast(); restart();
+syncLabels(); renderViews(); bindDocs(); bindResearchRun(); bindForecast(); bindAltStats(); bindSignal(); bindCryptoLive(); restart();
 window.addEventListener('load',()=>tick(true));
 setTimeout(()=>tick(true),120);

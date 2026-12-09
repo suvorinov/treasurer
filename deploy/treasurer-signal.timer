@@ -1,0 +1,10 @@
+[Unit]
+Description=Intraday paper signal every 15 minutes (Europe/Moscow)
+
+[Timer]
+OnCalendar=*-*-* *:0/15:00 Europe/Moscow
+Persistent=true
+Unit=treasurer-signal.service
+
+[Install]
+WantedBy=timers.target

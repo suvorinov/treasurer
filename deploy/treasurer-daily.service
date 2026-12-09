@@ -1,0 +1,9 @@
+[Unit]
+Description=Treasurer research refresh check (heavy work only when stale)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/suvorinov/working/treasurer
+ExecStart=/home/suvorinov/working/treasurer/scripts/daily_analytics.sh

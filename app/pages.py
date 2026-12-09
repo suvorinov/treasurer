@@ -1,4 +1,4 @@
-"""Страницы терминала: обзор, ОФЗ, корп. облигации, крипта и документация.
+"""Страницы терминала: обзор, ОФЗ, корп. облигации, крипта, сигнал и документация.
 
 Разметка вынесена в шаблоны; серверные HTML-фрагменты по-прежнему рендерятся
 до запуска JS и обновляются теми же URL /frag/* через общий core.js.
@@ -13,10 +13,10 @@ from fastapi.templating import Jinja2Templates
 from .config import TEMPLATES_DIR
 from .docs_registry import categories, doc_info, list_docs, resolve_path
 from .fragments import (
-    render_calc, render_corp, render_corp_calc, render_corp_ladder,
-    render_crypto, render_ladder, render_ofz,
+    crypto_live_fragment, render_calc, render_corp, render_corp_calc,
+    render_corp_ladder, render_crypto, render_ladder, render_ofz,
 )
-from .research import snapshot as research_snapshot
+from .research import crypto_live_snapshot, signal_snapshot, snapshot as research_snapshot
 
 router = APIRouter()
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
@@ -58,10 +58,19 @@ async def corporate_alias(r: Request) -> HTMLResponse:
 
 @router.get("/crypto", response_class=HTMLResponse)
 async def crypto_page(r: Request) -> HTMLResponse:
-    """Детальная страница крипты: спреды и котировки по биржам."""
+    """Детальная страница крипты: спреды, live-радар и исследование."""
+    live = crypto_live_snapshot()
     return await _page(r, "crypto.html", page="crypto",
                        crypto=await render_crypto(r),
+                       crypto_live=live,
+                       crypto_live_html=crypto_live_fragment(live),
                        research=research_snapshot())
+
+
+@router.get("/signal", response_class=HTMLResponse)
+async def signal_page(r: Request) -> HTMLResponse:
+    """Живой paper-сигнал: отдельная страница, не смешанная со спредами."""
+    return await _page(r, "signal.html", page="signal", signal=signal_snapshot())
 
 
 @router.get("/docs", response_class=HTMLResponse)

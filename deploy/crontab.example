@@ -1,0 +1,17 @@
+# Единый crontab «Казначея»: аналитика с догоном + paper-сигнал каждые 15 минут
+# + live-радар крипты каждую минуту.
+# Замените /path/to/treasurer на реальный путь и установите:
+#   crontab deploy/crontab.example
+# Проверка: crontab -l, затем scripts/check_freshness.py.
+#
+# Аналитика проверяется каждый час, но сам скрипт пропускает тяжёлый
+# пересчёт, пока обязательные срезы в freshness.json свежие. Так пропущенный
+# из-за сна/выключения запуск догоняется на ближайшем тике.
+# Время — по системному TZ (в Debian/Ubuntu cron берёт его из системы).
+
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+
+6 * * * * cd /path/to/treasurer && mkdir -p scripts/dd2_data/logs && ./scripts/daily_analytics.sh >> scripts/dd2_data/logs/cron.log 2>&1
+*/15 * * * * cd /path/to/treasurer && mkdir -p scripts/intraday_data/logs && ./scripts/signal_cron.sh >> scripts/intraday_data/logs/cron.log 2>&1
+* * * * * cd /path/to/treasurer && mkdir -p scripts/intraday_data/logs && ./scripts/crypto_cron.sh >> scripts/intraday_data/logs/cron.log 2>&1

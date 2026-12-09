@@ -1,0 +1,9 @@
+# Живой paper-сигнал «Казначея»: каждые 15 минут.
+# В Debian/Ubuntu cron использует системный TZ; CRON_TZ поддерживает cronie.
+# Интервал */15 не зависит от часового пояса, поэтому достаточно системного TZ.
+# Установка: `crontab deploy/crontab.example` (замените путь) или строка в `crontab -e`.
+*/15 * * * * cd /path/to/treasurer && mkdir -p scripts/intraday_data/logs && ./scripts/signal_cron.sh >> scripts/intraday_data/logs/cron.log 2>&1
+
+# Если биржи доступны только через прокси, добавьте в окружение cron:
+# PROXY_URL=http://user:pass@host:port
+# (или экспортируйте PROXY_URL в скрипте/юните).

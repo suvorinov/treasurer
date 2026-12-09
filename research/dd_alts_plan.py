@@ -160,11 +160,15 @@ def main():
     ap.add_argument("--min-trades", type=int, default=30)
     ap.add_argument("--top", type=int, default=20)
     ap.add_argument("--min-score", type=float, default=0.0, help="минимальный score качества")
+    ap.add_argument("--as-of", default=None,
+                    help="дата среза YYYY-MM-DD (по умолчанию последняя в данных)")
     args = ap.parse_args()
 
     assets = load_assets(args.min_days)
-    end_date = date(2026, 11, 28)
-    start_date = date(2023, 11, 29)
+    end_date = (date.fromisoformat(args.as_of) if args.as_of else
+                max((p["dates"][-1] for p in assets.values() if p["dates"]),
+                    default=date.today()))
+    start_date = end_date - timedelta(days=3 * 365)
     candidates = []
 
     for base, p in assets.items():

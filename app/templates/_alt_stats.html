@@ -1,0 +1,155 @@
+<section class="panel research alt-stats" id="alt-stats">
+  <div class="p-head">
+    <span class="mark vi"></span>
+    <h2>Альткоины · статистика за −3 года</h2>
+    <div class="sp">
+      {% set asfr = research.alt_stats.freshness if research.alt_stats and research.alt_stats.freshness else {} %}
+      {% set asst = asfr.get('status', 'unknown') %}
+      <span class="fresh {{ 'ok' if asst=='ok' else ('stale' if asst=='stale' else ('error' if asst=='error' else '')) }}"
+            data-status="{{ asst }}"
+            title="{{ asfr.get('error') or 'Статус свежести 3-летнего среза' }}">
+        {{ 'актуально' if asst=='ok' else ('устарело' if asst=='stale' else ('ошибка обновления' if asst=='error' else 'архив')) }}
+      </span>
+      {% if asfr.get('as_of') %}<span class="cnt">срез {{ asfr.get('as_of') }}</span>{% endif %}
+    </div>
+  </div>
+  <div class="p-body">
+    {% if asst in ('stale', 'error') %}
+    <div class="fresh-warn{{ ' error' if asst=='error' else '' }}" id="alt-fresh-warn">
+      <b>{{ 'Ошибка обновления 3-летнего среза.' if asst=='error' else '3-летняя статистика устарела.' }}</b>
+      Показан последний успешный срез{% if asfr.get('built_at') %} от {{ asfr.get('built_at')[:16]|replace('T',' ') }} UTC{% endif %}{% if asfr.get('age_sec') is not none %} · {{ (asfr.get('age_sec') // 3600) }} ч назад{% endif %}.
+      Проверьте, что ежедневное задание cron/systemd действительно пишет <code>freshness.json</code>.
+      {% if asfr.get('error') %}<span class="dim">{{ asfr.get('error') }}</span>{% endif %}
+    </div>
+    {% endif %}
+    {% if research.alt_stats.available %}
+    <p class="res-note">Не живые сигналы и не рекомендация: зафиксированный статистический срез строго за
+      {{ research.alt_stats.years }} года (<b>{{ research.alt_stats.start }} … {{ research.alt_stats.as_of }}</b>)
+      по всем монетам с историей. Живые спреды выше работают независимо от этого блока. Цены дневные —
+      внутридневной риск исполнения, проскальзывание и ликвидность стакана здесь не видны.</p>
+    <div class="res-meta">
+      <span>Монет <b>{{ research.alt_stats.universe }}</b></span>
+      <span>Рядов для графиков <b>{{ research.alt_stats.summary.get('with_series', 0) }}</b></span>
+      <span>С рыночными слоями <b>{{ research.alt_stats.summary.get('enriched', 0) }}</b></span>
+      <span>Построен <b>{{ research.alt_stats.built_at[:16]|replace('T',' ') }}</b></span>
+      {% if asfr.get('built_at') %}<span>Опубликован <b>{{ asfr.get('built_at')[:16]|replace('T',' ') }}</b></span>{% endif %}
+    </div>
+    {% set sm = research.alt_stats.summary %}
+    <div class="as-kpis">
+      <div class="kpi k1"><div class="k-l">Медиана за 3 года</div>
+        <div class="k-v">{{ "%+.1f%%"|format(sm.get('median_total_pct', 0)) }}</div>
+        <div class="k-s"><span>медианный итог</span><span>{{ research.alt_stats.universe }} монет</span></div></div>
+      <div class="kpi k2"><div class="k-l">Медиана CAGR</div>
+        <div class="k-v">{{ "%+.1f%%"|format(sm.get('median_cagr_pct', 0)) }}</div>
+        <div class="k-s"><span>годовая</span><span>360/365 дн.</span></div></div>
+      <div class="kpi k3"><div class="k-l">В плюсе</div>
+        <div class="k-v">{{ "%.1f%%"|format(sm.get('positive_pct', 0)) }}</div>
+        <div class="k-s"><span>доля монет</span><span>за горизонт</span></div></div>
+      <div class="kpi k4"><div class="k-l">Мед. макс. DD</div>
+        <div class="k-v">{{ "%.1f%%"|format(sm.get('median_dd_pct', 0)) }}</div>
+        <div class="k-s"><span>от пика</span><span>за 3 года</span></div></div>
+      <div class="kpi k5"><div class="k-l">Мед. волатильность</div>
+        <div class="k-v">{{ "%.1f%%"|format(sm.get('median_vol_pct', 0)) }}</div>
+        <div class="k-s"><span>годовая</span><span>дневные бары</span></div></div>
+      <div class="kpi k1"><div class="k-l">Лучший / худший</div>
+        <div class="k-v" style="font-size:17px">{{ sm.get('best', {}).get('base', '—') }} /
+          {{ sm.get('worst', {}).get('base', '—') }}</div>
+        <div class="k-s"><span>{{ "%+.0f%%"|format(sm.get('best', {}).get('total_pct', 0)) }}</span>
+          <span>{{ "%+.0f%%"|format(sm.get('worst', {}).get('total_pct', 0)) }}</span></div></div>
+    </div>
+
+    <h3 class="res-title">Динамика · просадка · волатильность</h3>
+    <p class="res-sub">Недельные точки из дневных свечей. Equity — рост к первой цене окна,
+      DD — падение от пройденного максимума, Vol30 — скользящая годовая волатильность.
+      Выберите монету в таблице или введите её тикер.</p>
+    <div class="as-chart-tools">
+      <input type="text" id="as-base" list="as-bases" placeholder="Тикер, например AAVE" value="{{ (research.alt_stats.chart_bases or ['BTC'])[0] }}">
+      <datalist id="as-bases">
+        {% for base in research.alt_stats.chart_bases %}<option value="{{ base }}"></option>{% endfor %}
+      </datalist>
+      <div class="forecast-tabs as-tabs" id="as-chart-tabs">
+        <button type="button" class="btn xs on" data-as-view="e">Equity</button>
+        <button type="button" class="btn xs" data-as-view="dd">Просадка</button>
+        <button type="button" class="btn xs" data-as-view="v">Vol30</button>
+      </div>
+      <span class="as-chart-cap" id="as-chart-cap">—</span>
+    </div>
+    <div class="as-quick" id="as-quick">
+      {% for base in research.alt_stats.chart_bases[:12] %}
+      <button type="button" class="btn xs" data-as-base="{{ base }}">{{ base }}</button>
+      {% endfor %}
+    </div>
+    <div class="as-chart" id="as-chart">
+      <svg id="as-chart-svg" viewBox="0 0 960 300" preserveAspectRatio="none" aria-label="График по выбранной монете"></svg>
+      <div class="as-hover" id="as-hover" hidden></div>
+      <div class="skel" id="as-chart-skel"></div>
+    </div>
+
+    <h3 class="res-title">Все альты · полная статистика</h3>
+    <p class="res-sub">Клик по заголовку сортирует, по строке — строит график, по стрелке — показывает
+      доступные рыночные и кураторские данные (FDV, mcap, funding, спред, токеномика).</p>
+    <div class="as-tools">
+      <input type="text" id="as-q" placeholder="Поиск тикера">
+      <input type="number" id="as-minq" min="0" step="1" placeholder="Объём ≥ $M/день" title="Медианный дневной объём">
+      <label class="as-check"><input type="checkbox" id="as-positive"> только в плюсе</label>
+      <label class="as-check"><input type="checkbox" id="as-liquid"> ликвидные ≥ $10M</label>
+      <select id="as-sort">
+        <option value="qvol_avg_m">Сортировка: объём</option>
+        <option value="total_pct">результат за 3 года</option>
+        <option value="cagr_pct">CAGR</option>
+        <option value="max_dd_pct">макс. DD</option>
+        <option value="vol_ann_pct">волатильность</option>
+        <option value="sharpe">Sharpe</option>
+        <option value="ret365_pct">результат за год</option>
+        <option value="qvol_last_m">объём сейчас</option>
+        <option value="fdv_mcap">FDV/mcap</option>
+        <option value="corr_btc">корреляция с BTC</option>
+      </select>
+      <button type="button" class="btn xs" id="as-order" data-order="desc" title="Направление сортировки">↓ убыв.</button>
+      <button type="button" class="btn xs" id="as-apply">Применить</button>
+      <a class="btn xs gh" id="as-csv" href="/api/alt-stats.csv" download>⇩ CSV</a>
+    </div>
+    <div class="as-count" id="as-count">Загрузка…</div>
+    <div class="tbl-wrap" id="as-table-wrap">
+      <table class="tbl" id="as-table">
+        <thead><tr>
+          <th data-as-sort="base">Альт</th>
+          <th class="num" data-as-sort="total_pct" title="Результат за весь 3-летний горизонт">3 года</th>
+          <th class="num" data-as-sort="cagr_pct" title="Среднегодовой темп">CAGR</th>
+          <th class="num" data-as-sort="max_dd_pct" title="Максимальная просадка от пика">MaxDD</th>
+          <th class="num" title="5-й перцентиль просадки">DD95</th>
+          <th class="num" data-as-sort="vol_ann_pct" title="Годовая волатильность">Vol</th>
+          <th class="num" title="Волатильность за 30 дней">Vol30</th>
+          <th class="num" data-as-sort="sharpe" title="Доходность / риск">Sharpe</th>
+          <th class="num" title="CAGR / |MaxDD|">Calmar</th>
+          <th class="num" data-as-sort="ret30_pct">30 дн.</th>
+          <th class="num" data-as-sort="ret90_pct">90 дн.</th>
+          <th class="num" data-as-sort="ret365_pct">365 дн.</th>
+          <th class="num" data-as-sort="qvol_avg_m" title="Средний дневной объём">Объём $M</th>
+          <th class="num" title="Объём за последние 30 дней">Сейчас $M</th>
+          <th class="num" title="Изменение объёма к началу окна">Δ объёма</th>
+          <th class="num" data-as-sort="corr_btc">Corr BTC</th>
+          <th class="num" title="Бета к дневной доходности BTC">β BTC</th>
+          <th class="num" title="Накопленный результат в дни роста BTC">Risk-on</th>
+          <th class="num" title="Накопленный результат в дни падения BTC">Risk-off</th>
+          <th class="num" title="Текущая цена относительно максимума 3 лет">От хая</th>
+          <th class="num" title="Доля дней с просадкой глубже 5%">Под водой</th>
+          <th class="num" title="Лучший / худший день">День ±</th>
+          <th class="num" title="Доля положительных дней">Плюс. дни</th>
+          <th>Детали</th>
+        </tr></thead>
+        <tbody id="as-tbody"></tbody>
+      </table>
+    </div>
+    <button type="button" class="btn gh" id="as-more" hidden>Показать ещё</button>
+    <p class="res-sub">Источник: дневные свечи <code>scripts/dd2_data/prices</code>, рыночные слои
+      <code>dd_alts_enrich</code>, кураторские оценки <code>dd_alts_manual</code>. В терминал попадают только
+      опубликованные агрегаты из <code>data/research/latest</code>. Ежедневное обновление — в 00:06 MSK,
+      детали в <code>README.md</code>.</p>
+    {% else %}
+    <p class="res-note">3-летний срез ещё не опубликован. Запустите
+      <code>.venv/bin/python scripts/refresh_research.py --skip-candles --skip-micro --skip-enrich --skip-core</code>
+      — живые спреды выше продолжают работать.</p>
+    {% endif %}
+  </div>
+</section>

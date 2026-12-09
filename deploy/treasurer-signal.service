@@ -1,0 +1,9 @@
+[Unit]
+Description=Treasurer intraday paper signal refresh
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/suvorinov/working/treasurer
+ExecStart=/home/suvorinov/working/treasurer/scripts/signal_cron.sh

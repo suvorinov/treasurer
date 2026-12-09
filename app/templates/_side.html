@@ -1,12 +1,15 @@
 <section id="side" class="reveal">
-  <div class="side-grid">
+  <div class="side-grid{% if page == 'signal' %} side-signal{% endif %}">
     <div class="panel">
-      <div class="p-head"><span class="mark"></span><h2>Наблюдение</h2><div class="sp"><span class="cnt">{% if page == 'crypto' %}пары с оповещениями{% else %}перетащите для порядка{% endif %}</span></div></div>
+      <div class="p-head"><span class="mark"></span><h2>{% if page == 'signal' %}Наблюдения{% else %}Наблюдение{% endif %}</h2><div class="sp"><span class="cnt">{% if page == 'signal' %}paper-сигналы{% elif page == 'crypto' %}пары с оповещениями{% else %}перетащите для порядка{% endif %}</span></div></div>
       <div class="wl" id="wl"></div>
     </div>
     <div class="panel">
-      <div class="p-head"><span class="mark vi"></span><h2>Оповещения</h2></div>
+      <div class="p-head"><span class="mark vi"></span><h2>Оповещения</h2>{% if page == 'signal' %}<div class="sp"><span class="cnt">paper · без ордеров</span></div>{% endif %}</div>
       <div class="al" id="al"></div>
+      {% if page == 'signal' %}
+      <div class="side-hint">Терминал не выставляет ордера и не хранит ключи биржи. Это журнал подтверждённых paper-сигналов.</div>
+      {% else %}
       <div class="form">
         <select id="f-kind">{% if page == 'crypto' %}<option value="spread">Спред пары</option>{% else %}<option value="ytm">YTM выпуска</option><option value="price">Цена выпуска</option><option value="spread">Спред пары</option>{% endif %}</select>
         <select id="f-target"></select>
@@ -15,9 +18,10 @@
         <input type="text" id="f-note" class="full" placeholder="Комментарий (необязательно)">
         <button class="btn cy full" id="f-add">Создать оповещение</button>
       </div>
+      {% endif %}
     </div>
     <div class="panel">
-      <div class="p-head"><span class="mark cy"></span><h2>Лента событий</h2></div>
+      <div class="p-head"><span class="mark cy"></span><h2>Лента событий</h2>{% if page == 'signal' %}<div class="sp"><span class="cnt">проверка гипотез</span></div>{% endif %}</div>
       <div class="ev" id="ev"></div>
     </div>
   </div>

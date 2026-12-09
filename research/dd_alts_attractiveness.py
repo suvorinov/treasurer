@@ -274,11 +274,18 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Рейтинг привлекательности альтов")
     ap.add_argument("--min-days", type=int, default=365)
     ap.add_argument("--top", type=int, default=30)
-    ap.add_argument("--as-of", default="2026-11-28")
+    ap.add_argument("--full-out", default="",
+                    help="дополнительно сохранить полный рейтинг (все активы) в указанный файл")
+    ap.add_argument("--as-of", default=None,
+                    help="дата среза YYYY-MM-DD (по умолчанию последняя в данных)")
     args = ap.parse_args()
 
-    as_of = date.fromisoformat(args.as_of)
     assets = load_assets(args.min_days)
+    as_of = args.as_of or max(
+        (p["dates"][-1] for p in assets.values() if p["dates"]),
+        default=date.today().isoformat(),
+    )
+    date.fromisoformat(as_of)  # ранняя проверка формата
     backtest = load_backtest_edge()
     enrich = load_enrichment()
     manual = load_manual()
@@ -289,7 +296,7 @@ def main() -> None:
         dates = p["dates"]
         # find last index <= as_of
         idx = len(dates) - 1
-        while idx >= 0 and dates[idx] > args.as_of:
+        while idx >= 0 and dates[idx] > as_of:
             idx -= 1
         if idx < 120:
             continue
@@ -434,7 +441,7 @@ def main() -> None:
 
     report = {
         "meta": {
-            "as_of": args.as_of,
+            "as_of": as_of,
             "assets_loaded": len(assets),
             "assets_scored": len(rows),
             "weights": WEIGHTS,
@@ -444,9 +451,10 @@ def main() -> None:
         "top": [],
     }
 
-    for r in rows[:args.top]:
+    items = []
+    for r in rows:
         e = r.get("edge") or {}
-        report["top"].append({
+        items.append({
             "base": r["base"],
             "score": r["score"],
             "grade": r["grade"],
@@ -477,7 +485,14 @@ def main() -> None:
             },
         })
 
+    report["top"] = items[:args.top]
     OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    if args.full_out:
+        full = {**report, "top": items}
+        full_path = Path(args.full_out)
+        full_path.parent.mkdir(parents=True, exist_ok=True)
+        full_path.write_text(json.dumps(full, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"Полный рейтинг: {len(items)} активов, сохранено {full_path}")
     print(f"Скоринг: {len(rows)} активов, сохранено {OUT}")
     print(f"{'#':>2} {'base':8} {'sc':>5} {'gr':>2} {'conf':>4} {'qvolM':>8} {'fdv/mc':>7} {'sprd':>6} {'fund%':>7} {'dd365%':>8}")
     for i, r in enumerate(report["top"][:20], 1):

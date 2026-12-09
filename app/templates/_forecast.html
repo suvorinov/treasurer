@@ -6,9 +6,12 @@
       {% set fr = research.freshness.datasets if research.freshness and research.freshness.datasets else {} %}
       {% set ffr = fr.get('forecast_v3', {}) %}
       {% set fst = ffr.get('status', 'unknown') %}
-      <span class="fresh {{ 'ok' if fst=='ok' else ('stale' if fst=='stale' else ('error' if fst=='error' else '')) }}">
+      <span class="fresh {{ 'ok' if fst=='ok' else ('stale' if fst=='stale' else ('error' if fst=='error' else '')) }}"
+            data-status="{{ fst }}"
+            title="{{ ffr.get('error') or 'Статус свежести прогноза' }}">
         {{ 'актуально' if fst=='ok' else ('устарело' if fst=='stale' else ('ошибка обновления' if fst=='error' else 'архив')) }}
       </span>
+      {% if ffr.get('built_at') %}<span class="cnt">обновлено {{ ffr.get('built_at')[:16]|replace('T',' ') }}</span>{% endif %}
     </div>
   </div>
   <div class="p-body">

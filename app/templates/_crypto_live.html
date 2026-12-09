@@ -1,0 +1,46 @@
+<section id="crypto-live" class="reveal"
+         data-q="{{ crypto_live.filters.q_input|default('', true) }}"
+         data-tag="{{ crypto_live.filters.tag|default('', true) }}"
+         data-sort="{{ crypto_live.filters.sort|default('qvol_24h_m', true) }}"
+         data-order="{{ crypto_live.filters.order|default('desc', true) }}"
+         data-min-qvol="{{ crypto_live.filters.min_qvol|default(0, true) }}"
+         data-limit="{{ crypto_live.filters.limit|default(60, true) }}">
+  <div class="panel">
+    <div class="p-head">
+      <span class="mark cy"></span>
+      <h2>Live-радар альтов · топ-60 по обороту</h2>
+      <div class="sp">
+        <span class="cnt" id="crl-cnt">{{ crypto_live.shown }} / {{ crypto_live.total }} пар</span>
+        <span class="dim" style="font-size:11px">обновление 12 сек</span>
+      </div>
+    </div>
+    <div class="p-body">
+      <p class="res-note">Публичные тикеры и 1m-свечи CEX: импульс 1m/5m/15m/1h, объёмные аномалии,
+        волатильность, funding, open interest и кросс-биржевой спред. Это <b>мониторинг</b>,
+        не торговый сигнал: терминал не хранит ключи и не выставляет ордера. Источник —
+        опубликованный снимок <code>data/research/latest/crypto_radar.json</code>.</p>
+      <div class="crl-tools">
+        <div class="search"><input type="text" id="crl-q" placeholder="Поиск: BTC, ETH…"
+               value="{{ crypto_live.filters.q_input|default('', true) }}" autocomplete="off"></div>
+        <label class="crl-field">Оборот от
+          <select id="crl-min">
+            {% for v in [0, 10, 50, 100, 250, 500] %}
+            <option value="{{ v }}" {% if crypto_live.filters.min_qvol == v %}selected{% endif %}>
+              {% if v %}≥ {{ v }} млн ${% else %}любой{% endif %}
+            </option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="crl-field">Показывать
+          <select id="crl-limit">
+            {% for v in [30, 60, 100, 200] %}
+            <option value="{{ v }}" {% if crypto_live.filters.limit == v %}selected{% endif %}>{{ v }} пар</option>
+            {% endfor %}
+          </select>
+        </label>
+        <span class="dim crl-hint">Клик по заголовку сортирует · повторный клик меняет порядок</span>
+      </div>
+      <div id="crypto-live-box">{{ crypto_live_html|safe }}</div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+{% block title %}Живой сигнал · paper-режим{% endblock %}
+{% block content %}
+<section class="panel research signal-page" id="signal-page">
+  <div class="p-head">
+    <span class="mark vi"></span>
+    <h2>Живой сигнал · intraday paper-режим</h2>
+    <div class="sp">
+      {% set sf = signal.freshness or {} %}
+      {% set ss = sf.get('status', 'unknown') %}
+      <span class="fresh {{ 'ok' if ss=='ok' else ('stale' if ss=='stale' else ('error' if ss=='error' else '')) }}" id="sig-fresh"
+            data-status="{{ ss }}"
+            title="{{ sf.get('error') or 'Статус свежести paper-сигнала' }}">
+        {{ 'актуально' if ss=='ok' else ('устарело' if ss=='stale' else ('ошибка обновления' if ss=='error' else 'нет среза')) }}
+      </span>
+      <span class="cnt" id="sig-asof">срез {{ signal.as_of or '—' }}</span>
+    </div>
+  </div>
+  <div class="p-body">
+    {% if ss != 'ok' %}
+    <div class="fresh-warn{{ ' error' if ss=='error' else '' }}" id="sig-fresh-warn">
+      <b>{{ 'Ошибка обновления paper-сигнала.' if ss=='error' else ('Paper-сигнал устарел.' if ss=='stale' else 'Нет данных о свежести paper-сигнала.') }}</b>
+      Показан последний успешный срез{% if sf.get('built_at') %} от {{ sf.get('built_at')[:16]|replace('T',' ') }} UTC{% endif %}{% if sf.get('age_sec') is not none %} · {{ (sf.get('age_sec') // 60) }} мин назад{% endif %}.
+      Проверьте, что <code>scripts/signal_cron.sh</code> запускается каждые 15 минут и пишет <code>freshness.json</code>.
+      {% if sf.get('error') %}<span class="dim">{{ sf.get('error') }}</span>{% endif %}
+    </div>
+    {% endif %}
+    <p class="res-note">Оповещения по публичным фьючерсам CEX в <b>paper-режиме</b>: терминал показывает
+      гипотезу, но <b>не выставляет ордера</b> и не хранит ключи биржи. Логика взята из концепта
+      <code>scripts/intraday_probe.py</code> с исправленной неперекрываемостью, funding и проверкой
+      train/test + placebo. Живые спреды на <a href="/crypto">/crypto</a> и 3-летняя статистика
+      работают независимо от этой страницы.</p>
+
+    <div class="res-meta">
+      <span>Режим <b>{{ signal.mode }}</b></span>
+      <span>Пар <b>{{ signal.symbols }}</b></span>
+      <span>Таймфреймы <b>{{ signal.timeframes|join(' / ') if signal.timeframes else '—' }}</b></span>
+      <span>Биржи <b>{{ signal.exchange or '—' }}</b></span>
+      <span>Опубликован <b>{{ signal.built_at[:16]|replace('T',' ') if signal.built_at else '—' }}</b></span>
+    </div>
+
+    <div class="sig-kpis">
+      <div class="kpi k1"><div class="k-l">Активные сигналы</div>
+        <div class="k-v" id="sig-kpi-signals">{{ signal.stats.get('signals', 0) }}</div>
+        <div class="k-s"><span>прошли проверку</span><span>сейчас</span></div></div>
+      <div class="kpi k3"><div class="k-l">Кандидаты</div>
+        <div class="k-v" id="sig-kpi-candidates">{{ signal.stats.get('candidates', 0) }}</div>
+        <div class="k-s"><span>триггер сработал</span><span>но отклонён</span></div></div>
+      <div class="kpi k5"><div class="k-l">Проверено гипотез</div>
+        <div class="k-v" id="sig-kpi-checked">{{ signal.stats.get('checked', 0) }}</div>
+        <div class="k-s"><span>пар × таймфрейм</span><span>× пробник</span></div></div>
+      <div class="kpi k2"><div class="k-l">Издержки round-trip</div>
+        <div class="k-v" id="sig-kpi-cost">{{ '%.3f%%'|format(signal.params.get('cost_rt_pct', {}).get('15m', 0)) }}</div>
+        <div class="k-s"><span>15m × {{ signal.params.get('hold', 4) }} баров</span><span>комиссия + funding</span></div></div>
+    </div>
+
+    <div class="sig-tools">
+      <button type="button" class="btn pri xs" id="sig-run">Обновить сигнал</button>
+      <span class="sig-job" id="sig-job">автообновление каждые 15 мин</span>
+      <select id="sig-tf" aria-label="Таймфрейм">
+        <option value="">Все таймфреймы</option>
+        {% for tf in signal.timeframes %}<option value="{{ tf }}">{{ tf }}</option>{% endfor %}
+      </select>
+      <select id="sig-kind" aria-label="Пробник">
+        <option value="">Все пробники</option>
+        <option value="momentum">momentum</option>
+        <option value="breakout_long">breakout_long</option>
+        <option value="breakout_short">breakout_short</option>
+        <option value="reversion_long">reversion_long</option>
+      </select>
+      <select id="sig-side" aria-label="Направление">
+        <option value="">Любое направление</option>
+        <option value="long">long</option>
+        <option value="short">short</option>
+      </select>
+      <label class="as-check"><input type="checkbox" id="sig-only-passed" checked> только прошедшие</label>
+    </div>
+
+    <h3 class="res-title">Активные сигналы</h3>
+    <p class="res-sub">Сигнал появляется на последней закрытой свече и не повторяется, пока не истечёт
+      горизонт удержания. Ожидаемая доходность — медиана неперекрывающихся сделок на тестовой части
+      истории после вычета комиссий и funding; это не прогноз конкретной сделки.</p>
+    <div class="tbl-wrap"><table class="tbl" id="sig-current">
+      <thead><tr>
+        <th>Монета</th><th>ТФ</th><th>Пробник</th><th>Сторона</th><th class="num">Вход</th>
+        <th class="num">Держим</th><th class="num">Издержки</th><th class="num">Ожид. тест</th>
+        <th class="num">Placebo p95</th><th class="num">Train</th><th class="num">Сделок</th>
+        <th>Свеча UTC</th><th>Статус</th>
+      </tr></thead>
+      <tbody id="sig-current-body"><tr><td colspan="13" class="dim">Загрузка…</td></tr></tbody>
+    </table></div>
+
+    <h3 class="res-title">Кандидаты · триггер без подтверждения</h3>
+    <p class="res-sub">Здесь видны все сработавшие пробники, которые <b>не стали сигналом</b>: мало сделок,
+      отрицательный результат на train/тесте, результат хуже случайных знаков, устаревшие свечи или
+      пауза после прошлого сигнала. Это прозрачность отклонений, не список покупок.</p>
+    <div class="tbl-wrap"><table class="tbl" id="sig-candidates">
+      <thead><tr>
+        <th>Монета</th><th>ТФ</th><th>Пробник</th><th>Сторона</th><th class="num">Вход</th>
+        <th class="num">Ожид. тест</th><th>Причина отклонения</th><th>Свеча UTC</th>
+      </tr></thead>
+      <tbody id="sig-candidates-body"><tr><td colspan="8" class="dim">Загрузка…</td></tr></tbody>
+    </table></div>
+
+    <h3 class="res-title">История оповещений</h3>
+    <p class="res-sub">Последние published-сигналы с фактической ценой входа. Состояние хранится в
+      <code>scripts/intraday_data/signal_state.json</code>, поэтому повторные запуски в течение горизонта
+      удержания не создают дубликатов.</p>
+    <div class="tbl-wrap"><table class="tbl" id="sig-history">
+      <thead><tr>
+        <th>Монета</th><th>ТФ</th><th>Пробник</th><th>Сторона</th><th class="num">Вход</th>
+        <th class="num">Ожид. тест</th><th>Свеча UTC</th><th>Режим</th>
+      </tr></thead>
+      <tbody id="sig-history-body"><tr><td colspan="8" class="dim">Загрузка…</td></tr></tbody>
+    </table></div>
+
+    {% set lg = signal.ledger or {} %}
+    {% set lsum = lg.get('summary', {}) %}
+    {% set lwin = lg.get('windows', {}) %}
+    {% set l7 = lwin.get('7d', {}) %}
+    {% set l30 = lwin.get('30d', {}) %}
+    {% set lall = lwin.get('all', {}) %}
+    {% set lpl = lg.get('placebo', {}) %}
+    <h3 class="res-title">Paper-ledger · исходы после горизонта</h3>
+    <p class="res-sub">Фактические результаты опубликованных сигналов: вход — закрытие сигнальной свечи,
+      выход — закрытие через <b>hold_bars</b>. Net считается после комиссии, слиппейджа и funding;
+      MFE/MAE — лучшая и худшая точка внутри удержания. Это paper-учёт, не торговый счёт.</p>
+
+    <div class="sig-kpis ledger-kpis" id="sig-ledger-kpis">
+      <div class="kpi k1"><div class="k-l">Paper PnL · 7 дней</div>
+        <div class="k-v" id="sig-lg-7d">{{ '%+.2f%%'|format(l7.get('sum_net_pct', 0)) if lg.get('available') else '—' }}</div>
+        <div class="k-s"><span id="sig-lg-7d-n">{{ l7.get('trades', 0) }} сделок</span><span>сумма net-%</span></div></div>
+      <div class="kpi k2"><div class="k-l">Paper PnL · 30 дней</div>
+        <div class="k-v" id="sig-lg-30d">{{ '%+.2f%%'|format(l30.get('sum_net_pct', 0)) if lg.get('available') else '—' }}</div>
+        <div class="k-s"><span id="sig-lg-30d-n">{{ l30.get('trades', 0) }} сделок</span><span>сумма net-%</span></div></div>
+      <div class="kpi k3"><div class="k-l">Hit rate · всё время</div>
+        <div class="k-v" id="sig-lg-hit">{{ '%.1f%%'|format(lall.get('hit_pct', 0)) if lg.get('available') else '—' }}</div>
+        <div class="k-s"><span id="sig-lg-winloss">{{ lall.get('wins', 0) }} / {{ lall.get('losses', 0) }}</span><span>прибыльных / убыточных</span></div></div>
+      <div class="kpi k5"><div class="k-l">Средний net на сделку</div>
+        <div class="k-v" id="sig-lg-avg">{{ '%+.2f%%'|format(lall.get('avg_net_pct', 0)) if lg.get('available') else '—' }}</div>
+        <div class="k-s"><span id="sig-lg-counts">{{ lsum.get('closed', 0) }} закрыто · {{ lsum.get('open', 0) }} открыто</span><span>после издержек</span></div></div>
+    </div>
+
+    <div class="tbl-wrap"><table class="tbl" id="sig-ledger-windows">
+      <thead><tr><th>Окно</th><th class="num">Сделок</th><th class="num">Hit rate</th>
+        <th class="num">Средний net</th><th class="num">Сумма net</th><th class="num">Profit factor</th></tr></thead>
+      <tbody id="sig-ledger-windows-body">
+        {% for key, label in [('7d', '7 дней'), ('30d', '30 дней'), ('all', 'Всё время')] %}
+        {% set w = lwin.get(key, {}) %}
+        <tr><td>{{ label }}</td><td class="num">{{ w.get('trades', 0) }}</td>
+          <td class="num">{{ '%.1f%%'|format(w.get('hit_pct', 0)) }}</td>
+          <td class="num">{{ '%+.2f%%'|format(w.get('avg_net_pct', 0)) }}</td>
+          <td class="num">{{ '%+.2f%%'|format(w.get('sum_net_pct', 0)) }}</td>
+          <td class="num">{% if w.get('profit_factor') is not none %}{{ '%.2f'|format(w.get('profit_factor')) }}{% else %}—{% endif %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+    <p class="res-sub" id="sig-ledger-placebo">
+      {% if lpl.get('p95_pct') is not none %}Placebo ({{ lpl.get('draws', 0) }} прогонов, случайные знаки на тех же движениях):
+      p95 {{ '%+.2f%%'|format(lpl.get('p95_pct')) }} · факт {{ '%+.2f%%'|format(lpl.get('actual_pct', 0)) }} ·
+      перцентиль {{ lpl.get('percentile', '—') }}.{% else %}Placebo: {{ lpl.get('note', 'мало закрытых сделок для сравнения') }}.{% endif %}
+      Equity {{ '%.2f'|format(lsum.get('equity_end', 100)) }} · max DD {{ '%.2f%%'|format(lsum.get('max_dd_pct', 0)) }} ·
+      средний MFE {{ '%+.2f%%'|format(lsum.get('avg_mfe_pct', 0)) }} · средний MAE {{ '%+.2f%%'|format(lsum.get('avg_mae_pct', 0)) }}.
+    </p>
+
+    <div class="tbl-wrap"><table class="tbl" id="sig-ledger">
+      <thead><tr>
+        <th>Монета</th><th>ТФ</th><th>Пробник</th><th>Сторона</th><th class="num">Вход</th>
+        <th class="num">Выход / mark</th><th class="num">Gross</th><th class="num">Net / mark</th>
+        <th class="num">MFE</th><th class="num">MAE</th><th class="num">Держали</th>
+        <th>Статус</th><th>Выход UTC</th>
+      </tr></thead>
+      <tbody id="sig-ledger-body">
+        {% for r in (lg.get('closed', []) + lg.get('open', []))[:40] %}
+        <tr>
+          <td><b>{{ r.get('base', '—') }}</b></td>
+          <td>{{ r.get('tf', '—') }}</td>
+          <td>{{ r.get('kind', '—') }}</td>
+          <td class="{{ 'up' if r.get('side') == 'long' else 'down' }}">{{ r.get('side', '—') }}</td>
+          <td class="num">{{ '%.6g'|format(r.get('entry') or 0) }}</td>
+          <td class="num">{% if r.get('exit') is not none %}{{ '%.6g'|format(r.get('exit')) }}{% elif r.get('mark_price') is not none %}<span class="dim" title="текущая цена до горизонта">{{ '%.6g'|format(r.get('mark_price')) }}</span>{% else %}—{% endif %}</td>
+          <td class="num">{% if r.get('gross_pct') is not none %}{{ '%+.2f%%'|format(r.get('gross_pct')) }}{% else %}—{% endif %}</td>
+          <td class="num">{% if r.get('net_pct') is not none %}{{ '%+.2f%%'|format(r.get('net_pct')) }}{% elif r.get('mark_net_pct') is not none %}<span class="dim" title="mark-to-market, не реализовано">{{ '%+.2f%%'|format(r.get('mark_net_pct')) }}</span>{% else %}—{% endif %}</td>
+          <td class="num">{{ '%+.2f%%'|format(r.get('mfe_pct') or 0) }}</td>
+          <td class="num">{{ '%+.2f%%'|format(r.get('mae_pct') or 0) }}</td>
+          <td class="num">{{ r.get('bars_held', 0) }}</td>
+          <td>{% if r.get('status') == 'closed' %}<span class="badge {{ 'ok' if (r.get('net_pct') or 0) > 0 else 'danger' }}">closed</span>{% else %}<span class="badge">open · осталось {{ r.get('remaining_bars', 0) }}</span>{% endif %}</td>
+          <td class="dim">{{ (r.get('exit_at') or '—')[5:16]|replace('T', ' ') }}</td>
+        </tr>
+        {% endfor %}
+        {% if not (lg.get('closed') or lg.get('open')) %}
+        <tr><td colspan="13" class="dim">Ledger ещё не собран: обновите сигнал, чтобы рассчитать исходы после горизонта.</td></tr>
+        {% endif %}
+      </tbody>
+    </table></div>
+    <p class="res-sub">Закрытые сделки сохраняются в ledger даже после очистки истории сигналов; открытые
+      пересчитываются при каждом запуске. Missing: {{ lsum.get('missing', 0) }} — сигналы, для которых
+      больше нет кэша свечей.</p>
+
+    <h3 class="res-title">Ограничения</h3>
+    <ul class="forecast-caveats">
+      {% for item in signal.caveats %}<li>{{ item }}</li>{% endfor %}
+      {% if not signal.caveats %}<li>Срез ещё не опубликован.</li>{% endif %}
+    </ul>
+    <p class="res-sub">Источник: публичные OHLCV <code>scripts/intraday_data/ohlcv</code> (кэш
+      <code>intraday_probe.py</code>). Параметры и состояние снимка — в <code>freshness.json</code>
+      под ключами <code>intraday_signal</code> и <code>intraday_ledger</code>. Обновление раз
+      в 15 минут по Москве, детали в <code>README.md</code>.</p>
+  </div>
+</section>
+{% endblock %}

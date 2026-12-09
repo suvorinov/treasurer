@@ -6,13 +6,23 @@
       {% set fr = research.freshness.datasets if research.freshness and research.freshness.datasets else {} %}
       {% set a = fr.get('actions', {}) %}
       {% set st = a.get('status', 'unknown') %}
-      <span class="fresh {{ 'ok' if st=='ok' else ('stale' if st=='stale' else ('error' if st=='error' else '')) }}">
+      <span class="fresh {{ 'ok' if st=='ok' else ('stale' if st=='stale' else ('error' if st=='error' else '')) }}"
+            data-status="{{ st }}"
+            title="{{ a.get('error') or 'Статус свежести снимка' }}">
         {{ 'актуально' if st=='ok' else ('устарело' if st=='stale' else ('ошибка обновления' if st=='error' else 'архив')) }}
       </span>
       {% if a.get('built_at') %}<span class="cnt">обновлено {{ a.get('built_at')[:16]|replace('T',' ') }}</span>{% endif %}
     </div>
   </div>
   <div class="p-body">
+    {% if st in ('stale', 'error') %}
+    <div class="fresh-warn{{ ' error' if st=='error' else '' }}" id="res-fresh-warn">
+      <b>{{ 'Ошибка обновления исследования.' if st=='error' else 'Данные исследования устарели.' }}</b>
+      Показан последний успешный снимок{% if a.get('built_at') %} от {{ a.get('built_at')[:16]|replace('T',' ') }} UTC{% endif %}{% if a.get('age_sec') is not none %} · {{ (a.get('age_sec') // 3600) }} ч назад{% endif %}.
+      Проверьте, что ежедневное задание cron/systemd действительно пишет <code>freshness.json</code>.
+      {% if a.get('error') %}<span class="dim">{{ a.get('error') }}</span>{% endif %}
+    </div>
+    {% endif %}
     {% if not research.available %}
     <p class="res-note">Снимок <code>research/dd2_data</code> не найден. Порядок сборки описан в
       <code>research/README.md</code>; живые спреды выше продолжают работать.</p>
@@ -44,10 +54,19 @@
     {% set v3fr = fr.get('today_v3', {}) %}
     {% set v3st = v3fr.get('status', 'unknown') %}
     <h3 id="res-v3" class="res-title">H-1 v3 · шорт breakdown на срезе
-      <span class="fresh {{ 'ok' if v3st=='ok' else ('stale' if v3st=='stale' else ('error' if v3st=='error' else '')) }}">
+      <span class="fresh {{ 'ok' if v3st=='ok' else ('stale' if v3st=='stale' else ('error' if v3st=='error' else '')) }}"
+            data-status="{{ v3st }}"
+            title="{{ v3fr.get('error') or 'Статус свежести v3-среза' }}">
         {{ 'актуально' if v3st=='ok' else ('устарело' if v3st=='stale' else ('ошибка обновления' if v3st=='error' else 'архив')) }}
       </span>
     </h3>
+    {% if v3st in ('stale', 'error') %}
+    <div class="fresh-warn{{ ' error' if v3st=='error' else '' }}" id="res-v3-warn">
+      <b>{{ 'Ошибка пересчёта v3.' if v3st=='error' else 'v3-срез устарел.' }}</b>
+      Свечи заканчиваются на {{ research.v3.today.date }}; показан последний успешный снимок.
+      {% if v3fr.get('error') %}<span class="dim">{{ v3fr.get('error') }}</span>{% endif %}
+    </div>
+    {% endif %}
     <p class="res-note">Отдельная стратегия из <code>scripts/dd_*.py</code>: шорт на пробое 20-дневного минимума
       с гейтом BTC. Это <b>не</b> лонговые таблицы выше и не живой сигнал терминала. Свечи заканчиваются
       на {{ research.v3.today.date }}; перед сделкой проверьте live-цену, стакан, borrow/funding и новости.</p>

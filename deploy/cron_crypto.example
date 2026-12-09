@@ -1,0 +1,10 @@
+# Live-радар крипты «Казначея»: цикл на 55 секунд каждую минуту.
+# Внутри тикеры обновляются каждые 15 секунд, 1m-бары — раз в минуту,
+# funding/open interest — раз в 5 минут. Приложение читает только
+# опубликованный снимок, поэтому сборщик можно останавливать без потери страницы.
+# Установка: `crontab deploy/crontab.example` (замените путь) или строка в `crontab -e`.
+* * * * * cd /path/to/treasurer && mkdir -p scripts/intraday_data/logs && ./scripts/crypto_cron.sh >> scripts/intraday_data/logs/cron.log 2>&1
+
+# Если биржи доступны только через прокси, добавьте в окружение cron:
+# PROXY_URL=http://user:pass@host:port
+# (или экспортируйте PROXY_URL в скрипте/юните).

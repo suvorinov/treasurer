@@ -147,8 +147,10 @@ async def fetch_corp() -> list[CorpBond]:
         if coupon <= 0 and cpct > 0:
             coupon = face * cpct / 100.0 / freq
         nxt = pdate(s.get("NEXTCOUPON"))
-        # Заведомо нереалистичные доходности (ошибки ISS по амортизации/купонам)
-        # замусоривают таблицу и кривую — отбрасываем их на этапе загрузки.
+        # Высокий YTM у амортизируемых/плавающих выпусков — обычно не ошибка
+        # парсера, а distressed-дисконт; независимый расчёт cash-flow IRR это
+        # подтверждает. Отбрасываем только заведомо невозможные значения,
+        # а >50% помечаем в таблице как distressed (см. fragments.render_corp).
         if price <= 0 or not (0 < ytm <= 100) or coupon <= 0:
             continue
         try:

@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import csv
+import io
 from datetime import date, datetime, timedelta
 
 from fastapi import APIRouter, Request
-from fastapi.responses import JSONResponse, PlainTextResponse
+from fastapi.responses import JSONResponse, PlainTextResponse, Response
 
 from .analytics import select, simulate
 from .config import CRYPTO_EXCHANGES, CRYPTO_SYMBOLS, FEE_RATE
@@ -13,7 +15,13 @@ from .db import ex, push_event, q
 from .market import spreads
 from .pages import index  # noqa: F401  — совместимость со старым импортом
 from .params import params, view_bonds, view_corp
-from .research import snapshot as research_snapshot
+from .research import (
+    alt_series_points,
+    alt_stats_snapshot,
+    crypto_live_snapshot,
+    signal_snapshot,
+    snapshot as research_snapshot,
+)
 from .research_jobs import (
     latest as research_job_latest,
     start as start_research_job,
@@ -213,6 +221,75 @@ async def api_research_v3() -> JSONResponse:
 async def api_research_forecast() -> JSONResponse:
     """Сценарный bootstrap роста альтов: распределения, а не предсказание цены."""
     return JSONResponse(research_snapshot().get("forecast", {"available": False}))
+
+
+@router.get("/api/alt-stats")
+async def api_alt_stats(q: str = "", sort: str = "qvol_avg_m", order: str = "desc",
+                        min_qvol: float = 0.0, positive_only: bool = False,
+                        liquid_only: bool = False, limit: int = 200,
+                        offset: int = 0) -> JSONResponse:
+    """Полная статистика по всем алтам за последние 3 года (срез, не live)."""
+    return JSONResponse(alt_stats_snapshot(
+        q=q, sort=sort, order=order, min_qvol=min_qvol,
+        positive_only=positive_only, liquid_only=liquid_only,
+        limit=limit, offset=offset))
+
+
+@router.get("/api/alt-stats/series/{base}")
+async def api_alt_series(base: str) -> JSONResponse:
+    """Недельные кривые доходности, просадки и волатильности одной монеты."""
+    data = alt_series_points(base)
+    if not data:
+        return JSONResponse({"error": "unknown base"}, status_code=404)
+    return JSONResponse(data)
+
+
+@router.get("/api/alt-stats.csv")
+async def api_alt_stats_csv(q: str = "", sort: str = "qvol_avg_m", order: str = "desc",
+                            min_qvol: float = 0.0, positive_only: bool = False,
+                            liquid_only: bool = False) -> Response:
+    """Выгрузка всей 3-летней статистики по текущему фильтру в CSV."""
+    data = alt_stats_snapshot(q=q, sort=sort, order=order, min_qvol=min_qvol,
+                              positive_only=positive_only, liquid_only=liquid_only,
+                              limit=1000, offset=0)
+    flat = []
+    for row in data["rows"]:
+        item = {k: v for k, v in row.items() if k != "manual"}
+        for key, value in (row.get("manual") or {}).items():
+            item[f"manual_{key}"] = value
+        flat.append(item)
+    fields = sorted(set().union(*(row.keys() for row in flat))) if flat else ["base"]
+    buf = io.StringIO()
+    writer = csv.DictWriter(buf, fieldnames=fields, delimiter=";", extrasaction="ignore")
+    writer.writeheader()
+    writer.writerows(flat)
+    return Response(buf.getvalue(), media_type="text/csv; charset=utf-8",
+                    headers={"Content-Disposition": 'attachment; filename="alt_stats_3y.csv"'})
+
+
+@router.get("/api/crypto/live")
+async def api_crypto_live(q: str = "", sort: str = "qvol_24h_m",
+                          order: str = "desc", tag: str = "",
+                          min_qvol: float = 0.0, limit: int = 60) -> JSONResponse:
+    """Live-радар альтов: только опубликованный снимок, без ключей и ордеров."""
+    return JSONResponse(crypto_live_snapshot(
+        q=q, sort=sort, order=order, tag=tag, min_qvol=min_qvol, limit=limit))
+
+
+@router.get("/api/signal")
+async def api_signal() -> JSONResponse:
+    """Живой paper-сигнал: только опубликованный срез, без торговых ключей."""
+    return JSONResponse(signal_snapshot())
+
+
+@router.post("/api/signal/run")
+async def api_signal_run() -> JSONResponse:
+    """Обновить сигнал: докачать новые бары и переопубликовать срез."""
+    try:
+        job_id = start_research_job({"mode": "signal"})
+    except RuntimeError as exc:
+        return JSONResponse({"error": str(exc)}, status_code=409)
+    return JSONResponse({"job": job_id, "status": "running"})
 
 
 @router.post("/api/research/run")

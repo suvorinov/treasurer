@@ -9,6 +9,8 @@ research-скрипты, не ходит в сеть и не смешивает 
 from __future__ import annotations
 
 import json
+import re
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -30,6 +32,11 @@ SIM_KEYS = (
     "w0.05 pos20", "w0.10 pos10", "gov 0.15/0.25/0.35",
     "x2 gov 0.15/0.25/0.35", "hot>0.10", "nogov w0.10 pos10 x2",
 )
+
+# Тяжёлые снимки (900 КБ таблиц и ~4.5 МБ недельных рядов) читаем лениво и
+# кэшируем по mtime: /api/state и живые страницы от этого не зависят.
+_SAFE_ALT = re.compile(r"^[A-Z0-9_]{1,24}$")
+_ALT_CACHE: dict[str, tuple[tuple, dict]] = {}
 
 
 def _read_json(path: Path) -> dict:
@@ -297,6 +304,353 @@ def _forecast_snapshot() -> dict:
     }
 
 
+def _cached_json(name: str) -> dict:
+    """Читает published JSON с fallback; кэш сбрасывается при замене файла."""
+    path = LATEST_DIR / name
+    if not path.is_file() or not path.stat().st_size:
+        path = DATA_DIR / name
+    key = (str(path), path.stat().st_mtime_ns if path.is_file() else 0,
+           path.stat().st_size if path.is_file() else 0)
+    hit = _ALT_CACHE.get(name)
+    if hit and hit[0] == key:
+        return hit[1]
+    data = _read_json(path)
+    _ALT_CACHE[name] = (key, data)
+    return data
+
+
+def _alt_freshness() -> dict:
+    ds = _freshness().get("datasets", {}).get("alt_stats", {})
+    return dict(ds) if isinstance(ds, dict) else {}
+
+
+def alt_stats_meta() -> dict:
+    """Лёгкое описание 3-летнего среза для страницы (без строк таблицы)."""
+    raw = _cached_json("dd_alt_stats.json")
+    return {
+        "available": bool(raw.get("rows")),
+        "as_of": str(raw.get("as_of", "")),
+        "start": str(raw.get("start", "")),
+        "years": int(_num(raw.get("years"), 3)),
+        "built_at": str(raw.get("built_at", "")),
+        "universe": int(_num(raw.get("universe"))),
+        "summary": raw.get("summary", {}) if isinstance(raw.get("summary"), dict) else {},
+        "chart_bases": [str(x) for x in (raw.get("chart_bases") or [])][:30],
+        "freshness": _alt_freshness(),
+    }
+
+
+def alt_stats_snapshot(q: str = "", sort: str = "qvol_avg_m", order: str = "desc",
+                       min_qvol: float = 0.0, positive_only: bool = False,
+                       liquid_only: bool = False, limit: int = 200,
+                       offset: int = 0) -> dict:
+    """Строки полной статистики с фильтром и сортировкой на стороне сервера."""
+    meta = alt_stats_meta()
+    raw = _cached_json("dd_alt_stats.json")
+    rows = raw.get("rows", [])
+    rows = [r for r in rows if isinstance(r, dict)]
+
+    needle = q.strip().upper()
+    if needle:
+        rows = [r for r in rows if needle in str(r.get("base", "")).upper()]
+    if min_qvol > 0:
+        rows = [r for r in rows if _num(r.get("qvol_avg_m")) >= min_qvol]
+    if positive_only:
+        rows = [r for r in rows if _num(r.get("total_pct")) > 0]
+    if liquid_only:
+        rows = [r for r in rows if _num(r.get("qvol_avg_m")) >= 10]
+
+    allowed = {
+        "base", "total_pct", "cagr_pct", "max_dd_pct", "dd95_pct", "vol_ann_pct",
+        "vol30_pct", "sharpe", "calmar", "qvol_avg_m", "qvol_last_m", "qvol_trend_pct",
+        "ret30_pct", "ret90_pct", "ret365_pct", "corr_btc", "beta_btc", "days",
+        "from_hi_pct", "underwater_pct", "ret_risk_on_pct", "ret_risk_off_pct",
+        "fdv_mcap", "mcap_m", "spread_bps", "funding_ann_pct", "series",
+    }
+    if sort not in allowed:
+        sort = "qvol_avg_m"
+    reverse = str(order).lower() != "asc"
+    rows.sort(key=lambda r: (str(r.get(sort, "")).upper() if sort == "base"
+                             else _num(r.get(sort))), reverse=reverse)
+    total = len(rows)
+    limit = max(1, min(int(limit), 1000))
+    offset = max(0, int(offset))
+    result = dict(meta)
+    result.update({"total": total, "limit": limit, "offset": offset,
+                   "rows": rows[offset:offset + limit]})
+    return result
+
+
+def alt_series_points(base: str) -> dict | None:
+    """Недельные кривые equity/drawdown/volatility для одного алта."""
+    base = str(base or "").upper()
+    if not _SAFE_ALT.fullmatch(base):
+        return None
+    raw = _cached_json("dd_alt_series.json")
+    bases = raw.get("bases", {})
+    points = bases.get(base) if isinstance(bases, dict) else None
+    if not isinstance(points, list) or not points:
+        return None
+    return {"base": base, "as_of": str(raw.get("as_of", "")),
+            "start": str(raw.get("start", "")), "points": points}
+
+
+def ledger_snapshot() -> dict:
+    """Paper-ledger: фактические исходы сигналов после горизонта удержания."""
+    raw = _cached_json("dd_intraday_ledger.json")
+    ds = _freshness().get("datasets", {}).get("intraday_ledger", {})
+
+    def rows(key: str, limit: int) -> list:
+        items = raw.get(key)
+        if not isinstance(items, list):
+            return []
+        return [r for r in items if isinstance(r, dict)][:limit]
+
+    def obj(key: str) -> dict:
+        value = raw.get(key)
+        return value if isinstance(value, dict) else {}
+
+    equity = raw.get("equity")
+    if not isinstance(equity, list):
+        equity = []
+    caveats = raw.get("caveats") if isinstance(raw.get("caveats"), list) else []
+    return {
+        "available": bool(raw.get("as_of")),
+        "as_of": str(raw.get("as_of", "")),
+        "built_at": str(raw.get("built_at", "")),
+        "mode": str(raw.get("mode", "paper/ledger")),
+        "summary": obj("summary"),
+        "windows": obj("windows"),
+        "placebo": obj("placebo"),
+        "equity": [p for p in equity if isinstance(p, dict)][-500:],
+        "closed": rows("closed", 200),
+        "open": rows("open", 50),
+        "missing": rows("missing", 50),
+        "caveats": [str(x) for x in caveats],
+        "freshness": dict(ds) if isinstance(ds, dict) else {},
+    }
+
+
+def signal_snapshot() -> dict:
+    """Живой paper-сигнал: читает готовый срез, не запуская research-скрипты."""
+    raw = _cached_json("dd_intraday_signal.json")
+    ds = _freshness().get("datasets", {}).get("intraday_signal", {})
+    limits = {"signals": 30, "candidates": 80, "history": 60}
+
+    def rows(key: str) -> list:
+        items = raw.get(key)
+        if not isinstance(items, list):
+            return []
+        return [r for r in items if isinstance(r, dict)][:limits[key]]
+
+    params = raw.get("params") if isinstance(raw.get("params"), dict) else {}
+    stats = raw.get("stats") if isinstance(raw.get("stats"), dict) else {}
+    caveats = raw.get("caveats") if isinstance(raw.get("caveats"), list) else []
+    return {
+        "available": bool(raw.get("as_of")),
+        "as_of": str(raw.get("as_of", "")),
+        "built_at": str(raw.get("built_at", "")),
+        "mode": str(raw.get("mode", "shadow/paper")),
+        "exchange": str(raw.get("exchange", "")),
+        "symbols": int(_num(raw.get("symbols"))),
+        "timeframes": [str(x) for x in (raw.get("timeframes") or [])],
+        "params": params,
+        "stats": stats,
+        "signals": rows("signals"),
+        "candidates": rows("candidates"),
+        "history": rows("history"),
+        "caveats": [str(x) for x in caveats],
+        "freshness": dict(ds) if isinstance(ds, dict) else {},
+        "ledger": ledger_snapshot(),
+    }
+
+
+CRYPTO_LIVE_TTL = 90
+CRYPTO_LIVE_SORTS = {
+    "rank", "qvol_24h_m", "change_24h_pct", "ret_1m_pct", "ret_5m_pct",
+    "ret_15m_pct", "ret_1h_pct", "vol_z", "vol_1h_pct",
+    "spread_bps", "x_spread_bps", "funding_ann_pct",
+    "oi_change_1h_pct", "rs_btc_1h_pct",
+}
+CRYPTO_LIVE_TAGS = {
+    "volume_spike": ("VOL", "t-cyan", "Объём выше нормы: z ≥ 2"),
+    "breakout": ("BRK", "t-gold", "Новый 15m-максимум при росте"),
+    "dump": ("DUMP", "t-amber", "Резкое падение за 15 минут"),
+    "high_funding": ("FUND", "t-slate", "Funding по модулю ≥ 30% годовых"),
+    "oi_spike": ("OI", "t-cyan", "Open interest вырос ≥ 5% за час"),
+    "rs_strong": ("RS", "t-gold", "Сильнее BTC за последний час"),
+    "wide_spread": ("SPR", "t-amber", "Кросс-биржевой спред ≥ 10 bps"),
+}
+CRYPTO_LIVE_TAG_ORDER = tuple(CRYPTO_LIVE_TAGS)
+
+
+def _live_cls(value) -> str:
+    number = _num(value, None)
+    if number is None:
+        return "flat"
+    return "up" if number > 0 else ("down" if number < 0 else "flat")
+
+
+def _live_price(value) -> str:
+    number = _num(value, None)
+    if number is None or number <= 0:
+        return "—"
+    if number >= 1000:
+        return f"{number:,.0f}".replace(",", " ")
+    if number >= 1:
+        return f"{number:.2f}"
+    if number >= 0.01:
+        return f"{number:.4f}"
+    return f"{number:.6f}"
+
+
+def _live_pct(value, digits: int = 2, signed: bool = True) -> str:
+    number = _num(value, None)
+    if number is None:
+        return "—"
+    return (f"{number:+.{digits}f}%" if signed else f"{number:.{digits}f}%")
+
+
+def _live_num(value, digits: int = 2) -> str:
+    number = _num(value, None)
+    if number is None:
+        return "—"
+    return f"{number:,.{digits}f}".replace(",", " ")
+
+
+def crypto_live_snapshot(q: str = "", sort: str = "qvol_24h_m",
+                         order: str = "desc", tag: str = "",
+                         min_qvol: float = 0.0, limit: int = 60) -> dict:
+    """Live-радар: читает опубликованный JSON, фильтрует и готовит строки для UI."""
+    raw = _load("crypto_radar.json")
+    all_rows = [dict(row) for row in raw.get("rows", [])
+                if isinstance(row, dict)] if isinstance(raw.get("rows"), list) else []
+    total = len(all_rows)
+    tag_counts = Counter(
+        tag for row in all_rows for tag in (row.get("tags") or [])
+        if tag in CRYPTO_LIVE_TAGS)
+    rows = list(all_rows)
+
+    q_input = str(q or "").strip()
+    q = q_input.upper()
+    if q:
+        rows = [row for row in rows
+                if q in str(row.get("base", "")).upper()
+                or q in str(row.get("symbol", "")).upper()]
+    tag = str(tag or "").strip()
+    if tag:
+        rows = [row for row in rows if tag in (row.get("tags") or [])]
+    min_qvol = _num(min_qvol, 0.0)
+    if min_qvol > 0:
+        rows = [row for row in rows if _num(row.get("qvol_24h_m")) >= min_qvol]
+
+    sort = str(sort or "qvol_24h_m")
+    if sort not in CRYPTO_LIVE_SORTS:
+        sort = "qvol_24h_m"
+    desc = str(order or "desc").lower() != "asc"
+    if desc:
+        rows.sort(key=lambda row: (row.get(sort) is None, -_num(row.get(sort))))
+    else:
+        rows.sort(key=lambda row: (row.get(sort) is None, _num(row.get(sort))))
+    try:
+        limit = max(1, min(200, int(limit)))
+    except (TypeError, ValueError):
+        limit = 60
+    shown = rows[:limit]
+
+    for row in shown:
+        row["tags_meta"] = [
+            {"key": key, "label": CRYPTO_LIVE_TAGS[key][0],
+             "cls": CRYPTO_LIVE_TAGS[key][1], "title": CRYPTO_LIVE_TAGS[key][2]}
+            for key in (row.get("tags") or []) if key in CRYPTO_LIVE_TAGS
+        ]
+        row["price_s"] = _live_price(row.get("price"))
+        row["change_24h_s"] = _live_pct(row.get("change_24h_pct"))
+        row["ret_1m_s"] = _live_pct(row.get("ret_1m_pct"))
+        row["ret_5m_s"] = _live_pct(row.get("ret_5m_pct"))
+        row["ret_15m_s"] = _live_pct(row.get("ret_15m_pct"))
+        row["ret_1h_s"] = _live_pct(row.get("ret_1h_pct"))
+        row["qvol_s"] = _live_num(row.get("qvol_24h_m"), 1)
+        row["vol_z_s"] = _live_num(row.get("vol_z"), 2)
+        row["vol_1h_s"] = _live_pct(row.get("vol_1h_pct"), 2, signed=False)
+        row["spread_s"] = _live_num(row.get("spread_bps"), 1)
+        row["x_spread_s"] = _live_num(row.get("x_spread_bps"), 1)
+        row["funding_s"] = _live_pct(row.get("funding_ann_pct"), 1)
+        row["oi_s"] = _live_pct(row.get("oi_change_1h_pct"), 1)
+        row["rs_s"] = _live_pct(row.get("rs_btc_1h_pct"), 2)
+        for key in ("change_24h", "ret_1m", "ret_5m", "ret_15m", "ret_1h",
+                    "oi", "rs"):
+            source = {"oi": "oi_change_1h_pct", "rs": "rs_btc_1h_pct"}.get(
+                key, f"{key}_pct")
+            row[f"{key}_cls"] = _live_cls(row.get(source))
+        funding = _num(row.get("funding_ann_pct"), None)
+        row["funding_cls"] = ("down" if funding is not None and funding > 30
+                              else "up" if funding is not None and funding < -30
+                              else "flat")
+        row["x_spread_cls"] = ("up" if _num(row.get("x_spread_bps"), None) is not None
+                               and _num(row.get("x_spread_bps")) >= 10 else "flat")
+        row["spread_cls"] = ("up" if _num(row.get("spread_bps"), None) is not None
+                             and _num(row.get("spread_bps")) >= 10 else "flat")
+        row["vol_z_cls"] = ("up" if _num(row.get("vol_z"), None) is not None
+                            and _num(row.get("vol_z")) >= 2 else "flat")
+
+    built = str(raw.get("built_at") or raw.get("as_of") or "")
+    age = _iso_age_sec(built)
+    ttl = int(_num(raw.get("ttl_sec"), CRYPTO_LIVE_TTL))
+    status = "missing"
+    if raw:
+        status = "ok"
+        if age is None:
+            status = "unknown"
+        elif age > ttl:
+            status = "stale"
+    if str(raw.get("mode")) == "error":
+        status = "error"
+    status_label = {
+        "ok": "актуально", "stale": "устарело", "error": "ошибка",
+        "unknown": "архив", "missing": "нет данных",
+    }.get(status, "архив")
+
+    summary = raw.get("summary") if isinstance(raw.get("summary"), dict) else {}
+    summary = dict(summary)
+    summary["breadth_s"] = _live_pct(summary.get("breadth_pct"), 1, signed=False)
+    summary["median_1h_s"] = _live_pct(summary.get("median_1h_pct"))
+    summary["btc_1h_s"] = _live_pct(summary.get("btc_1h_pct"))
+    for key in ("best_15m", "worst_15m"):
+        item = summary.get(key)
+        if isinstance(item, dict):
+            item = dict(item)
+            item["value_s"] = _live_pct(item.get("value"))
+            summary[key] = item
+    meta = raw.get("meta") if isinstance(raw.get("meta"), dict) else {}
+    caveats = ([str(item) for item in raw.get("caveats", [])]
+               if isinstance(raw.get("caveats"), list) else [])
+    mode = str(raw.get("mode", ""))
+    return {
+        "available": bool(raw) and bool(all_rows),
+        "as_of": str(raw.get("as_of", "")),
+        "built_at": built,
+        "mode": mode,
+        "mode_label": {"live": "live", "partial": "частично"}.get(mode, mode or "—"),
+        "primary": str(raw.get("primary", "")),
+        "secondary": str(raw.get("secondary", "")),
+        "rows": shown,
+        "total": total,
+        "shown": len(shown),
+        "summary": summary,
+        "meta": meta,
+        "caveats": caveats,
+        "tag_counts": {key: tag_counts.get(key, 0) for key in CRYPTO_LIVE_TAG_ORDER},
+        "tag_order": list(CRYPTO_LIVE_TAG_ORDER),
+        "filters": {"q": q, "q_input": q_input, "tag": tag,
+                    "min_qvol": min_qvol, "sort": sort,
+                    "order": "desc" if desc else "asc", "limit": limit},
+        "freshness": {"status": status, "label": status_label,
+                      "age_sec": age, "ttl_sec": ttl,
+                      "error": str(raw.get("error") or "")},
+    }
+
+
 def snapshot() -> dict:
     """Готовит компактные данные для страницы и API /api/research."""
     manifest = _load("MANIFEST.json")
@@ -555,4 +909,5 @@ def snapshot() -> dict:
         },
         "v3": _v3_snapshot(),
         "forecast": _forecast_snapshot(),
+        "alt_stats": alt_stats_meta(),
     }

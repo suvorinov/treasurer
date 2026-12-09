@@ -7,6 +7,7 @@ __pycache__/
 data/
 app/data/
 scripts/data/
+.run/
 *.db
 *.db-shm
 *.db-wal
@@ -24,3 +25,10 @@ scripts/dd2_data/prices/
 scripts/dd2_data/dd_windows*.csv
 scripts/dd2_data/dd_today_candidates.csv
 scripts/dd2_data/logs/
+scripts/dd2_data/dd_alt_stats.json
+scripts/dd2_data/dd_alt_series.json
+scripts/dd2_data/alt_series/
+research/dd2_data/dd_alt_stats.json
+research/dd2_data/dd_alt_series.json
+research/dd2_data/dd_intraday_signal.json
+scripts/intraday_data/
