@@ -15,6 +15,7 @@ from .db import ex, push_event, q
 from .market import spreads
 from .pages import index  # noqa: F401  — совместимость со старым импортом
 from .params import params, view_bonds, view_corp
+from .pipeline import snapshot as pipeline_snapshot
 from .research import (
     alt_series_points,
     alt_stats_snapshot,
@@ -265,6 +266,12 @@ async def api_alt_stats_csv(q: str = "", sort: str = "qvol_avg_m", order: str = 
     writer.writerows(flat)
     return Response(buf.getvalue(), media_type="text/csv; charset=utf-8",
                     headers={"Content-Disposition": 'attachment; filename="alt_stats_3y.csv"'})
+
+
+@router.get("/api/pipeline")
+async def api_pipeline() -> JSONResponse:
+    """Сводка фонового сбора: freshness, снимки, lock-файлы и хвосты логов."""
+    return JSONResponse(pipeline_snapshot())
 
 
 @router.get("/api/crypto/live")

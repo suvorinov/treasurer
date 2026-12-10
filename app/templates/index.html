@@ -29,5 +29,13 @@
   <a class="quick" href="/docs"><b>Документация →</b><span>Материалы по ОФЗ и крипте: каталог с поиском, просмотр HTML и PDF.</span></a>
 </div>
 
+<section id="pipeline" class="pipeline-sec reveal">
+  <div class="panel">
+    <div class="p-head"><span class="mark cy"></span><h2>Пайплайн данных</h2><div class="sp"><span class="cnt">freshness · снимки · lock-файлы</span></div></div>
+    <div id="pipeline-box">{{ pipeline_html|safe }}</div>
+  </div>
+</section>
+
 {% include "_curve.html" %}
+
 {% endblock %}

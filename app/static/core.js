@@ -242,15 +242,9 @@ function paint(st,corpSt){
     renderWatch(watch);
   }
   if(!IS_SIGNAL){ renderAlerts(alerts,names); renderEvents(feedEvents); }
-  /* лента */
-  if(IS_SIGNAL){
-    const sd=SIG.data||{};
-    const items=(sd.signals||[]).concat(sd.history||[]).slice(0,14).map(r=>{
-      const t=(r.validation&&r.validation.test)||{};
-      return `<span><i>${esc(r.base)} ${esc(r.tf)}</i><b class="${r.side==='long'?'up':'down'}">${esc(r.side)}</b> `+
-             `<span class="dim">${sigPct(t.exp_pct,1)} · ${esc(r.kind)}</span></span>`;});
-    setHtml('#tape',(items.join('')+items.join(''))||'<span class="dim">сигналов пока нет — смотрите кандидатов на /signal</span>');
-  }else{
+  /* Ленты в шапке общие для всех страниц: ОФЗ/спред, крипта и корп.
+     На /signal они не подменяются сигнальным срезом — он живёт только в теле
+     страницы и боковых панелях. */
   const B=st.best_spread;
   const items=st.curve.slice(0,14).map(c=>{
     const cls=c.y>=16.5?'up':c.y>=15.5?'flat':'down';
@@ -272,7 +266,6 @@ function paint(st,corpSt){
   /* новые события → звук/тост */
   const top=feedEvents[0];
   if(top&&top.id>lastEvent){ if(lastEvent){ toast(top.msg,top.level==='ok'?'ok':top.level==='warn'?'warn':'info'); chime(top.level);} lastEvent=top.id; }
-  }
 }
 function drawCurve(pts,boxId='#curve-box',scale='ofz'){
   const box=$(boxId); if(!box)return;
@@ -1173,6 +1166,50 @@ function bindCryptoLive(){
   CRL.timer=setInterval(()=>{if(!document.hidden)crlLoad();},12000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)crlLoad();});
 }
+/* ================= пайплайн данных ================= */
+const PL={busy:false,timer:null,lastError:''};
+function plBadge(o){
+  const pill=$('#pipe-pill');if(!pill)return;
+  const status=String((o||{}).status||'');
+  const known=['ok','running','stale','error'].includes(status)?status:'';
+  pill.className='pipe-pill'+(known?' '+known:'');
+  setTxt('#pipe-pill-t',(o||{}).label||'Сбор: —');
+  const running=Number((o||{}).running||0),fresh=Number((o||{}).fresh||0),jobs=Number((o||{}).jobs||0);
+  pill.title=`${(o||{}).label||'Пайплайн'} · в работе ${running} · свежих ${fresh}/${jobs}`;
+}
+async function plLoad(){
+  if(PL.busy||paused||document.hidden)return;
+  PL.busy=true;
+  try{
+    const box=$('#pipeline-box');
+    const reqs=[fetch('/api/pipeline',{cache:'no-store'})];
+    if(box)reqs.push(fetch('/frag/pipeline',{cache:'no-store'}));
+    const res=await Promise.all(reqs);
+    const jr=res[0];
+    if(!jr.ok)throw new Error('HTTP '+jr.status);
+    const d=await jr.json();
+    plBadge(d.overall||{});
+    if(box){
+      const fr=res[1];
+      if(!fr||!fr.ok)throw new Error('HTTP '+(fr?fr.status:'—'));
+      box.innerHTML=await fr.text();
+    }
+    PL.lastError='';
+  }catch(e){
+    if(PL.lastError!==e.message){
+      PL.lastError=e.message;
+      const pill=$('#pipe-pill');
+      if(pill){pill.className='pipe-pill error';setTxt('#pipe-pill-t','Сбор: нет связи');pill.title='Пайплайн: '+e.message;}
+    }
+  }finally{PL.busy=false;}
+}
+function bindPipeline(){
+  if(!has('#pipe-pill')&&!has('#pipeline-box'))return;
+  plLoad();
+  if(PL.timer)clearInterval(PL.timer);
+  PL.timer=setInterval(()=>{if(!document.hidden)plLoad();},10000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)plLoad();});
+}
 /* ================= документация ================= */
 function bindDocs(){
   const input=$('#doc-search'); if(!input)return;
@@ -1203,6 +1240,6 @@ document.documentElement.dataset.theme=localStorage.getItem('kz.theme')||'dark';
 setTxt('#sound',sound?'🔔':'🔕'); toggle('#sound','off',!sound);
 if(IS_CORP){const sp=$('#f-kind option[value="spread"]');if(sp)sp.remove();setVal('#f-kind','ytm');}
 if(IS_CRYPTO){setVal('#f-kind','spread');setVal('#f-val',S.spread);}
-syncLabels(); renderViews(); bindDocs(); bindResearchRun(); bindForecast(); bindAltStats(); bindSignal(); bindCryptoLive(); restart();
+syncLabels(); renderViews(); bindDocs(); bindResearchRun(); bindForecast(); bindAltStats(); bindSignal(); bindCryptoLive(); bindPipeline(); restart();
 window.addEventListener('load',()=>tick(true));
 setTimeout(()=>tick(true),120);

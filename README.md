@@ -458,7 +458,7 @@ best-effort раз в 5 минут; при сбое биржи ошибки по
 
 | Метод | Путь | Что делает |
 |-------|------|------------|
-| GET | `/` | Обзор: KPI, быстрые ссылки, кривая доходности |
+| GET | `/` | Обзор: KPI, быстрые ссылки, панель пайплайна и кривая доходности |
 | GET | `/ofz`, `/corp` (`/corporate`), `/crypto`, `/signal` | Детальные страницы ОФЗ, корп. облигаций, крипты и paper-сигнала |
 | GET | `/docs`, `/docs/view?path=…` | Каталог документации и читалка HTML |
 | GET | `/docs-files/…`, `/static/…` | Оригиналы документов и общие CSS/JS |
@@ -473,13 +473,14 @@ best-effort раз в 5 минут; при сбое биржи ошибки по
 | GET | `/api/alt-stats.csv` | Полная выгрузка 3-летней статистики по текущему фильтру |
 | GET | `/api/signal` | Опубликованный paper-сигнал: активные, кандидаты, история и paper-ledger |
 | GET | `/api/crypto/live` | Live-радар альтов: топ-60 по обороту, фильтры, сортировка, теги |
+| GET | `/api/pipeline` | Статус фонового сбора: freshness, снимки, lock-файлы и хвосты логов |
 | POST | `/api/signal/run` | Фоновое обновление сигнала с докачкой новых свечей |
 | POST | `/api/research/run` | Фоновый пересчёт v3: `today`, `full` или `signal` |
 | GET | `/api/research/job`, `/api/research/job/{id}` | Статус, результат и лог задачи пересчёта |
 | GET | `/api/ofz?...` | Текущая выборка ОФЗ в JSON |
 | GET | `/api/corp?...`, `/api/corp/state?...` | Выборка корп. облигаций и снимок для страницы |
 | GET | `/api/bond/{secid}`, `/api/corp/bond/{secid}` | Карточка выпуска: история, купоны, расчёты |
-| GET | `/frag/ofz`, `/frag/corp`, `/frag/crypto`, `/frag/crypto_live`, `/frag/calc`, `/frag/ladder`, `/frag/corp_calc`, `/frag/corp_ladder` | HTML-фрагменты для HTMX и polling |
+| GET | `/frag/ofz`, `/frag/corp`, `/frag/crypto`, `/frag/crypto_live`, `/frag/pipeline`, `/frag/calc`, `/frag/ladder`, `/frag/corp_calc`, `/frag/corp_ladder` | HTML-фрагменты для HTMX и polling |
 | POST | `/api/watch`, `/api/watch/bulk`, `/api/watch/reorder` | Управление избранным |
 | POST/DELETE | `/api/alerts`, `/api/alerts/{id}`, `/api/alerts/restore` | Управление оповещениями |
 | POST | `/api/reconnect` | Принудительный опрос рынков |

@@ -16,6 +16,8 @@ from .fragments import (
     crypto_live_fragment, render_calc, render_corp, render_corp_calc,
     render_corp_ladder, render_crypto, render_ladder, render_ofz,
 )
+from .pipeline import fragment as pipeline_fragment
+from .pipeline import snapshot as pipeline_snapshot
 from .research import crypto_live_snapshot, signal_snapshot, snapshot as research_snapshot
 
 router = APIRouter()
@@ -28,8 +30,10 @@ async def _page(r: Request, name: str, page: str = "", **ctx) -> HTMLResponse:
 
 @router.get("/", response_class=HTMLResponse)
 async def index(r: Request) -> HTMLResponse:
-    """Главная: KPI, быстрые ссылки и кривая доходности."""
-    return await _page(r, "index.html", page="home")
+    """Главная: KPI, быстрые ссылки и панель состояния сбора данных."""
+    pipe = pipeline_snapshot()
+    return await _page(r, "index.html", page="home",
+                       pipeline_html=pipeline_fragment(pipe))
 
 
 @router.get("/ofz", response_class=HTMLResponse)

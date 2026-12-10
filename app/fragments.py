@@ -12,6 +12,8 @@ from .config import CRYPTO_EXCHANGES, FEE_RATE, IIS_CAP, NDFL
 from .db import q
 from .market import spreads
 from .params import money, params, view_bonds, view_corp
+from .pipeline import fragment as pipeline_fragment
+from .pipeline import snapshot as pipeline_snapshot
 from .research import CRYPTO_LIVE_TAGS, crypto_live_snapshot
 from .seed import seed_bonds, seed_corp
 from .state import ST
@@ -392,6 +394,12 @@ def render_crypto_live(r: Request) -> str:
         limit=qp.get("limit", 60),
     )
     return crypto_live_fragment(snap)
+
+
+@router.get("/frag/pipeline", response_class=HTMLResponse)
+async def render_pipeline_frag() -> str:
+    """Статус пайплайна для глобальной панели и индикатора в шапке."""
+    return pipeline_fragment(pipeline_snapshot())
 
 
 @router.get("/frag/crypto_live", response_class=HTMLResponse)
