@@ -6,11 +6,14 @@ heartbeat-файлы и lock-файлы. Ничего не пересчитыв�
 
 Алерты (опционально):
   ALERT_WEBHOOK_URL              POST JSON {"text": "..."} (Slack-совместимо)
-  ALERT_TELEGRAM_BOT_TOKEN       токен бота
-  ALERT_TELEGRAM_CHAT_ID         chat_id получателя
 
-Значения также читаются из `.env` в корне проекта, но переменные окружения
-имеют приоритет. Повторные одинаковые алерты подавляются на 6 часов.
+Значение также читается из `.env` в корне проекта, но переменная окружения
+имеет приоритет. Повторные одинаковые алерты подавляются на 6 часов.
+Других внешних каналов нет: Telegram в России заблокирован, поэтому
+поддержка Telegram удалена, а не оставлена как необязательный резерв.
+
+Проверка доставки без ожидания реальной аварии:
+  python scripts/ops_check.py --test-alert
 """
 
 from __future__ import annotations
@@ -22,7 +25,6 @@ import os
 import re
 import sys
 import time
-import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -147,16 +149,7 @@ def _load_dotenv() -> None:
 
 
 def _channels() -> list[str]:
-    channels = []
-    if os.getenv("ALERT_WEBHOOK_URL", "").strip():
-        channels.append("webhook")
-    token = (os.getenv("ALERT_TELEGRAM_BOT_TOKEN")
-             or os.getenv("TELEGRAM_BOT_TOKEN") or "").strip()
-    chat = (os.getenv("ALERT_TELEGRAM_CHAT_ID")
-            or os.getenv("TELEGRAM_CHAT_ID") or "").strip()
-    if token and chat:
-        channels.append("telegram")
-    return channels
+    return ["webhook"] if os.getenv("ALERT_WEBHOOK_URL", "").strip() else []
 
 
 def _post_json(url: str, payload: dict) -> None:
@@ -170,47 +163,21 @@ def _post_json(url: str, payload: dict) -> None:
             raise RuntimeError(f"HTTP {resp.status}")
 
 
-def _post_form(url: str, payload: dict) -> None:
-    body = urllib.parse.urlencode(payload).encode("utf-8")
-    req = urllib.request.Request(
-        url, data=body, method="POST",
-        headers={"Content-Type": "application/x-www-form-urlencoded"},
-    )
-    with urllib.request.urlopen(req, timeout=10) as resp:
-        if resp.status >= 300:
-            raise RuntimeError(f"HTTP {resp.status}")
-
-
 def send_alert(text: str) -> tuple[bool, list[str]]:
-    """Отправляет текст во все настроенные каналы. Ошибки не роняют проверку.
+    """Отправляет текст в настроенный webhook. Ошибки не роняют проверку.
 
-    Успех хотя бы одного канала считается доставкой: иначе неверно
-    настроенный второй канал заставлял бы повторять рабочий алерт каждые
-    5 минут. Ошибки каналов печатаются в stderr.
+    Ошибка доставки печатается в stderr, чтобы cron-лог её сохранил.
+    Повторная отправка того же алерта регулируется в main().
     """
-    used: list[str] = []
     webhook = os.getenv("ALERT_WEBHOOK_URL", "").strip()
-    if webhook:
-        try:
-            _post_json(webhook, {"text": text})
-            used.append("webhook")
-        except Exception as exc:  # noqa: BLE001 - алерт не должен ломать cron
-            print(f"alert webhook failed: {exc}", file=sys.stderr)
-    token = (os.getenv("ALERT_TELEGRAM_BOT_TOKEN")
-             or os.getenv("TELEGRAM_BOT_TOKEN") or "").strip()
-    chat = (os.getenv("ALERT_TELEGRAM_CHAT_ID")
-            or os.getenv("TELEGRAM_CHAT_ID") or "").strip()
-    if token and chat:
-        try:
-            _post_form(f"https://api.telegram.org/bot{token}/sendMessage", {
-                "chat_id": chat,
-                "text": text[:3500],
-                "disable_web_page_preview": "true",
-            })
-            used.append("telegram")
-        except Exception as exc:  # noqa: BLE001
-            print(f"alert telegram failed: {exc}", file=sys.stderr)
-    return bool(used), used
+    if not webhook:
+        return False, []
+    try:
+        _post_json(webhook, {"text": text})
+    except Exception as exc:  # noqa: BLE001 - алерт не должен ломать cron
+        print(f"alert webhook failed: {exc}", file=sys.stderr)
+        return False, []
+    return True, ["webhook"]
 
 
 def collect() -> tuple[list[str], list[str]]:
@@ -365,10 +332,27 @@ def main() -> int:
     ap.add_argument("--quiet", action="store_true", help="печатать только проблемы")
     ap.add_argument("--json", action="store_true", help="вывести отчёт в JSON")
     ap.add_argument("--no-send", action="store_true", help="не отправлять внешние алерты")
+    ap.add_argument("--test-alert", action="store_true",
+                    help="отправить тестовое сообщение в ALERT_WEBHOOK_URL и выйти")
     ap.add_argument("--state", type=Path, default=STATE, help="файл состояния дедупликации")
     args = ap.parse_args()
 
     _load_dotenv()
+    if args.test_alert:
+        channels = _channels()
+        if not channels:
+            print("alert: ALERT_WEBHOOK_URL не задан (проверьте .env)", file=sys.stderr)
+            return 2
+        text = ("[Казначей] тестовый алерт\n"
+                "Внешний webhook настроен и принимает сообщения.\n"
+                f"Проверено: {now_iso()}")
+        sent, used = send_alert(text)
+        if not sent:
+            print("alert: webhook не принял тестовое сообщение", file=sys.stderr)
+            return 1
+        print(f"OK: тестовый алерт отправлен ({', '.join(used)})")
+        return 0
+
     problems, infos = collect()
     channels = _channels()
     previous = load_json(args.state, {})

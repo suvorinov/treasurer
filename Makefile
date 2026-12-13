@@ -278,6 +278,9 @@ cron-check: ## Проверить, что cron-команды не дублир�
 ops-check: install ## Проверить свежесть сбора и отправить алерты
 	@$(PYTHON) scripts/ops_check.py
 
+alert-test: install ## Отправить тестовый алерт в ALERT_WEBHOOK_URL
+	@$(PYTHON) scripts/ops_check.py --test-alert
+
 cron-remove: ## Удалить блок «Казначея» из crontab
 	@python3 scripts/cron_tool.py remove
 
@@ -345,5 +348,5 @@ help: ## Показать эту справку
 	status health logs open collect refresh radar radar-loop signal signal-fast \
 	analytics analytics-force candles research-full seed alt-stats forecast publish \
 	freshness ofz monitor seed-db sync sync-dry sync-data backup cron-print \
-	cron-install cron-check ops-check cron-remove cron-status cron-logs cron-watch docker-build docker-up \
+	cron-install cron-check ops-check alert-test cron-remove cron-status cron-logs cron-watch docker-build docker-up \
 	docker-rebuild docker-down docker-restart docker-ps docker-logs summary

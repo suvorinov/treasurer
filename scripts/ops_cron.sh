@@ -2,7 +2,7 @@
 # Проверка свежести и внешние алерты; запускать каждые 5 минут (см. deploy/).
 # Скрипт ничего не пересчитывает и не меняет /api/state: только читает
 # freshness.json, heartbeat-файлы, lock-файлы и отправляет уведомление,
-# если настроен ALERT_WEBHOOK_URL или Telegram-бот.
+# если настроен ALERT_WEBHOOK_URL.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PYTHONUNBUFFERED=1

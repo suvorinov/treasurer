@@ -3,6 +3,9 @@
 __pycache__/
 *.py[cod]
 
+# Локальная конфигурация (может содержать секреты: ALERT_WEBHOOK_URL)
+.env
+
 # Runtime-данные и логи
 data/
 app/data/
