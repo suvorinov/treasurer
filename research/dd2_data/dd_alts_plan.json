@@ -1,6 +1,6 @@
 {
   "meta": {
-    "as_of": "2026-12-07",
+    "as_of": "2026-12-12",
     "horizon_days": 5,
     "fee_side": 0.001,
     "min_qvol": 300000,

@@ -97,6 +97,25 @@ async def api_state(r: Request) -> JSONResponse:
     })
 
 
+@router.get("/api/crypto/spreads")
+async def api_crypto_spreads() -> JSONResponse:
+    """Лучший чистый спред по каждому символу для боковой панели /crypto.
+
+    Отдельный ответ, чтобы не расширять форму /api/state: боковые панели
+    крипто-страницы показывают текущий спред по всем наблюдаемым парам, а не
+    только по одной лучшей паре снимка.
+    """
+    best: dict[str, dict] = {}
+    for row in spreads(ST.tickers, FEE_RATE):
+        best.setdefault(row["symbol"], row)
+    return JSONResponse({
+        "updated": ST.updated,
+        "fee": FEE_RATE,
+        "error": ST.crypto_error,
+        "spreads": list(best.values()),
+    })
+
+
 def _bond_detail(b, p: dict, table: str) -> dict:
     """Карточка выпуска: параметры, история, расчёт, ближайшие купоны."""
     hist = q(f"SELECT ts,price,ytm FROM {table} WHERE secid=? ORDER BY ts DESC LIMIT 120",

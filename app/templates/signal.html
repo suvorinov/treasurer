@@ -13,18 +13,21 @@
             title="{{ sf.get('error') or 'Статус свежести paper-сигнала' }}">
         {{ 'актуально' if ss=='ok' else ('устарело' if ss=='stale' else ('ошибка обновления' if ss=='error' else 'нет среза')) }}
       </span>
-      <span class="cnt" id="sig-asof">срез {{ signal.as_of or '—' }}</span>
+      <span class="cnt" id="sig-asof">срез {{ signal.as_of[:16]|replace('T',' ') if signal.as_of else '—' }} UTC</span>
     </div>
   </div>
   <div class="p-body">
-    {% if ss != 'ok' %}
-    <div class="fresh-warn{{ ' error' if ss=='error' else '' }}" id="sig-fresh-warn">
-      <b>{{ 'Ошибка обновления paper-сигнала.' if ss=='error' else ('Paper-сигнал устарел.' if ss=='stale' else 'Нет данных о свежести paper-сигнала.') }}</b>
-      Показан последний успешный срез{% if sf.get('built_at') %} от {{ sf.get('built_at')[:16]|replace('T',' ') }} UTC{% endif %}{% if sf.get('age_sec') is not none %} · {{ (sf.get('age_sec') // 60) }} мин назад{% endif %}.
-      Проверьте, что <code>scripts/signal_cron.sh</code> запускается каждые 15 минут и пишет <code>freshness.json</code>.
-      {% if sf.get('error') %}<span class="dim">{{ sf.get('error') }}</span>{% endif %}
+    {# Блок предупреждения рендерится всегда: JS обновляет его без перезагрузки,
+       когда срез устаревает или cron-попытка завершается ошибкой. #}
+    {% set hb = signal.heartbeat or {} %}
+    {% set hb_failed = hb.get('status') == 'error' %}
+    {% set warn = ss != 'ok' or hb_failed %}
+    {% set stamp = sf.get('as_of') or sf.get('built_at') %}
+    <div class="fresh-warn{{ ' error' if ss=='error' else '' }}" id="sig-fresh-warn"{% if not warn %} hidden{% endif %}>
+      <b id="sig-warn-title">{{ 'Ошибка обновления paper-сигнала.' if ss=='error' else ('Paper-сигнал устарел.' if ss=='stale' else ('Нет данных о свежести paper-сигнала.' if ss=='unknown' else 'Последняя попытка обновления не удалась.')) }}</b>
+      <span id="sig-warn-text">Показан последний успешный срез{% if stamp %} от {{ stamp[:16]|replace('T',' ') }} UTC{% endif %}{% if sf.get('age_sec') is not none %} · {{ (sf.get('age_sec') // 60) }} мин назад{% endif %}.
+        Проверьте, что <code>scripts/signal_cron.sh</code> запускается каждые 15 минут и пишет <code>freshness.json</code>.{% if ss == 'error' and sf.get('error') %} <span class="dim">{{ sf.get('error') }}</span>{% endif %}{% if hb_failed and hb.get('error') %} <span class="dim">{{ hb.get('error') }}</span>{% endif %}</span>
     </div>
-    {% endif %}
     <p class="res-note">Оповещения по публичным фьючерсам CEX в <b>paper-режиме</b>: терминал показывает
       гипотезу, но <b>не выставляет ордера</b> и не хранит ключи биржи. Логика взята из концепта
       <code>scripts/intraday_probe.py</code> с исправленной неперекрываемостью, funding и проверкой
@@ -36,9 +39,11 @@
       <span>Пар <b>{{ signal.symbols }}</b></span>
       <span>Таймфреймы <b>{{ signal.timeframes|join(' / ') if signal.timeframes else '—' }}</b></span>
       <span>Биржи <b>{{ signal.exchange or '—' }}</b></span>
-      <span>Опубликован <b>{{ signal.built_at[:16]|replace('T',' ') if signal.built_at else '—' }}</b></span>
+      <span>Опубликован <b>{{ signal.built_at[:16]|replace('T',' ') if signal.built_at else '—' }} UTC</b></span>
     </div>
 
+    {% set sp = signal.params or {} %}
+    {% set costs = sp.get('cost_rt_pct', {}) %}
     <div class="sig-kpis">
       <div class="kpi k1"><div class="k-l">Активные сигналы</div>
         <div class="k-v" id="sig-kpi-signals">{{ signal.stats.get('signals', 0) }}</div>
@@ -50,9 +55,12 @@
         <div class="k-v" id="sig-kpi-checked">{{ signal.stats.get('checked', 0) }}</div>
         <div class="k-s"><span>пар × таймфрейм</span><span>× пробник</span></div></div>
       <div class="kpi k2"><div class="k-l">Издержки round-trip</div>
-        <div class="k-v" id="sig-kpi-cost">{{ '%.3f%%'|format(signal.params.get('cost_rt_pct', {}).get('15m', 0)) }}</div>
-        <div class="k-s"><span>15m × {{ signal.params.get('hold', 4) }} баров</span><span>комиссия + funding</span></div></div>
+        <div class="k-v" id="sig-kpi-cost">{{ '%.3f%%'|format(costs.get('15m', 0)) }}</div>
+        <div class="k-s"><span id="sig-cost-tf">15m × {{ sp.get('hold', 4) }} баров</span><span>fee + slip + funding</span></div></div>
     </div>
+    <p class="res-sub" id="sig-cost-note">Paper-издержки: комиссия <b>{{ '%.3f%%'|format(sp.get('fee_side_pct', 0)) }}</b> + слиппедж <b>{{ '%.2f%%'|format(sp.get('slip_side_pct', 0)) }}</b> на сторону, funding <b>{{ '%.2f%%'|format(sp.get('funding_day_pct', 0)) }}</b>/день.
+      Round-trip: {% for tf, c in costs.items() %}<b>{{ tf }}</b> {{ '%.3f%%'|format(c) }}{% if not loop.last %} · {% endif %}{% else %}—{% endfor %}.
+      Комиссия и слиппедж вычитаются дважды, funding — за фактическое время удержания.</p>
 
     <div class="sig-tools">
       <button type="button" class="btn pri xs" id="sig-run">Обновить сигнал</button>
@@ -93,7 +101,8 @@
     <h3 class="res-title">Кандидаты · триггер без подтверждения</h3>
     <p class="res-sub">Здесь видны все сработавшие пробники, которые <b>не стали сигналом</b>: мало сделок,
       отрицательный результат на train/тесте, результат хуже случайных знаков, устаревшие свечи или
-      пауза после прошлого сигнала. Это прозрачность отклонений, не список покупок.</p>
+      пауза после прошлого сигнала. Это прозрачность отклонений, не список покупок.
+      <span class="dim" id="sig-cand-count"></span></p>
     <div class="tbl-wrap"><table class="tbl" id="sig-candidates">
       <thead><tr>
         <th>Монета</th><th>ТФ</th><th>Пробник</th><th>Сторона</th><th class="num">Вход</th>
@@ -121,10 +130,16 @@
     {% set l30 = lwin.get('30d', {}) %}
     {% set lall = lwin.get('all', {}) %}
     {% set lpl = lg.get('placebo', {}) %}
+    {% set lf = lg.get('freshness') or {} %}
+    {% set lfs = lf.get('status', 'unknown') %}
     <h3 class="res-title">Paper-ledger · исходы после горизонта</h3>
     <p class="res-sub">Фактические результаты опубликованных сигналов: вход — закрытие сигнальной свечи,
       выход — закрытие через <b>hold_bars</b>. Net считается после комиссии, слиппейджа и funding;
-      MFE/MAE — лучшая и худшая точка внутри удержания. Это paper-учёт, не торговый счёт.</p>
+      MFE/MAE — лучшая и худшая точка внутри удержания. Это paper-учёт, не торговый счёт.
+      <span class="fresh {{ 'ok' if lfs=='ok' else ('stale' if lfs=='stale' else ('error' if lfs=='error' else '')) }}"
+            id="sig-lg-fresh" data-status="{{ lfs }}"
+            title="{{ lf.get('error') or 'Свежесть paper-ledger' }}">{{ 'ledger актуален' if lfs=='ok' else ('ledger устарел' if lfs=='stale' else ('ledger: ошибка' if lfs=='error' else 'ledger: нет среза')) }}</span>
+      <span class="dim" id="sig-lg-asof">срез {{ lg.get('as_of', '')[:16]|replace('T',' ') if lg.get('as_of') else '—' }} UTC</span></p>
 
     <div class="sig-kpis ledger-kpis" id="sig-ledger-kpis">
       <div class="kpi k1"><div class="k-l">Paper PnL · 7 дней</div>

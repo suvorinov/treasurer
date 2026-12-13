@@ -120,8 +120,10 @@ async def poll_once(force_live: bool = False) -> None:
         elif a["kind"] == "spread":
             s = next((x for x in sp if x["symbol"] == a["target"]), None)
             if s:
-                hit = s["net"] >= val
-                txt = f"{s['symbol']}: спред {s['net']:.2f}% ≥ {val:.2f}% ({s['buy']}→{s['sell']})"
+                op = "lte" if a["op"] == "lte" else "gte"
+                hit = s["net"] <= val if op == "lte" else s["net"] >= val
+                sign = "≤" if op == "lte" else "≥"
+                txt = f"{s['symbol']}: спред {s['net']:.2f}% {sign} {val:.2f}% ({s['buy']}→{s['sell']})"
         if hit:
             recent = q("SELECT id FROM events WHERE kind='alert' AND msg=? ORDER BY id DESC LIMIT 1", (txt,))
             if not recent:

@@ -12,7 +12,7 @@ let S=Object.assign({},pageDef(),JSON.parse(localStorage.getItem(SETTINGS_KEY)||
 // Миграция: старый сохранённый порог 0.5% недостижим при новых демо-комиссиях.
 if(S.spread===0.5) S.spread=0.01;
 let paused=false, sound=localStorage.getItem('kz.sound')!=='0', lastEvent=0, timer=null, busy=false, sel=new Set();
-const CURVE_TOP=10, LAST={ofz:null,corp:null}, curveCfg={};
+const CURVE_TOP=10, LAST={ofz:null,corp:null,signal:null,signalHeartbeat:null}, curveCfg={};
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const has=s=>!!$(s);
@@ -152,7 +152,12 @@ async function tick(force){
     // панели ОФЗ продолжают питаться только /api/state.
     const corpSt=await (await fetch('/api/corp/state?'+qs())).json();
     LAST.corp=corpSt;
-    paint(st,isCorp?corpSt:null);
+    let cryptoSp=null;
+    if(IS_CRYPTO){
+      try{cryptoSp=await (await fetch('/api/crypto/spreads',{cache:'no-store'})).json();}
+      catch(e){cryptoSp=null;}
+    }
+    paint(st,isCorp?corpSt:null,cryptoSp);
     const targets=[
       [isCorp?'/frag/corp?'+qs():'/frag/ofz?'+qs(),isCorp?'#corp-table':'#ofz-table'],
       ['/frag/crypto?'+qs(),'#crypto-table'],
@@ -178,14 +183,33 @@ function spark(id,arr,c1,c2){
     <path d="${d} L200 38 L0 38 Z" fill="url(#g${id})" opacity=".14"/>
     <path d="${d}" fill="none" stroke="url(#g${id})" stroke-width="1.8" stroke-linejoin="round"/>`;
 }
-function paint(st,corpSt){
-  LAST.ofz=st; if(corpSt)LAST.corp=corpSt;
-  const live=st.mode==='live';
+function setHeaderStatus(live,text){
   const status=$('#status'); if(status)status.className='status'+(live?'':' demo')+(paused?' paused':'');
-  setTxt('#status-t',paused?'пауза':(live?'живые данные':'демо-данные'));
+  setTxt('#status-t',paused?'пауза':text);
+}
+function paint(st,corpSt,cryptoSp){
+  LAST.ofz=st; if(corpSt)LAST.corp=corpSt;
+  /* Статус в шапке — по разделу страницы. Глобальный ST.mode становится
+     demo при сбое любого рынка и на /crypto ошибочно показывал бы демо,
+     даже когда крипто-котировки живые (и наоборот). */
+  let live=st.mode==='live';
+  let statusText=live?'живые данные':'демо-данные';
+  if(IS_CRYPTO){live=!st.crypto_error;statusText=live?'крипта · live':'крипта · демо';}
+  else if(IS_CORP&&corpSt){live=!corpSt.corp_error;statusText=live?'корп. · live':'корп. · демо';}
+  else if(document.body.dataset.page==='ofz'){live=!st.ofz_error;statusText=live?'ОФЗ · live':'ОФЗ · демо';}
+  else if(IS_SIGNAL){
+    const sf=LAST.signal||{};
+    const sig=sf.status||'unknown';
+    const hbError=!!(LAST.signalHeartbeat&&LAST.signalHeartbeat.status==='error');
+    live=sig==='ok'&&!hbError;
+    statusText=sig==='ok'?(hbError?'сигнал · ошибка обновления':'сигнал · live')
+      :sig==='stale'?'сигнал · устарел':sig==='error'?'сигнал · ошибка':'сигнал · ожидание';
+  }
+  setHeaderStatus(live,statusText);
   const so=$('#src-ofz'), sc=$('#src-crypto');
   if(so){so.textContent='ОФЗ: '+(st.ofz_error?'посевные данные':'Мосбиржа ISS · TQOB');so.className='badge '+(st.ofz_error?'warn':'ok');}
   if(sc){sc.textContent='Крипта: '+(st.crypto_error?'посевные данные':st.exchanges.join(', '));sc.className='badge '+(st.crypto_error?'warn':'ok');}
+  if(IS_CRYPTO)setTxt('#cr-asof','обновлено '+String(st.updated||'—').replace('T',' '));
   if(corpSt){const sco=$('#src-corp');
     if(sco){sco.textContent='Корп.: '+(corpSt.corp_error?'посевные данные':'Мосбиржа ISS · TQCB');
       sco.className='badge '+(corpSt.corp_error?'warn':'ok');}
@@ -225,7 +249,7 @@ function paint(st,corpSt){
   }else if(IS_CRYPTO){
     // На странице крипты боковые панели не должны показывать выпуски ОФЗ:
     // список Observations строим по парам, для которых созданы spread-алерты.
-    watch=cryptoWatch(st);
+    watch=cryptoWatch(st,cryptoSp);
     names=new Map((st.symbols||[]).map(s=>[s,s]));
     alerts=(st.alerts||[]).filter(a=>a.kind==='spread'&&names.has(a.target));
     feedEvents=(st.events||[]).filter(cryptoEvent);
@@ -309,15 +333,17 @@ function drawCurve(pts,boxId='#curve-box',scale='ofz'){
   });
 }
 /* Крипта: свои панели, без выпусков ОФЗ. Наблюдаемые пары — это пары,
-   для которых созданы spread-оповещения; живой спред показываем, если пара
-   оказалась лучшей в текущем снимке. */
-function cryptoWatch(st){
+   для которых созданы spread-оповещения; спред берём из отдельного среза
+   по всем символам, чтобы не зависеть от одной лучшей пары снимка. */
+function cryptoWatch(st,cryptoSp){
   const syms=new Set(st.symbols||[]), out=[];
+  const live=new Map((((cryptoSp||{}).spreads)||[]).map(s=>[s.symbol,s]));
   for(const a of (st.alerts||[])){
     if(a.kind!=='spread'||!syms.has(a.target))continue;
-    const best=st.best_spread&&st.best_spread.symbol===a.target?st.best_spread:null;
+    const s=live.get(a.target)
+      ||(st.best_spread&&st.best_spread.symbol===a.target?st.best_spread:null);
     out.push({symbol:a.target,threshold:Number(a.value)||0,op:a.op||'gte',note:a.note||'',
-              net:best?best.net:null,buy:best?best.buy:'',sell:best?best.sell:''});
+              net:s?s.net:null,buy:s?s.buy:'',sell:s?s.sell:''});
   }
   return out.slice(0,12);
 }
@@ -848,7 +874,7 @@ function bindAltStats(){
   altSelect($('#as-base').value||prefs.base||'AAVE');
 }
 /* ================= живой paper-сигнал ================= */
-const SIG={data:null,job:null};
+const SIG={data:null,job:null,busy:false};
 const SIG_SEEN='kz.signal.seen';
 function sigPrice(v){const n=Number(v)||0;return n>=100?n.toFixed(2):n>=1?n.toFixed(4):n.toPrecision(4);}
 function sigPct(v,d=2){return v==null?'—':(Number(v)>0?'+':'')+Number(v).toFixed(d)+'%';}
@@ -856,6 +882,10 @@ function sigTest(r){return (r.validation&&r.validation.test)||{};}
 function sigTime(value){
   const s=String(value||'');
   return s?s.slice(5,16).replace('T',' '):'—';
+}
+function sigStamp(value){
+  const s=String(value||'');
+  return s?s.slice(0,16).replace('T',' ')+' UTC':'—';
 }
 function sigSideLabel(side){return side==='long'?'LONG':'SHORT';}
 /* Боковые панели /signal: только опубликованный paper-срез, без ОФЗ и формы алертов. */
@@ -925,20 +955,54 @@ function sigPass(row){
 function sigRender(){
   const d=SIG.data;if(!d)return;
   const fr=d.freshness||{};
+  const hb=d.heartbeat||{};
+  LAST.signal=fr; LAST.signalHeartbeat=hb;
   const st=fr.status||'unknown';
+  const hbFailed=String(hb.status||'')==='error';
+  const live=st==='ok'&&!hbFailed;
+  setHeaderStatus(live,st==='ok'?(hbFailed?'сигнал · ошибка обновления':'сигнал · live')
+    :st==='stale'?'сигнал · устарел':st==='error'?'сигнал · ошибка':'сигнал · ожидание');
   const badge=$('#sig-fresh');
   if(badge){badge.className='fresh '+(st==='ok'?'ok':st==='stale'?'stale':st==='error'?'error':'');
     badge.dataset.status=st;
     badge.title=fr.error||(fr.age_sec!=null?'Возраст среза: '+Math.round(fr.age_sec/60)+' мин':'Статус свежести paper-сигнала');
     badge.textContent=st==='ok'?'актуально':st==='stale'?'устарело':st==='error'?'ошибка обновления':'нет среза';}
   const warn=$('#sig-fresh-warn');
-  if(warn)warn.hidden=(st==='ok');
-  setTxt('#sig-asof','срез '+(d.as_of||'—'));
+  if(warn){
+    warn.hidden=(st==='ok'&&!hbFailed);
+    warn.className='fresh-warn'+(st==='error'?' error':'');
+    let title='';
+    if(st==='error')title='Ошибка обновления paper-сигнала.';
+    else if(st==='stale')title='Paper-сигнал устарел.';
+    else if(st==='unknown')title='Нет данных о свежести paper-сигнала.';
+    else if(hbFailed)title='Последняя попытка обновления не удалась.';
+    setTxt('#sig-warn-title',title);
+    const stamp=fr.as_of||fr.built_at;
+    let text='Показан последний успешный срез'+(stamp?' от '+sigStamp(stamp):'')
+      +(fr.age_sec!=null?' · '+Math.round(fr.age_sec/60)+' мин назад':'')+'. '
+      +'Проверьте, что <code>scripts/signal_cron.sh</code> запускается каждые 15 минут и пишет <code>freshness.json</code>.';
+    const err=(st==='error'?fr.error:'')||(hbFailed?hb.error:'');
+    if(err)text+=' <span class="dim">'+esc(err)+'</span>';
+    setHtml('#sig-warn-text',text);
+  }
+  setTxt('#sig-asof','срез '+sigStamp(d.as_of));
   setTxt('#sig-kpi-signals',(d.stats||{}).signals||0);
   setTxt('#sig-kpi-candidates',(d.stats||{}).candidates||0);
   setTxt('#sig-kpi-checked',(d.stats||{}).checked||0);
-  const cost=((d.params||{}).cost_rt_pct||{})['15m'];
+  const shownCand=(d.candidates||[]).length;
+  const totalCand=Number((d.stats||{}).candidates||shownCand);
+  setTxt('#sig-cand-count',totalCand>shownCand?`Показаны первые ${shownCand} из ${totalCand}.`:'');
+  const prm=d.params||{},costs=prm.cost_rt_pct||{};
+  const tfs=Array.isArray(d.timeframes)?d.timeframes:[];
+  const tf=tfs[0]||'15m';
+  const cost=costs[tf];
   setTxt('#sig-kpi-cost',cost==null?'—':Number(cost).toFixed(3)+'%');
+  setTxt('#sig-cost-tf',tf+' × '+(prm.hold==null?4:prm.hold)+' баров');
+  const fee=Number(prm.fee_side_pct||0),slip=Number(prm.slip_side_pct||0),fund=Number(prm.funding_day_pct||0);
+  const rt=Object.entries(costs).map(([k,v])=>`<b>${esc(k)}</b> ${Number(v).toFixed(3)}%`).join(' · ')||'—';
+  setHtml('#sig-cost-note','Paper-издержки: комиссия <b>'+fee.toFixed(3)+'%</b> + слиппедж <b>'
+    +slip.toFixed(2)+'%</b> на сторону, funding <b>'+fund.toFixed(2)+'%</b>/день. Round-trip: '+rt
+    +'. Комиссия и слиппедж вычитаются дважды, funding — за фактическое время удержания.');
 
   const cur=(d.signals||[]).filter(sigPass).map(r=>{
     const t=sigTest(r),v=r.validation||{};
@@ -950,7 +1014,7 @@ function sigRender(){
       `<td class="num ${altCls(t.exp_pct)}">${sigPct(t.exp_pct)}</td>`+
       `<td class="num dim">${sigPct(v.placebo_p95_pct)}</td>`+
       `<td class="num ${altCls((v.train||{}).exp_pct)}">${sigPct((v.train||{}).exp_pct)}</td>`+
-      `<td class="num">${t.trades||0}</td><td class="dim">${esc(r.bar_at||'')}</td>`+
+      `<td class="num">${t.trades||0}</td><td class="dim">${esc(sigTime(r.bar_at))}</td>`+
       `<td><span class="badge ok">${esc(r.status||'paper')}</span></td></tr>`;
   }).join('');
   setHtml('#sig-current-body',cur||'<tr><td colspan="13" class="dim">Активных сигналов нет: триггеры не сработали или не прошли проверку</td></tr>');
@@ -965,20 +1029,27 @@ function sigRender(){
     `<td class="${r.side==='long'?'up':'down'}">${esc(r.side)}</td>`+
     `<td class="num">${sigPrice(r.entry)}</td>`+
     `<td class="num ${altCls(sigTest(r).exp_pct)}">${sigPct(sigTest(r).exp_pct)}</td>`+
-    `<td>${esc(r.reject||'—')}</td><td class="dim">${esc(r.bar_at||'')}</td></tr>`).join('');
+    `<td>${esc(r.reject||'—')}</td><td class="dim">${esc(sigTime(r.bar_at))}</td></tr>`).join('');
   setHtml('#sig-candidates-body',cand||'<tr><td colspan="8" class="dim">Кандидатов нет</td></tr>');
 
   const hist=(d.history||[]).map(r=>`<tr><td><b>${esc(r.base)}</b></td><td>${esc(r.tf)}</td>`+
     `<td>${esc(r.kind)}</td><td class="${r.side==='long'?'up':'down'}">${esc(r.side)}</td>`+
     `<td class="num">${sigPrice(r.entry)}</td>`+
     `<td class="num ${altCls(sigTest(r).exp_pct)}">${sigPct(sigTest(r).exp_pct)}</td>`+
-    `<td class="dim">${esc(r.bar_at||'')}</td><td>${esc(r.status||'paper')}</td></tr>`).join('');
+    `<td class="dim">${esc(sigTime(r.bar_at))}</td><td>${esc(r.status||'paper')}</td></tr>`).join('');
   setHtml('#sig-history-body',hist||'<tr><td colspan="8" class="dim">История пуста — дождитесь первого Signals-среза</td></tr>');
   sigLedger(d);
 }
 function sigLedger(d){
   const lg=d.ledger||{},s=lg.summary||{},w=lg.windows||{},p=lg.placebo||{};
   const avail=!!lg.available;
+  const lf=lg.freshness||{},lfs=lf.status||'unknown';
+  const lb=$('#sig-lg-fresh');
+  if(lb){lb.className='fresh '+(lfs==='ok'?'ok':lfs==='stale'?'stale':lfs==='error'?'error':'');
+    lb.dataset.status=lfs;
+    lb.title=lf.error||'Свежесть paper-ledger';
+    lb.textContent=lfs==='ok'?'ledger актуален':lfs==='stale'?'ledger устарел':lfs==='error'?'ledger: ошибка':'ledger: нет среза';}
+  setTxt('#sig-lg-asof','срез '+sigStamp(lg.as_of));
   const w7=w['7d']||{},w30=w['30d']||{},all=w.all||{};
   const kpi=(id,v)=>{const el=$(id);if(el){el.textContent=avail?sigPct(v,2):'—';el.className='k-v '+(avail?altCls(v):'flat');}};
   kpi('#sig-lg-7d',w7.sum_net_pct);kpi('#sig-lg-30d',w30.sum_net_pct);
@@ -1040,6 +1111,8 @@ function sigNotify(signals){
   localStorage.setItem(SIG_SEEN,JSON.stringify((signals||[]).map(r=>r.id).concat(seen).slice(0,120)));
 }
 async function sigLoad(){
+  if(SIG.busy||paused||(document.hidden&&SIG.data))return;
+  SIG.busy=true;
   try{
     const res=await fetch('/api/signal');
     if(!res.ok)throw new Error('HTTP '+res.status);
@@ -1049,8 +1122,9 @@ async function sigLoad(){
     sigNotify(SIG.data.signals||[]);
   }catch(e){
     const job=$('#sig-job');if(job){job.className='sig-job err';job.textContent='Ошибка загрузки: '+e.message;}
+    if(!SIG.data)setHeaderStatus(false,'сигнал · ошибка загрузки');
     renderSignalSide(e.message);
-  }
+  }finally{SIG.busy=false;}
 }
 function sigPollJob(){
   const id=SIG.job;if(!id)return;

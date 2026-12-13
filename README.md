@@ -48,8 +48,11 @@
   ≥ $10M/день подсвечиваются как ликвидные альты (BTC и стейблкоины исключены); при закрытом гейте
   подсветка означает только ликвидность, а не сигнал. Боковые панели «Наблюдение»,
   «Оповещения» и «Лента событий» на `/crypto` показывают только крипто-пары: список наблюдения
-  строится по spread-оповещениям, форма создания условий ограничена спредами, события ОФЗ
-  и корп. выпусков отфильтрованы.
+  строится по spread-оповещениям и показывает текущий чистый спред по каждой паре (не только
+  по лучшей паре снимка), форма создания условий ограничена спредами, события ОФЗ
+  и корп. выпусков отфильтрованы. В пульте крипты фиксированная комиссия биржи
+  (`FEE_RATE`, по умолчанию 0,01% на сторону) показана только для справки: она уже учтена
+  дважды в чистом спреде и не смешивается с настройкой комиссии брокера на страницах облигаций.
 - **Наблюдение:** KPI, кривая доходности (топ‑10, набор редактируется в таблице),
   ленты котировок ОФЗ, крипты и корпоративных облигаций (корп. лента — на всех страницах),
   журнал событий, звуковые и визуальные оповещения, сохранённые виды интерфейса (localStorage).
@@ -115,7 +118,8 @@ make help
 | `make freshness` | свежесть published-срезов |
 | `make sync` / `sync-dry` / `sync-data` | rsync на `REMOTE`, dry-run, только данные |
 | `make backup` | SQLite + published-данные в `data/backups/` |
-| `make cron-print` / `cron-install` / `cron-remove` | cron-блок с маркерами, без затирания чужих задач |
+| `make cron-print` / `cron-install` / `cron-check` / `cron-remove` | cron-блок с маркерами, без дублей команд |
+| `make ops-check` | проверить свежесть сбора и отправить алерты |
 | `make docker-up` / `down` / `logs` | управление Docker-контейнером |
 
 Параметры переопределяются переменными:
@@ -129,7 +133,10 @@ make ofz OFZ_ARGS="calc --secid SU26238RMFS4 --budgets 100000 200000"
 
 `make summary` показывает состояние сервиса, свежесть, paper-сигнал, ledger и радар
 одной командой. `make cron-install` добавляет в текущий crontab только блок
-`# BEGIN KAZNACHEY … # END KAZNACHEY`, не трогая остальные задачи.
+`# BEGIN KAZNACHEY … # END KAZNACHEY`, не трогая остальные задачи, и удаляет дубли
+этих же команд вне блока. `make cron-check` проверяет, что каждая команда встречается
+ровно один раз; `make cron-install` идемпотентен и делает резервную копию в
+`data/research/crontab.backup`.
 
 ### Консольный монитор спредов (не терминал)
 
@@ -311,8 +318,15 @@ Equity / Просадка / Vol30, выбор тикера, подсказка �
 
 ```bash
 # единый crontab для Debian/Ubuntu (системный TZ = Europe/Moscow):
-# замените /path/to/treasurer и установите `crontab deploy/crontab.example`
+# проще установить управляемый блок и проверить его:
+make cron-install
+make cron-check
+
+# внутри блока deploy/crontab.example:
 6 * * * * cd /path/to/treasurer && mkdir -p scripts/dd2_data/logs && ./scripts/daily_analytics.sh >> scripts/dd2_data/logs/cron.log 2>&1
+*/15 * * * * cd /path/to/treasurer && mkdir -p scripts/intraday_data/logs && ./scripts/signal_cron.sh >> scripts/intraday_data/logs/cron.log 2>&1
+* * * * * cd /path/to/treasurer && mkdir -p scripts/intraday_data/logs && ./scripts/crypto_cron.sh >> scripts/intraday_data/logs/cron.log 2>&1
+*/5 * * * * cd /path/to/treasurer && mkdir -p scripts/intraday_data/logs && ./scripts/ops_cron.sh >> scripts/intraday_data/logs/ops_check.log 2>&1
 
 # отдельный пример: deploy/cron_daily.example
 # systemd: см. deploy/treasurer-daily.{service,timer}
@@ -327,7 +341,10 @@ sudo systemctl enable --now treasurer-daily.timer
 `FORCE_DAILY=1 ./scripts/daily_analytics.sh`. Скрипт
 докачивает новые свечи, пересчитывает `dd_today`, прогноз,
 3-летнюю статистику и core-таблицы привлекательности/плана/действий, затем публикует всё
-в `data/research/latest` atomic write. Вручную то же самое (как в cron, без micro/enrich):
+в `data/research/latest` atomic write. `freshness.json` пишется со слиянием под flock:
+если 15-минутный сигнальный тик успел обновить свой срез, пока шёл суточный пересчёт,
+его `as_of` не откатывается к снимку, прочитанному на старте. Вручную то же самое
+(как в cron, без micro/enrich):
 `.venv/bin/python scripts/refresh_research.py --v3-mode daily --candles-top 240 --candles-days 3 --skip-micro --skip-enrich`.
 Флаг `--skip-alt-stats`
 оставляет прежний 3-летний срез (он используется при пересчёте из UI, чтобы форма не ждала
@@ -350,6 +367,12 @@ sudo systemctl enable --now treasurer-daily.timer
 Скрипт не импортирует `app/` и не ходит в сеть. Оба cron-задания вызывают его после
 публикации, поэтому сбой обновления виден в логе и в коде возврата задания.
 
+Для intraday-срезов (`intraday_signal`, `intraday_ledger`) возраст считается от `as_of`,
+а не от `built_at`: `built_at` обновляется даже при неудачной попытке и занижает
+устаревание рыночных данных. Для дневных срезов `as_of` содержит только дату, поэтому
+используется `built_at`. В выводе `make freshness` основание возраста помечается как
+`(as_of)`.
+
 ### Живой сигнал на `/signal` (только paper-режим)
 
 Отдельная страница `/signal` показывает **оповещения, а не ордера**: терминал не хранит
@@ -363,11 +386,18 @@ sudo systemctl enable --now treasurer-daily.timer
 и форма алертов по выпускам на эту страницу не подмешиваются.
 
 `scripts/intraday_signal.py` читает кэш публичных OHLCV из `scripts/intraday_data/ohlcv`;
-флаг `--update` докачивает только новые бары (по одному запросу на пару/таймфрейм).
+флаг `--update` докачивает только новые бары. Если последний бар таймфрейма ещё не
+закрылся, запрос не делается: на обычном 15-минутном тике обновляются в основном 15m-серии,
+а 1h/4h — только когда появляется новый закрытый бар. Сетевые вызовы повторяются с
+экспоненциальной паузой и jitter, учитывают `Retry-After` и общий бюджет времени
+(`INTRADAY_UPDATE_BUDGET_SEC`, по умолчанию 180 c). Пропущенное после сна/выключения
+докачивается страницами (`INTRADAY_UPDATE_MAX_PAGES`, по умолчанию 3), а не одним
+безопасным запросом. Между запросами выдерживается пауза (`INTRADAY_UPDATE_PAUSE_SEC`,
+по умолчанию 0.2 c), число попыток задаёт `INTRADAY_UPDATE_RETRIES` (по умолчанию 4).
 Публикация идёт через `refresh_research.py --signal-only --signal-update`: atomic write
-в `data/research/latest/dd_intraday_signal.json`, fallback в `research/dd2_data`, запись
-`intraday_signal` в `freshness.json` с TTL 1 час. Пересчёт исследования из UI использует
-`--skip-signal` и этот срез не трогает.
+в `data/research/latest/dd_intraday_signal.json`,
+fallback в `research/dd2_data`, запись `intraday_signal` в `freshness.json` с TTL 1 час.
+Пересчёт исследования из UI использует `--skip-signal` и этот срез не трогает.
 
 Вместе с сигналом публикуется **paper-ledger** `dd_intraday_ledger.json` (ключ
 `intraday_ledger` в `freshness.json`). `scripts/intraday_ledger.py` берёт опубликованную
@@ -378,6 +408,14 @@ placebo со случайными знаками и таблица закрыт�
 не удаляются вместе с очисткой `signal_state.json`; открытые пересчитываются при
 каждом запуске и показывают mark-to-market, а не реализованный PnL. Это paper-учёт,
 а не торговый счёт: ордера не выставляются.
+
+Карточка «Издержки round-trip» и подпись под ней показывают точные компоненты из среза:
+`fee_side_pct` (комиссия на сторону), `slip_side_pct` (слиппедж на сторону),
+`funding_day_pct` (funding в день) и итог по каждому таймфрейму. Комиссия и слиппедж
+вычитаются дважды (вход и выход), funding — за фактическое время удержания. Бейдж
+свежести и предупреждение обновляются без перезагрузки страницы; если cron-попытка
+завершилась ошибкой, но предыдущий срез ещё в пределах TTL, `/signal` показывает
+предупреждение о последней неудачной попытке, а не только зелёный статус.
 
 Обновление каждые **15 минут по Москве**:
 
@@ -393,7 +431,31 @@ sudo systemctl enable --now treasurer-signal.timer
 `scripts/signal_cron.sh` после публикации запускает
 `scripts/check_freshness.py --require intraday_signal,intraday_ledger`; если срез или ledger
 не обновился, задание завершается с ненулевым кодом, а на `/signal` появляется
-предупреждение «Paper-сигнал устарел».
+предупреждение «Paper-сигнал устарел». Если обновление уже выполняется (lock занят),
+cron-тик не считается ошибкой и не дублирует проверку.
+
+### Проверка сбора и алерты
+
+`scripts/ops_cron.sh` запускается каждые 5 минут и вызывает `scripts/ops_check.py`
+(вручную — `make ops-check`). Проверка читает `freshness.json`, `crypto_radar.json`,
+heartbeat сигнала (`data/research/heartbeats/signal.json`) и lock-файлы. Если сигнал или аналитика
+сейчас пересчитываются, их stale-статус временно suppressed, чтобы не было ложных
+алертов; зависший lock всё равно попадёт в сообщение.
+
+Внешние уведомления включаются переменными окружения (можно положить в `.env`):
+
+```bash
+# Slack-совместимый webhook: POST {"text": "..."}
+ALERT_WEBHOOK_URL=https://hooks.slack.com/services/...
+
+# или Telegram:
+ALERT_TELEGRAM_BOT_TOKEN=123456:ABC...
+ALERT_TELEGRAM_CHAT_ID=123456789
+```
+
+Повторный одинаковый алерт отправляется не чаще раза в 6 часов; после восстановления
+приходит сообщение «сбор данных восстановлен». Если канал не настроен, проверка
+печатает проблемы в лог и возвращает код 1, но ничего не отправляет.
 
 Новые сигналы всплывают тостом, вид и фильтры страницы не влияют на опубликованный срез.
 Если сработавший пробник не прошёл проверку, он остаётся в таблице «Кандидаты» с причиной
@@ -423,7 +485,8 @@ sudo systemctl enable --now treasurer-signal.timer
 доходности 1m/5m/15m/1h и 24h, оборот, z-score объёма, волатильность за час, спред стакана,
 кросс-биржевой спред, funding annualized, изменение open interest и теги
 `VOL/BRK/DUMP/FUND/OI/RS/SPR`. Это мониторинг, а не сигнал: ключи биржи не используются,
-ордера не выставляются.
+ордера не выставляются. Колонка X-spr — сырой кросс-биржевой спред в bps без комиссий;
+чистый спред в таблице терминала выше уже учитывает `FEE_RATE` дважды.
 
 Сборщик `scripts/crypto_live.py` работает на публичных REST-данных ccxt (по умолчанию
 Bybit + BingX) и публикует только готовый снимок:
@@ -471,8 +534,9 @@ best-effort раз в 5 минут; при сбое биржи ошибки по
 | GET | `/api/alt-stats` | Статистика альтов за 3 года: поиск, фильтры, сортировка, пагинация |
 | GET | `/api/alt-stats/series/{base}` | Недельные кривые equity/drawdown/volatility по монете |
 | GET | `/api/alt-stats.csv` | Полная выгрузка 3-летней статистики по текущему фильтру |
-| GET | `/api/signal` | Опубликованный paper-сигнал: активные, кандидаты, история и paper-ledger |
+| GET | `/api/signal` | Опубликованный paper-сигнал: активные, кандидаты, история, paper-ledger и heartbeat последней попытки |
 | GET | `/api/crypto/live` | Live-радар альтов: топ-60 по обороту, фильтры, сортировка, теги |
+| GET | `/api/crypto/spreads` | Лучший чистый спред по каждому символу для боковой панели `/crypto` |
 | GET | `/api/pipeline` | Статус фонового сбора: freshness, снимки, lock-файлы и хвосты логов |
 | POST | `/api/signal/run` | Фоновое обновление сигнала с докачкой новых свечей |
 | POST | `/api/research/run` | Фоновый пересчёт v3: `today`, `full` или `signal` |

@@ -14,7 +14,7 @@
         <select id="f-kind">{% if page == 'crypto' %}<option value="spread">Спред пары</option>{% else %}<option value="ytm">YTM выпуска</option><option value="price">Цена выпуска</option><option value="spread">Спред пары</option>{% endif %}</select>
         <select id="f-target"></select>
         <select id="f-op"><option value="gte">≥</option><option value="lte">≤</option></select>
-        <input type="number" id="f-val" value="17" step="0.1">
+        <input type="number" id="f-val" value="17" step="{% if page == 'crypto' %}0.01{% else %}0.1{% endif %}">
         <input type="text" id="f-note" class="full" placeholder="Комментарий (необязательно)">
         <button class="btn cy full" id="f-add">Создать оповещение</button>
       </div>

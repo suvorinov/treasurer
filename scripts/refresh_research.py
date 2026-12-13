@@ -31,6 +31,11 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+try:
+    import fcntl
+except ImportError:  # pragma: no cover - Windows
+    fcntl = None
+
 ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = ROOT / "research"
 DD2 = RESEARCH / "dd2_data"
@@ -41,7 +46,9 @@ LOCK = ROOT / "data" / "research" / "refresh.lock"
 # Отдельный lock для живого сигнала: суточный пересчёт идёт десятки минут,
 # и раньше он блокировал 15-минутный cron, из-за чего сигнал устаревал.
 SIGNAL_LOCK = ROOT / "data" / "research" / "signal.lock"
-SIGNAL_LOCK_STALE = 600
+SIGNAL_LOCK_STALE = 900
+FRESHNESS_LOCK = ROOT / "data" / "research" / "freshness.lock"
+HEARTBEATS = ROOT / "data" / "research" / "heartbeats"
 
 
 def _lock_owner_alive(path: Path) -> bool | None:
@@ -146,6 +153,69 @@ def atomic_write_json(path: Path, data) -> None:
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     os.replace(tmp, path)
+
+
+def _meta_newer(new: dict, old: dict) -> bool:
+    """True, если запись `new` опубликована позже `old` (по built_at)."""
+    new_age = _iso_age_sec(str(new.get("built_at") or new.get("as_of") or ""))
+    old_age = _iso_age_sec(str(old.get("built_at") or old.get("as_of") or ""))
+    if new_age is None:
+        return old_age is None
+    if old_age is None:
+        return True
+    return new_age <= old_age
+
+
+def publish_freshness(datasets: dict) -> None:
+    """Публикует freshness.json, не откатывая более свежие чужие срезы.
+
+    Суточный пересчёт (десятки минут) и 15-минутный сигнал пишут один и тот
+    же файл из разных процессов. Без слияния долгий пересчёт, стартовавший
+    до сигнального тика, в конце затирал бы свежий `as_of` сигнала снимком,
+    прочитанным на старте. Под flock перечитываем актуальный файл и по
+    каждому срезу оставляем запись с более поздним `built_at`.
+    """
+    FRESHNESS_LOCK.parent.mkdir(parents=True, exist_ok=True)
+    with open(FRESHNESS_LOCK, "a+", encoding="utf-8") as fh:
+        if fcntl is not None:
+            fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+        try:
+            current = read_json(LATEST / "freshness.json", {})
+            current_ds = current.get("datasets") if isinstance(current.get("datasets"), dict) else {}
+            merged = {**current_ds}
+            for key, meta in datasets.items():
+                if not isinstance(meta, dict):
+                    continue
+                old = current_ds.get(key)
+                if isinstance(old, dict) and not _meta_newer(meta, old):
+                    continue
+                merged[key] = meta
+            atomic_write_json(LATEST / "freshness.json",
+                              {"generated_at": now_iso(), "datasets": merged})
+        finally:
+            if fcntl is not None:
+                fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+
+
+def write_heartbeat(job: str, status: str, **fields) -> None:
+    """Пишет heartbeat последнего запуска для ops_check и панели пайплайна."""
+    path = HEARTBEATS / f"{job}.json"
+    prev = read_json(path, {})
+    if not isinstance(prev, dict):
+        prev = {}
+    now = now_iso()
+    data = {**prev, **fields, "job": job, "status": status, "updated_at": now}
+    if status == "running":
+        data["started_at"] = fields.get("started_at", now)
+        data.pop("finished_at", None)
+    else:
+        data["finished_at"] = fields.get("finished_at", now)
+    if status == "ok":
+        data["last_success_at"] = fields.get("last_success_at", now)
+        data.pop("error", None)
+    elif status == "error":
+        data["last_error"] = fields.get("error", data.get("last_error", ""))
+    atomic_write_json(path, data)
 
 
 def run(cmd: list[str], *, cwd: Path | None = None, env: dict | None = None,
@@ -478,8 +548,12 @@ def publish_signal(datasets: dict, prev_ds: dict, py: str, *, update: bool) -> b
         print(f"LOCKED: {SIGNAL_LOCK} (signal refresh already running)")
         return False
     try:
+        write_heartbeat("signal", "running", started_at=now_iso(), pid=os.getpid())
         _publish_signal(datasets, prev_ds, py, update=update)
         return True
+    except Exception as exc:  # noqa: BLE001 - heartbeat должен зафиксировать сбой
+        write_heartbeat("signal", "error", error=f"{type(exc).__name__}: {exc}")
+        raise
     finally:
         release_lock(SIGNAL_LOCK)
 
@@ -492,21 +566,30 @@ def _publish_signal(datasets: dict, prev_ds: dict, py: str, *, update: bool) -> 
     """
     cmd = [py, "intraday_signal.py"] + (["--update"] if update else [])
     ok, out = run(cmd, cwd=SCRIPTS, env={"PROXY_URL": os.getenv("PROXY_URL", "")},
-                  timeout=timeout_from_env("REFRESH_SIGNAL_TIMEOUT", 300))
-    print(out.splitlines()[-1] if out else "intraday signal done")
+                  timeout=timeout_from_env("REFRESH_SIGNAL_TIMEOUT", 420))
+    lines = [line for line in out.splitlines() if line.strip()]
+    for line in lines[-3:]:
+        print(line)
+    if not lines:
+        print("intraday signal done")
     if not ok:
         err = out.splitlines()[-1] if out else "intraday_signal.py failed"
         if _keep_fresh_signal(datasets, prev_ds, f"signal update failed: {err}"):
+            write_heartbeat("signal", "error", error=err, kept_fresh=True)
             publish_ledger(datasets, prev_ds, py)
             return
+        write_heartbeat("signal", "error", error=err, kept_fresh=False)
         _signal_error(datasets, prev_ds, err)
         return
     data = read_json(SIGNAL_SRC, None)
     if not isinstance(data, dict) or not data:
-        if _keep_fresh_signal(datasets, prev_ds, f"нет файла {SIGNAL_SRC.name}"):
+        err = f"нет файла {SIGNAL_SRC.name}"
+        if _keep_fresh_signal(datasets, prev_ds, err):
+            write_heartbeat("signal", "error", error=err, kept_fresh=True)
             publish_ledger(datasets, prev_ds, py)
             return
-        _signal_error(datasets, prev_ds, f"нет файла {SIGNAL_SRC.name}")
+        write_heartbeat("signal", "error", error=err, kept_fresh=False)
+        _signal_error(datasets, prev_ds, err)
         return
     for key, _, dst_name in SIGNAL_FILES:
         atomic_write_json(LATEST / dst_name, data)
@@ -529,6 +612,13 @@ def _publish_signal(datasets: dict, prev_ds: dict, py: str, *, update: bool) -> 
         )
     # Ledger считается по тому же кэшу свечей и публикуется вместе с сигналом.
     publish_ledger(datasets, prev_ds, py)
+    write_heartbeat(
+        "signal", "ok",
+        as_of=as_of,
+        signals=int(stats.get("signals", 0) or 0),
+        candidates=int(stats.get("candidates", 0) or 0),
+        checked=int(stats.get("checked", 0) or 0),
+    )
 
 
 def main() -> int:
@@ -590,16 +680,9 @@ def main() -> int:
             datasets.update(prev_ds)
             if not publish_signal(datasets, prev_ds, py, update=args.signal_update):
                 return 2
-            # Перечитываем freshness перед записью: суточный пересчёт мог
-            # обновить core-срезы, пока мы качали intraday-бары.
-            current = read_json(LATEST / "freshness.json", {})
-            current_ds = current.get("datasets") if isinstance(current.get("datasets"), dict) else {}
-            merged = {**current_ds}
-            for key in ("intraday_signal", "intraday_ledger"):
-                if key in datasets:
-                    merged[key] = datasets[key]
-            freshness = {"generated_at": now_iso(), "datasets": merged}
-            atomic_write_json(LATEST / "freshness.json", freshness)
+            # Слияние под flock: суточный пересчёт мог обновить core-срезы,
+            # пока мы качали intraday-бары.
+            publish_freshness(datasets)
             print(f"published freshness: {LATEST / 'freshness.json'}")
             return 0
 
@@ -740,8 +823,9 @@ def main() -> int:
                     if key in prev_ds:
                         datasets[key] = prev_ds[key]
 
-        freshness = {"generated_at": now_iso(), "datasets": datasets}
-        atomic_write_json(LATEST / "freshness.json", freshness)
+        # Не затираем срезы, которые успел обновить параллельный сигнальный
+        # тик, пока шёл долгий пересчёт.
+        publish_freshness(datasets)
         print(f"published freshness: {LATEST / 'freshness.json'}")
         return 0
     finally:

@@ -30,6 +30,7 @@ import random
 import re
 import statistics
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -150,14 +151,89 @@ def load_groups(timeframes: list[str], limit: int) -> dict:
     return {f"{g['eid']}:{g['base']}": g for g in chosen}
 
 
+def _env_int(name: str, default: int, minimum: int = 1) -> int:
+    try:
+        return max(minimum, int(os.getenv(name, str(default))))
+    except (TypeError, ValueError):
+        return default
+
+
+def _env_float(name: str, default: float, minimum: float = 0.0) -> float:
+    try:
+        return max(minimum, float(os.getenv(name, str(default))))
+    except (TypeError, ValueError):
+        return default
+
+
+def _retry_after_sec(exc: Exception) -> float:
+    headers = getattr(exc, "headers", None)
+    if not headers:
+        response = getattr(exc, "response", None)
+        headers = getattr(response, "headers", None)
+    if not headers:
+        return 0.0
+    for key in ("Retry-After", "retry-after"):
+        try:
+            value = headers.get(key)
+        except Exception:
+            continue
+        if value:
+            try:
+                return max(0.0, float(value))
+            except (TypeError, ValueError):
+                continue
+    return 0.0
+
+
+def _is_rate_limit(exc: Exception) -> bool:
+    text = str(exc).lower()
+    return "10006" in text or "too many visits" in text or "rate limit" in text
+
+
+async def _call_with_retry(fn, label: str, attempts: int, deadline: float):
+    """Повторяет сетевой вызов с экспоненциальной паузой и jitter."""
+    last: Exception | None = None
+    for attempt in range(attempts):
+        try:
+            return await fn()
+        except Exception as exc:  # noqa: BLE001 - сеть/биржа отвечают по-разному
+            last = exc
+            if attempt >= attempts - 1:
+                break
+            base = 5.0 if _is_rate_limit(exc) else 1.0
+            delay = min(30.0, base * (2 ** attempt)) + random.uniform(0.0, 0.5)
+            delay = max(delay, min(30.0, _retry_after_sec(exc)))
+            if time.monotonic() + delay >= deadline:
+                break
+            print(f"  {label}: {str(exc)[:80]}; retry {attempt + 1}/{attempts - 1} "
+                  f"через {delay:.1f}s", file=sys.stderr)
+            await asyncio.sleep(delay)
+    if last is not None:
+        raise last
+    raise RuntimeError(f"{label}: no attempt")
+
+
 async def update_groups(groups: dict, timeframes: list[str], proxy: str | None) -> int:
-    """Докачивает новые бары; при отсутствии кэша тянет историю целиком."""
+    """Докачивает новые бары с backoff и ограничением времени.
+
+    Важное отличие от прежней версии: если последний бар ещё не закрылся,
+    запрос не делается. Раньше каждые 15 минут опрашивались все пары и все
+    таймфреймы (15m + 1h + 4h), что упиралось в лимит Bybit `10006`.
+    """
     from intraday_probe import make_exchange
 
-    updated = 0
+    budget = _env_int("INTRADAY_UPDATE_BUDGET_SEC", 180)
+    retries = _env_int("INTRADAY_UPDATE_RETRIES", 4)
+    max_pages = _env_int("INTRADAY_UPDATE_MAX_PAGES", 3)
+    pause = _env_float("INTRADAY_UPDATE_PAUSE_SEC", 0.2)
+    deadline = time.monotonic() + budget
+    updated = skipped = deferred = requests = errors = 0
     clients: dict[str, object] = {}
     try:
         for g in groups.values():
+            if time.monotonic() >= deadline:
+                deferred += 1
+                continue
             eid, symbol = g["eid"], g["symbol"]
             if eid not in clients:
                 clients[eid] = make_exchange(eid, proxy)
@@ -165,9 +241,12 @@ async def update_groups(groups: dict, timeframes: list[str], proxy: str | None) 
             if ex is None:
                 continue
             try:
-                await asyncio.wait_for(ex.load_markets(), timeout=30)
-            except Exception as exc:
+                await _call_with_retry(
+                    lambda: asyncio.wait_for(ex.load_markets(), timeout=30),
+                    f"{eid}: markets", retries, deadline)
+            except Exception as exc:  # noqa: BLE001
                 print(f"  {eid}: markets {str(exc)[:70]}", file=sys.stderr)
+                errors += 1
                 continue
             if symbol not in getattr(ex, "markets", {}):
                 continue
@@ -175,23 +254,58 @@ async def update_groups(groups: dict, timeframes: list[str], proxy: str | None) 
                 bars = g["bars"].get(tf)
                 if not bars:
                     continue
-                since = int(bars[-1][0]) + 1
-                try:
-                    batch = await asyncio.wait_for(
-                        ex.fetch_ohlcv(symbol, timeframe=tf, since=since, limit=1000),
-                        timeout=30)
-                except Exception as exc:
-                    print(f"  {symbol} {tf}: {str(exc)[:70]}", file=sys.stderr)
+                tf_ms = TF_MINUTES[tf] * 60_000
+                last_ts = int(bars[-1][0])
+                # Кэш хранит и текущий открытый бар. Пока его период не
+                # закончился, сеть не нужна; на первом тике после закрытия
+                # докачиваем финальные данные этого бара и следующий открытый.
+                if int(time.time() * 1000) < last_ts + tf_ms:
+                    skipped += 1
                     continue
-                if not batch:
-                    continue
+                since = last_ts + 1
                 merged = {r[0]: r for r in bars}
-                merged.update({r[0]: r for r in batch})
-                rows = [merged[k] for k in sorted(merged)]
-                path = g.get("paths", {}).get(tf) or CACHE / cache_name(eid, g["base"], tf)
-                atomic_write(path, rows)
-                g["bars"][tf] = rows
-                updated += 1
+                changed = False
+                pages = 0
+                while pages < max_pages and time.monotonic() < deadline:
+                    try:
+                        batch = await _call_with_retry(
+                            lambda s=since: asyncio.wait_for(
+                                ex.fetch_ohlcv(symbol, timeframe=tf, since=s, limit=1000),
+                                timeout=30),
+                            f"{symbol} {tf}", retries, deadline)
+                    except Exception as exc:  # noqa: BLE001
+                        print(f"  {symbol} {tf}: {str(exc)[:70]}", file=sys.stderr)
+                        errors += 1
+                        break
+                    requests += 1
+                    # Пауза после каждого запроса, а не только между
+                    # страницами: на границе часа 1h/4h/15m серии иначе
+                    # уходят одним burst и получают `10006`.
+                    if pause:
+                        await asyncio.sleep(pause)
+                    if not batch:
+                        break
+                    for row in batch:
+                        old = merged.get(row[0])
+                        if old != row:
+                            changed = True
+                        merged[row[0]] = row
+                    last_batch = int(batch[-1][0])
+                    next_since = last_batch + tf_ms
+                    if next_since <= since or len(batch) < 1000:
+                        break
+                    since = next_since
+                    pages += 1
+                if changed:
+                    rows = [merged[k] for k in sorted(merged)]
+                    path = g.get("paths", {}).get(tf) or CACHE / cache_name(eid, g["base"], tf)
+                    atomic_write(path, rows)
+                    g["bars"][tf] = rows
+                    updated += 1
+                elif time.monotonic() >= deadline:
+                    deferred += 1
+                else:
+                    skipped += 1
     finally:
         for ex in clients.values():
             if ex is not None:
@@ -199,6 +313,8 @@ async def update_groups(groups: dict, timeframes: list[str], proxy: str | None) 
                     await asyncio.wait_for(ex.close(), timeout=10)
                 except Exception:
                     pass
+    print(f"update: запросов {requests}, обновлено {updated}, без изменений {skipped}, "
+          f"отложено {deferred}, ошибок {errors}, бюджет {budget}s")
     return updated
 
 

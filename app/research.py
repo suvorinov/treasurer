@@ -18,6 +18,7 @@ from .config import FEE_RATE, PROJECT_ROOT, RESEARCH_LATEST_DIR
 
 DATA_DIR = PROJECT_ROOT / "research" / "dd2_data"
 LATEST_DIR = RESEARCH_LATEST_DIR
+HEARTBEATS_DIR = LATEST_DIR.parent / "heartbeats"
 
 REGIMES = (("all", "Все окна"), ("risk_on", "Risk-on · BTC > 200DMA"),
            ("risk_off", "Risk-off · BTC < 200DMA"))
@@ -76,18 +77,26 @@ def _freshness() -> dict:
     for name, meta in datasets.items():
         if not isinstance(meta, dict):
             continue
+        as_of = str(meta.get("as_of") or "")
         built_at = str(meta.get("built_at") or "")
         ttl = int(_num(meta.get("ttl_sec"), 0))
         age = _iso_age_sec(built_at)
+        age_basis = "built_at"
+        if as_of and ("T" in as_of or " " in as_of):
+            as_age = _iso_age_sec(as_of)
+            if as_age is not None:
+                age = as_age
+                age_basis = "as_of"
         status = str(meta.get("status") or "unknown")
         if status == "ok" and ttl > 0 and age is not None and age > ttl:
             status = "stale"
         out["datasets"][name] = {
             "status": status,
-            "as_of": meta.get("as_of", ""),
+            "as_of": as_of,
             "built_at": built_at,
             "ttl_sec": ttl,
             "age_sec": age,
+            "age_basis": age_basis,
             "rows": int(_num(meta.get("rows"), 0)),
             "source": meta.get("source", []),
             "coverage": meta.get("coverage", {}) if isinstance(meta.get("coverage"), dict) else {},
@@ -461,6 +470,10 @@ def signal_snapshot() -> dict:
         "history": rows("history"),
         "caveats": [str(x) for x in caveats],
         "freshness": dict(ds) if isinstance(ds, dict) else {},
+        # Последняя попытка cron-обновления. Если она упала, но прошлый срез
+        # ещё в пределах TTL, freshness остаётся «ok»; heartbeat позволяет
+        # странице честно показать, что обновление не удалось.
+        "heartbeat": _read_json(HEARTBEATS_DIR / "signal.json"),
         "ledger": ledger_snapshot(),
     }
 

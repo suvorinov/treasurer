@@ -1,5 +1,5 @@
 # Единый crontab «Казначея»: аналитика с догоном + paper-сигнал каждые 15 минут
-# + live-радар крипты каждую минуту.
+# + live-радар крипты каждую минуту + проверка сбора и алерты каждые 5 минут.
 # Замените /path/to/treasurer на реальный путь и установите:
 #   crontab deploy/crontab.example
 # Проверка: crontab -l, затем scripts/check_freshness.py.
@@ -15,3 +15,4 @@ PATH=/usr/local/bin:/usr/bin:/bin
 6 * * * * cd /path/to/treasurer && mkdir -p scripts/dd2_data/logs && ./scripts/daily_analytics.sh >> scripts/dd2_data/logs/cron.log 2>&1
 */15 * * * * cd /path/to/treasurer && mkdir -p scripts/intraday_data/logs && ./scripts/signal_cron.sh >> scripts/intraday_data/logs/cron.log 2>&1
 * * * * * cd /path/to/treasurer && mkdir -p scripts/intraday_data/logs && ./scripts/crypto_cron.sh >> scripts/intraday_data/logs/cron.log 2>&1
+*/5 * * * * cd /path/to/treasurer && mkdir -p scripts/intraday_data/logs && ./scripts/ops_cron.sh >> scripts/intraday_data/logs/ops_check.log 2>&1

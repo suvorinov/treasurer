@@ -14,8 +14,18 @@ STATUS=0
 
 {
   echo "=== $(date -u +%Y-%m-%dT%H:%M:%SZ) intraday signal ==="
-  "$PY" scripts/refresh_research.py --signal-only --signal-update || STATUS=$?
+  RC=0
+  "$PY" scripts/refresh_research.py --signal-only --signal-update || RC=$?
+
+  # 2 = lock занят другим экземпляром. Это не ошибка: следующий тик повторит,
+  # а heartbeat и ops_check следят за реально зависшими обновлениями.
+  if (( RC == 2 )); then
+    echo "signal: обновление уже выполняется, пропуск"
+    exit 0
+  fi
+
   "$PY" scripts/check_freshness.py --require intraday_signal,intraday_ledger --quiet || STATUS=$?
+  (( RC == 0 )) || STATUS=$RC
 } >> "$LOG" 2>&1
 
 tail -n 4 "$LOG"

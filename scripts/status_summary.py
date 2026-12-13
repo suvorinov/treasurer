@@ -46,6 +46,16 @@ def age(value: object) -> str:
     return f"{sec // 3600} ч"
 
 
+def meta_age(item: dict) -> tuple[int | None, str]:
+    """Для intraday-срезов возраст честнее считать от as_of."""
+    as_of = str(item.get("as_of") or "")
+    if as_of and ("T" in as_of or " " in as_of):
+        sec = age_sec(as_of)
+        if sec is not None:
+            return sec, "as_of"
+    return age_sec(item.get("built_at")), "built_at"
+
+
 def main() -> None:
     fresh = load("freshness.json").get("datasets") or {}
     print("\nСвежесть published-срезов:")
@@ -53,14 +63,16 @@ def main() -> None:
                 "attractiveness", "plan", "actions"):
         item = fresh.get(key) if isinstance(fresh.get(key), dict) else {}
         status = str(item.get("status") or "нет")
-        sec = age_sec(item.get("built_at"))
+        sec, basis = meta_age(item)
         try:
             ttl = int(item.get("ttl_sec") or 0)
         except (TypeError, ValueError):
             ttl = 0
         if status == "ok" and sec is not None and ttl and sec > ttl:
             status = "stale"
-        print(f"  {key:<16} {status:<7} возраст {age(item.get('built_at'))}")
+        stamp = item.get("as_of") if basis == "as_of" else item.get("built_at")
+        suffix = " (as_of)" if basis == "as_of" else ""
+        print(f"  {key:<16} {status:<7} возраст {age(stamp)}{suffix}")
 
     signal = load("dd_intraday_signal.json")
     stats = signal.get("stats") if isinstance(signal.get("stats"), dict) else {}

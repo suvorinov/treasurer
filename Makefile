@@ -266,29 +266,20 @@ backup: install ## Бэкап SQLite и published-данных в data/backups/
 ##@ Cron
 
 cron-print: ## Показать готовый cron-блок с текущим путём проекта
-	@echo "# Блок «Казначея» для crontab (путь $(CURDIR)):"
-	@echo "# BEGIN KAZNACHEY (managed by make cron-install)"
-	@sed "s|/path/to/treasurer|$(CURDIR)|g" deploy/crontab.example | grep -Ev '^[[:space:]]*(#|$$)'
-	@echo "# END KAZNACHEY"
+	@python3 scripts/cron_tool.py print
 
-cron-install: ## Установить блок «Казначея» в crontab (с маркерами)
+cron-install: ## Установить один cron-блок, убрав дубли команд
 	@command -v crontab >/dev/null 2>&1 || { echo "crontab не установлен"; exit 1; }
-	@tmp=$$(mktemp)
-	@{ crontab -l 2>/dev/null || true; } | sed '/BEGIN KAZNACHEY/,/END KAZNACHEY/d' > "$$tmp"
-	@{ cat "$$tmp"; echo "# BEGIN KAZNACHEY (managed by make cron-install)"; \
-	   sed "s|/path/to/treasurer|$(CURDIR)|g" deploy/crontab.example | grep -Ev '^[[:space:]]*(#|$$)'; \
-	   echo "# END KAZNACHEY"; } > "$$tmp.new"
-	@mv "$$tmp.new" "$$tmp"; crontab "$$tmp"; rm -f "$$tmp"
-	@echo "OK: cron-блок установлен"
-	@crontab -l | sed -n '/BEGIN KAZNACHEY/,/END KAZNACHEY/p'
+	@python3 scripts/cron_tool.py install
+
+cron-check: ## Проверить, что cron-команды не дублируются
+	@python3 scripts/cron_tool.py check
+
+ops-check: install ## Проверить свежесть сбора и отправить алерты
+	@$(PYTHON) scripts/ops_check.py
 
 cron-remove: ## Удалить блок «Казначея» из crontab
-	@if crontab -l 2>/dev/null | grep -q 'BEGIN KAZNACHEY'; then \
-	  tmp=$$(mktemp); crontab -l | sed '/BEGIN KAZNACHEY/,/END KAZNACHEY/d' > "$$tmp"; \
-	  crontab "$$tmp"; rm -f "$$tmp"; echo "OK: cron-блок удалён"; \
-	else \
-	  echo "Блок «Казначея» в crontab не найден"; \
-	fi
+	@python3 scripts/cron_tool.py remove
 
 cron-status: ## Показать установленный cron-блок
 	@if crontab -l 2>/dev/null | grep -q 'BEGIN KAZNACHEY'; then \
@@ -354,5 +345,5 @@ help: ## Показать эту справку
 	status health logs open collect refresh radar radar-loop signal signal-fast \
 	analytics analytics-force candles research-full seed alt-stats forecast publish \
 	freshness ofz monitor seed-db sync sync-dry sync-data backup cron-print \
-	cron-install cron-remove cron-status cron-logs cron-watch docker-build docker-up \
+	cron-install cron-check ops-check cron-remove cron-status cron-logs cron-watch docker-build docker-up \
 	docker-rebuild docker-down docker-restart docker-ps docker-logs summary

@@ -48,28 +48,41 @@ def parse_iso(value) -> datetime | None:
     return dt.astimezone(timezone.utc)
 
 
-def age_sec(meta: dict, now: datetime) -> int | None:
-    built = parse_iso(meta.get("built_at")) or parse_iso(meta.get("as_of"))
-    if built is None:
-        return None
-    return max(0, int((now - built).total_seconds()))
+def age_sec(meta: dict, now: datetime) -> tuple[int | None, str]:
+    """Возвращает (возраст, basis).
+
+    Для intraday-срезов (`as_of` содержит время) честнее считать возраст от
+    `as_of`: `built_at` обновляется даже при неудачной попытке и занижает
+    устаревание рыночных данных. Для дневных срезов `as_of` — только дата,
+    поэтому остаётся `built_at`.
+    """
+    as_of = str(meta.get("as_of") or "").strip()
+    built_at = str(meta.get("built_at") or "").strip()
+    if as_of and ("T" in as_of or " " in as_of):
+        dt = parse_iso(as_of)
+        if dt is not None:
+            return max(0, int((now - dt).total_seconds())), "as_of"
+    dt = parse_iso(built_at) or parse_iso(as_of)
+    if dt is None:
+        return None, "built_at"
+    return max(0, int((now - dt).total_seconds())), "built_at"
 
 
-def dataset_status(meta: dict, now: datetime, max_age: int) -> tuple[str, int | None, int]:
-    """Возвращает (статус, возраст, ttl) с той же логикой, что в app/research.py."""
+def dataset_status(meta: dict, now: datetime, max_age: int) -> tuple[str, int | None, int, str]:
+    """Возвращает (статус, возраст, ttl, basis) с логикой app/research.py."""
     status = str(meta.get("status") or "unknown")
     try:
         ttl = int(meta.get("ttl_sec") or 0)
     except (TypeError, ValueError):
         ttl = 0
     limit = max_age if max_age > 0 else ttl
-    age = age_sec(meta, now)
+    age, basis = age_sec(meta, now)
     if status == "ok":
         if age is None:
             status = "unknown"
         elif limit > 0 and age > limit:
             status = "stale"
-    return status, age, ttl
+    return status, age, ttl, basis
 
 
 def fmt_age(seconds: int | None) -> str:
@@ -117,10 +130,10 @@ def main() -> int:
     for name in required:
         meta = datasets.get(name)
         if not isinstance(meta, dict):
-            status, age, ttl = "missing", None, 0
+            status, age, ttl, basis = "missing", None, 0, ""
             meta = {}
         else:
-            status, age, ttl = dataset_status(meta, now, args.max_age)
+            status, age, ttl, basis = dataset_status(meta, now, args.max_age)
         limit = args.max_age if args.max_age > 0 else ttl
         ok = status == "ok" or (args.allow_missing and status == "missing")
         row = {
@@ -128,6 +141,7 @@ def main() -> int:
             "status": status,
             "ok": ok,
             "age_sec": age,
+            "age_basis": basis,
             "ttl_sec": ttl,
             "limit_sec": limit,
             "as_of": meta.get("as_of", ""),
@@ -145,8 +159,9 @@ def main() -> int:
     else:
         if not args.quiet:
             for row in rows:
-                detail = (f"age {fmt_age(row['age_sec'])} / ttl {fmt_age(row['limit_sec'])}"
-                          if row["limit_sec"] else f"age {fmt_age(row['age_sec'])}")
+                suffix = " (as_of)" if row.get("age_basis") == "as_of" else ""
+                detail = (f"age {fmt_age(row['age_sec'])}{suffix} / ttl {fmt_age(row['limit_sec'])}"
+                          if row["limit_sec"] else f"age {fmt_age(row['age_sec'])}{suffix}")
                 extra = f" · {row['error']}" if row.get("error") else ""
                 print(f"{'OK' if row['ok'] else 'FAIL':4} {row['dataset']:20} "
                       f"{row['status']:8} {detail} · as_of {row['as_of'] or '—'}{extra}")

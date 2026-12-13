@@ -10,7 +10,7 @@ from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
-from .config import TEMPLATES_DIR
+from .config import FEE_RATE, TEMPLATES_DIR
 from .docs_registry import categories, doc_info, list_docs, resolve_path
 from .fragments import (
     crypto_live_fragment, render_calc, render_corp, render_corp_calc,
@@ -68,7 +68,8 @@ async def crypto_page(r: Request) -> HTMLResponse:
                        crypto=await render_crypto(r),
                        crypto_live=live,
                        crypto_live_html=crypto_live_fragment(live),
-                       research=research_snapshot())
+                       research=research_snapshot(),
+                       fee=FEE_RATE)
 
 
 @router.get("/signal", response_class=HTMLResponse)

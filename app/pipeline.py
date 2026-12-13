@@ -90,7 +90,7 @@ def _age_text(sec: int | None) -> str:
         return f"{sec} c"
     if sec < 5400:
         return f"{sec // 60} мин"
-    if sec < 86400:
+    if sec < 3 * 86400:
         return f"{sec // 3600} ч"
     return f"{sec // 86400} д"
 
@@ -103,8 +103,17 @@ def _dataset(name: str, datasets: dict) -> dict:
         ttl = int(meta.get("ttl_sec") or 0)
     except (TypeError, ValueError):
         pass
-    built_at = str(meta.get("built_at") or meta.get("as_of") or "")
+    as_of = str(meta.get("as_of") or "")
+    built_at = str(meta.get("built_at") or as_of)
     age = _iso_age(built_at)
+    age_basis = "built_at"
+    # Для intraday-срезов as_of точнее: built_at обновляется даже при ошибке,
+    # а as_of показывает, насколько свежи сами рыночные данные.
+    if as_of and ("T" in as_of or " " in as_of):
+        as_age = _iso_age(as_of)
+        if as_age is not None:
+            age = as_age
+            age_basis = "as_of"
     if status == "ok":
         if age is None:
             status = "unknown"
@@ -112,8 +121,10 @@ def _dataset(name: str, datasets: dict) -> dict:
             status = "stale"
     return {
         "status": status,
+        "as_of": as_of,
         "built_at": built_at,
         "age_sec": age,
+        "age_basis": age_basis,
         "ttl_sec": ttl,
         "error": str(meta.get("error") or ""),
         "rows": int(meta.get("rows") or 0) if str(meta.get("rows", "")).isdigit() else 0,
@@ -311,7 +322,16 @@ def _signal_job(freshness: dict) -> dict:
     detail = f"{symbols} пар · сигналов {signals} · кандидатов {candidates}"
     if checked:
         detail += f" · проверено {checked}"
-    lock = _pid_lock(PROJECT_ROOT / "data" / "research" / "signal.lock", 600)
+    hb = _read_json(PROJECT_ROOT / "data" / "research" / "heartbeats" / "signal.json")
+    hb_status = str(hb.get("status") or "")
+    hb_error = str(hb.get("error") or hb.get("last_error") or "")
+    last_success = str(hb.get("last_success_at") or "")
+    last_success_age = _iso_age(last_success)
+    if last_success_age is not None:
+        detail += f" · успех {_age_text(last_success_age)} назад"
+    if not error and hb_status == "error" and hb_error:
+        error = hb_error
+    lock = _pid_lock(PROJECT_ROOT / "data" / "research" / "signal.lock", 900)
     progress_label = ""
     if lock["running"]:
         progress_label = f"этап выполняется · {_age_text(lock.get('age_sec'))}"
