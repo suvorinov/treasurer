@@ -95,7 +95,31 @@ curl http://localhost:8600/health     # локально
 curl http://localhost:8601/health     # Docker
 ```
 
-### Вариант C — Makefile («швейцарский нож»)
+### Вариант C — одна команда на чистом сервере (bootstrap)
+
+После `git clone` можно развернуть сервис целиком одним скриптом:
+
+```bash
+./scripts/bootstrap.sh
+# или
+make bootstrap
+```
+
+Скрипт идемпотентен. Он создаёт `.env` из `.env.example` (если файла нет), ставит
+зависимости, инициализирует SQLite, докачивает первичную историю свечей, публикует
+первые снимки (радар, paper-сигнал, суточная аналитика), устанавливает cron-блок и
+запускает веб-сервис. Повторный запуск безопасен.
+
+Полезные переменные:
+
+```bash
+SEED_TOP=40 ./scripts/bootstrap.sh          # больше пар для paper-сигнала
+SKIP_ANALYTICS=1 ./scripts/bootstrap.sh      # только живые данные (быстрее)
+SKIP_CRON=1 ./scripts/bootstrap.sh           # не трогать crontab
+SKIP_START=1 ./scripts/bootstrap.sh          # не запускать веб-сервис
+```
+
+### Вариант D — Makefile («швейцарский нож»)
 
 `Makefile` в корне собирает все штатные операции в один интерфейс. Полная справка:
 
@@ -107,6 +131,7 @@ make help
 
 | Команда | Что делает |
 |---------|------------|
+| `make bootstrap` | развернуть с нуля: .env, первый сбор, cron, запуск |
 | `make build` | venv, зависимости, `compileall`, `bash -n`, `git diff --check` |
 | `make run` | dev-сервер с autoreload (через `run.sh`) |
 | `make start` / `stop` / `restart` | фоновый сервер с PID и логом в `.run/` |
@@ -221,7 +246,37 @@ MIN_SPREAD_THRESHOLD=0.0001 FEE_RATE=0.0001 ../.venv/bin/python monitor.py
 
 ---
 
-## 4. Примеры использования CLI
+## 4. Развёртывание на удалённом сервере (git)
+
+```bash
+git clone <repo> /opt/treasurer
+cd /opt/treasurer
+./scripts/bootstrap.sh
+```
+
+После bootstrap проверьте:
+
+```bash
+make status       # процесс/порт
+make summary      # свежесть срезов, сигнал, радар
+make cron-check   # cron-блок установлен без дублей
+```
+
+Cron-блок ставится автоматически (если есть `crontab`): радар каждую минуту,
+paper-сигнал каждые 15 минут, суточная аналитика каждый час (пересчёт только при
+устаревании), проверка свежести/алертов каждые 5 минут. Логи:
+
+```bash
+tail -f scripts/intraday_data/logs/crypto_live.log
+tail -f scripts/intraday_data/logs/signal_cron.log
+tail -f scripts/dd2_data/logs/daily_analytics.log
+tail -f scripts/intraday_data/logs/ops_check.log
+```
+
+Если в окружении нужен прокси к биржам, задайте `PROXY_URL` в `.env` до запуска.
+Для внешних алертов задайте `ALERT_WEBHOOK_URL` и проверьте `make alert-test`.
+
+## 5. Примеры использования CLI
 
 ```bash
 # Рейтинг ликвидных ОФЗ до 15 лет (сервер не нужен, достаточно .venv)
@@ -532,7 +587,7 @@ best-effort раз в 5 минут; при сбое биржи ошибки по
 
 ---
 
-## 5. HTTP API терминала
+## 6. HTTP API терминала
 
 | Метод | Путь | Что делает |
 |-------|------|------------|
@@ -577,7 +632,7 @@ SQLite (`data/terminal.db`, WAL): история цен ОФЗ, корп. обл
 
 ---
 
-## 6. Что было исправлено при приведении проекта в рабочее состояние
+## 7. Что было исправлено при приведении проекта в рабочее состояние
 
 1. **`run.sh`:** запуск `uvicorn app:app` падал (`Attribute "app" not found`) —
    модуль находится в `app/app.py`. Исправлено на `app.app:app`; добавлена загрузка `.env`.
@@ -620,7 +675,7 @@ SQLite (`data/terminal.db`, WAL): история цен ОФЗ, корп. обл
 
 ---
 
-## 7. Ограничения и дисклеймер
+## 8. Ограничения и дисклеймер
 
 - Данные Мосбиржи и бирж могут задерживаться; демо-котировки синтетические и нужны только
   для отладки интерфейса. Интерфейс явно помечает источник (`Мосбиржа ISS` / `посевные данные`).

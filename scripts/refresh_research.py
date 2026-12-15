@@ -690,11 +690,15 @@ def main() -> int:
         candles_ok = True
         candles_err = None
         if not args.skip_candles:
-            candles_ok, out = run([py, "dd_update_candles.py", "--top", str(args.candles_top), "--days", str(args.candles_days)],
-                                  timeout=timeout_from_env("REFRESH_CANDLES_TIMEOUT", 1800))
-            print(out.splitlines()[-1] if out else "candles done")
-            if not candles_ok:
-                candles_err = out.splitlines()[-1] if out else "candles failed"
+            candles_script = SCRIPTS / "dd_update_candles.py"
+            if not candles_script.exists():
+                print("candles skipped (dd_update_candles.py not found; run_daily.sh handles candles in daily mode)")
+            else:
+                candles_ok, out = run([py, str(candles_script), "--top", str(args.candles_top), "--days", str(args.candles_days)],
+                                      timeout=timeout_from_env("REFRESH_CANDLES_TIMEOUT", 1800))
+                print(out.splitlines()[-1] if out else "candles done")
+                if not candles_ok:
+                    candles_err = out.splitlines()[-1] if out else "candles failed"
         else:
             print("candles skipped")
 

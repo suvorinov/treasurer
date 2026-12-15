@@ -169,6 +169,9 @@ open: ## Открыть терминал в браузере
 collect: radar signal ## Быстрый сбор живых данных: радар + сигнал
 refresh: collect analytics ## Полный цикл: живые данные + суточная аналитика
 
+bootstrap: ## Развернуть с нуля: .env, зависимости, первый сбор, cron, запуск сервиса
+	@./scripts/bootstrap.sh
+
 radar: install ## Один снимок live-радара (RADAR_TOP=60)
 	@$(PYTHON) scripts/crypto_live.py --top $(RADAR_TOP) --deriv-top $(RADAR_DERIV) \
 	  --min-rows $(RADAR_MIN_ROWS)
@@ -345,7 +348,7 @@ help: ## Показать эту справку
 	@printf '  make ofz OFZ_ARGS="best --horizon 10 --top 5"\n\n'
 
 .PHONY: help install build check doctor clean distclean run serve start stop restart \
-	status health logs open collect refresh radar radar-loop signal signal-fast \
+	status health logs open collect refresh bootstrap radar radar-loop signal signal-fast \
 	analytics analytics-force candles research-full seed alt-stats forecast publish \
 	freshness ofz monitor seed-db sync sync-dry sync-data backup cron-print \
 	cron-install cron-check ops-check alert-test cron-remove cron-status cron-logs cron-watch docker-build docker-up \
